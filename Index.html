@@ -44,12 +44,26 @@ const tabs=document.getElementById('tabs');
 cats.forEach(c=>{let b=document.createElement('button');b.textContent=c.n;b.onclick=()=>{current=c.n;document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');loadCat(c.q)};tabs.appendChild(b)});
 tabs.children[0].classList.add('on');
 async function loadCat(q){
-let el=document.getElementById('news');el.innerHTML='⏳ Inakusanya kutoka Reuters, ForexLive, Investing...';
+let el=document.getElementById('news');el.innerHTML='⏳ Inakusanya...';
+let feeds=[
+'https://news.google.com/rss?hl=en-KE&gl=KE&ceid=KE:en',
+'https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=en&gl=US&ceid=US:en',
+'https://feeds.bbci.co.uk/news/business/rss.xml'
+];
+for(let rss of feeds){
 try{
-let rss='https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=en&gl=US&ceid=US:en';
 let r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss));
-let j=await r.json();allNews=j.items||[];render();
-}catch(e){el.innerHTML='❌ Internet kidogo. <a href="https://news.google.com/search?q='+encodeURIComponent(q)+'" target="_blank" style="color:#FFD700">Fungua Google News →</a>';}
+let j=await r.json();
+if(j.items && j.items.length>0){allNews=j.items;render();return;}
+}catch(e){}
+}
+try{
+let r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent('https://news.google.com/rss?hl=en&gl=US&ceid=US:en'));
+let t=await r.text();
+let titles=[...t.matchAll(/<title>(.*?)<\/title>/g)].slice(2,12).map(m=>({title:m[1],link:'https://news.google.com',pubDate:new Date(),author:'World News'}));
+if(titles.length){allNews=titles;render();return;}
+}catch(e){}
+el.innerHTML='❌ Internet imekataa. Jaribu ku-refresh. Habari ziko Google News: <a href="https://news.google.com/search?q='+encodeURIComponent(q)+'" target="_blank" style="color:#FFD700">Fungua hapa →</a>';
 }
 function render(){
 let el=document.getElementById('news');

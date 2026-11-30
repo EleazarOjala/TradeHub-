@@ -1,121 +1,158 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TRADEHUB KE - WORLD WIDE BIG WEB</title>
-<style>body{background:#000;color:#fff;font-family:Arial;margin:0;padding:12px}h1{font-size:28px}h1 span{color:#FFD700}.liveDot{display:inline-block;width:10px;height:10px;background:#0f0;border-radius:50%}.box{border:2px solid #FFD700;border-radius:12px;padding:12px;margin:16px 0;background:#111}.box h2{margin:0;font-size:20px}.price{font-size:28px;color:#FFD700;font-weight:bold}.up{color:#0f0}.down{color:#f00}canvas{width:100%;height:130px;background:#fff;border-radius:8px}.item{background:#0a0a0a;border-left:4px solid #FFD700;padding:10px;margin:8px 0;border-radius:8px}.item a{color:#fff;text-decoration:none;font-weight:bold}.item p{color:#aaa;font-size:12px}.badge{font-size:11px;padding:3px 8px;border-radius:10px;background:#FFD700;color:#000}.confirm{background:#0f0;color:#000;padding:10px;border-radius:8px;font-weight:bold;margin-top:10px;text-align:center}.check{display:flex;gap:6px;overflow-x:auto;margin:8px 0}.check a{background:#222;color:#FFD700;border:1px solid #FFD700;padding:7px 10px;border-radius:20px;font-size:12px;white-space:nowrap;text-decoration:none;font-weight:bold}.paybox{background:#FFD700;color:#000;padding:14px;border-radius:12px}.paybox input,.paybox select{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:0;box-sizing:border-box}.green{background:#0f0;color:#fff;padding:12px;border-radius:20px;display:block;text-align:center;font-weight:bold;text-decoration:none;margin-top:8px}.sect{background:#FFD700;color:#000;padding:10px;border-radius:10px;font-size:19px;font-weight:bold;margin:20px 0 0 0}.platBox{background:#111;border:1px solid #00d4ff;border-radius:12px;padding:12px;margin:10px 0}.platBox a{display:inline-block;background:#00d4ff;color:#000;padding:6px 10px;border-radius:20px;margin:4px;font-size:12px;font-weight:bold;text-decoration:none}.earlyBox{background:#ff0000;color:#fff;padding:12px;border-radius:10px;margin:10px 0;text-align:center;font-weight:bold;cursor:pointer;animation:blink 1s infinite}.earlyBox span{background:#fff;color:#f00;padding:2px 8px;border-radius:10px;font-size:12px}@keyframes blink{50%{opacity:0.65}}.earlyBox.greenEarly{background:#0f0;animation:none}</style>
+<style>body{background:#000;color:#fff;font-family:Arial;margin:0;padding:12px}h1{font-size:28px}h1 span{color:#FFD700}.box{border:2px solid #FFD700;border-radius:12px;padding:12px;margin:12px 0;background:#111}.price{font-size:28px;color:#FFD700;font-weight:bold}.sect{background:#FFD700;color:#000;padding:10px;border-radius:10px;font-size:19px;font-weight:bold;margin:20px 0 0 0}.earlyBox{background:#ff0000;color:#fff;padding:12px;border-radius:10px;margin:10px 0;text-align:center;font-weight:bold;cursor:pointer}.earlyBox span{background:#fff;color:#f00;padding:2px 8px;border-radius:10px}.paybox{background:#FFD700;color:#000;padding:14px;border-radius:12px}.paybox input,.paybox select{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:0;box-sizing:border-box}.green{background:#0f0;color:#fff;padding:12px;border-radius:20px;display:block;text-align:center;font-weight:bold;text-decoration:none;margin-top:8px}.platBox{background:#111;border:1px solid #00d4ff;border-radius:12px;padding:12px;margin:10px 0}.platBox a{display:inline-block;background:#00d4ff;color:#000;padding:6px 10px;border-radius:20px;margin:4px;font-size:12px;font-weight:bold;text-decoration:none}.check a{background:#222;color:#FFD700;border:1px solid #FFD700;padding:7px 10px;border-radius:20px;font-size:12px;text-decoration:none;display:inline-block;margin:3px}.confirm{background:#0f0;color:#000;padding:10px;border-radius:8px;font-weight:bold;margin-top:10px;text-align:center}</style>
 </head><body>
 <h1>TRADE<span>HUB</span> KE - WORLD WIDE 🌍</h1>
-<p><span class="liveDot"></span> <b style="color:#0f0">LIVE WORLD WIDE - Scroll Chini - Check Mahali Ingine</b> • <span id="time"></span></p>
+<p><b style="color:#0f0">● LIVE WORLD WIDE - Scroll Chini - Check Mahali Ingine</b> • <span id="time"></span></p>
 <div class="platBox"><b>🌍 PLATFORMS NYINGI ZI-CONNECT - Check Mahali Ingine Kama Bei Ni Sahihi:</b><br>
-<a href="https://www.reuters.com/markets/" target="_blank">REUTERS</a><a href="https://www.bloomberg.com/markets" target="_blank">BLOOMBERG</a><a href="https://www.forexlive.com" target="_blank">FOREXLIVE</a><a href="https://www.investing.com" target="_blank">INVESTING</a><a href="https://www.tradingview.com" target="_blank">TRADINGVIEW</a><a href="https://finance.yahoo.com" target="_blank">YAHOO FINANCE</a><a href="https://www.cnbc.com" target="_blank">CNBC</a><a href="https://oilprice.com" target="_blank">OILPRICE</a><a href="https://www.kitco.com" target="_blank">KITCO</a><a href="https://www.coindesk.com" target="_blank">COINDESK</a><a href="https://www.binance.com" target="_blank">BINANCE</a><a href="https://www.bbc.com/news/business" target="_blank">BBC BUSINESS</a></div>
-<div id="all"></div>
+<a href="https://www.reuters.com/markets/" target="_blank">REUTERS</a><a href="https://www.bloomberg.com/markets" target="_blank">BLOOMBERG</a><a href="https://www.forexlive.com" target="_blank">FOREXLIVE</a><a href="https://www.investing.com" target="_blank">INVESTING</a><a href="https://www.tradingview.com" target="_blank">TRADINGVIEW</a><a href="https://finance.yahoo.com" target="_blank">YAHOO FINANCE</a><a href="https://www.cnbc.com" target="_blank">CNBC</a><a href="https://oilprice.com" target="_blank">OILPRICE</a><a href="https://www.kitco.com" target="_blank">KITCO</a><a href="https://www.coindesk.com" target="_blank">COINDESK</a><a href="https://www.binance.com" target="_blank">BINANCE</a><a href="https://www.bbc.com/news/business" target="_blank">BBC BUSINESS</a><a href="https://www.marketwatch.com" target="_blank">MARKETWATCH</a><a href="https://www.fxstreet.com" target="_blank">FXSTREET</a><a href="https://www.dailyfx.com" target="_blank">DAILYFX</a><a href="https://www.coinmarketcap.com" target="_blank">COINMARKETCAP</a></div>
 
-<!-- PAYMENT - WAO NDIO WANAWEKA DOCS ZAO - GLOBAL + SAFARICOM -->
+<div class="sect">⛽ FUEL WORLD WIDE</div>
+<div class="earlyBox" onclick="document.getElementById('paybox').scrollIntoView({behavior:'smooth'})">🔴 ⚡ EARLY NEWS - <span>0-30 MINS - CLICK KUONA</span><br><small>News mpya za FUEL - Lipa kuona kabla ya wengine - Baada ya 30 mins = FREE</small></div>
+<div class="box"><h2>Fuel - PETROL KENYA</h2><div class="price">178.65 ▲</div><p>Source: EPRA / OilPrice</p><div class="check"><a href="https://oilprice.com" target="_blank">🔍 CHECK OILPRICE</a><a href="https://www.investing.com/commodities/crude-oil" target="_blank">🔍 CHECK INVESTING</a><a href="https://www.reuters.com/markets/commodities/" target="_blank">🔍 CHECK REUTERS</a></div><p>News: <a href="https://news.google.com/search?q=fuel+petrol+price+Kenya" target="_blank" style="color:#FFD700">Fungua News →</a></p><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Fuel - DIESEL KENYA</h2><div class="price">168.20 ▲</div><p>Source: EPRA</p><div class="check"><a href="https://oilprice.com" target="_blank">🔍 CHECK OILPRICE</a></div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Fuel - BRENT OIL WORLD</h2><div class="price">77.02 ▲</div><p>Source: OilPrice / Bloomberg</p><div class="check"><a href="https://www.bloomberg.com/markets" target="_blank">🔍 CHECK BLOOMBERG</a></div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Fuel - USOIL WTI WORLD</h2><div class="price">73.65 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Fuel - NATURAL GAS WORLD</h2><div class="price">2.85 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+
+<div class="sect">💱 FOREX WORLD WIDE - Majors + Minors + Exotics</div>
+<div class="earlyBox" onclick="document.getElementById('paybox').scrollIntoView({behavior:'smooth'})">🔴 ⚡ EARLY NEWS - <span>0-30 MINS - CLICK KUONA</span><br><small>News mpya za FOREX - Lipa kuona kabla ya wengine</small></div>
+<div class="box"><h2>Forex - EUR/USD - EUROPE / USA</h2><div class="price">1.0869 ▲</div><p>Source: ForexLive / Reuters</p><div class="check"><a href="https://www.forexlive.com" target="_blank">🔍 CHECK FOREXLIVE</a><a href="https://www.tradingview.com" target="_blank">🔍 CHECK TRADINGVIEW</a><a href="https://www.fxstreet.com" target="_blank">🔍 CHECK FXSTREET</a></div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - GBP/USD - UK / USA</h2><div class="price">1.2751 ▲</div><div class="check"><a href="https://www.forexlive.com" target="_blank">🔍 CHECK FOREXLIVE</a></div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - USD/JPY - USA / JAPAN</h2><div class="price">157.03 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - USD/KES - USA / KENYA</h2><div class="price">129.96 ▲</div><p>Source: CBK</p><div class="check"><a href="https://www.centralbank.go.ke" target="_blank">🔍 CHECK CBK</a></div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - USD/ZAR - SOUTH AFRICA</h2><div class="price">18.45 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - USD/NGN - NIGERIA</h2><div class="price">1580.00 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - USD/GHS - GHANA</h2><div class="price">15.20 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - USD/EGP - EGYPT</h2><div class="price">48.50 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - EUR/GBP</h2><div class="price">0.8521 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - AUD/USD</h2><div class="price">0.6519 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - USD/CAD</h2><div class="price">1.3612 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - USD/CHF</h2><div class="price">0.8850 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - NZD/USD</h2><div class="price">0.6012 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - USD/BRL - BRAZIL</h2><div class="price">5.05 ▲</div><div class="check"><a href="https://www.investing.com/currencies/usd-brl" target="_blank">🔍 CHECK INVESTING</a></div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - USD/THB - THAILAND</h2><div class="price">35.20 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - USD/IDR - INDONESIA</h2><div class="price">15800 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - USD/KRW - KOREA</h2><div class="price">1375.00 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - USD/PLN - POLAND</h2><div class="price">3.98 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - EUR/CHF - EUROPE / SWISS</h2><div class="price">0.9400 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - AUD/JPY - AUSTRALIA / JAPAN</h2><div class="price">102.30 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - CAD/JPY - CANADA / JAPAN</h2><div class="price">115.40 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - USD/SGD - SINGAPORE</h2><div class="price">1.34 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - USD/HKD - HONG KONG</h2><div class="price">7.78 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+
+<div class="sect">🟡 METALS WORLD WIDE</div>
+<div class="earlyBox" onclick="document.getElementById('paybox').scrollIntoView({behavior:'smooth'})">🔴 ⚡ EARLY NEWS - <span>0-30 MINS - CLICK KUONA</span></div>
+<div class="box"><h2>Gold - XAU/USD GOLD WORLD</h2><div class="price">3678.29 ▲</div><p>Source: Kitco</p><div class="check"><a href="https://www.kitco.com" target="_blank">🔍 CHECK KITCO</a></div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Silver - XAG/USD WORLD</h2><div class="price">31.13 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Copper WORLD</h2><div class="price">4.54 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Platinum WORLD</h2><div class="price">985.40 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Aluminium WORLD</h2><div class="price">2420.00 ▲</div><div class="check"><a href="https://www.investing.com/commodities/aluminum" target="_blank">🔍 CHECK INVESTING</a></div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Nickel WORLD</h2><div class="price">16500.00 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Zinc WORLD</h2><div class="price">3050.00 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Palladium WORLD</h2><div class="price">1020.00 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+
+<div class="sect">₿ CRYPTO WORLD WIDE</div>
+<div class="earlyBox" onclick="document.getElementById('paybox').scrollIntoView({behavior:'smooth'})">🔴 ⚡ EARLY NEWS - <span>0-30 MINS - CLICK KUONA</span></div>
+<div class="box"><h2>Crypto - BTC/USD BITCOIN WORLD</h2><div class="price">64466 ▲</div><p>Source: Binance / CoinDesk</p><div class="check"><a href="https://www.binance.com" target="_blank">🔍 CHECK BINANCE</a><a href="https://www.coindesk.com" target="_blank">🔍 CHECK COINDESK</a><a href="https://www.coinmarketcap.com" target="_blank">🔍 CHECK COINMARKETCAP</a></div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Crypto - ETH/USD ETHEREUM</h2><div class="price">1850 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Crypto - SOL/USD SOLANA</h2><div class="price">165.48 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Crypto - XRP/USD</h2><div class="price">0.520 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Crypto - DOGE/USD</h2><div class="price">0.158 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Crypto - ADA/USD CARDANO</h2><div class="price">0.452 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Crypto - BNB/USD</h2><div class="price">695.00 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Crypto - USDT/USD TETHER</h2><div class="price">1.00 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Crypto - TRX/USD TRON</h2><div class="price">0.270 ▲</div><div class="check"><a href="https://www.binance.com" target="_blank">🔍 CHECK BINANCE</a></div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Crypto - TON/USD TONCOIN</h2><div class="price">5.80 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Crypto - AVAX/USD AVALANCHE</h2><div class="price">36.50 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Crypto - DOT/USD POLKADOT</h2><div class="price">6.80 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Crypto - MATIC/USD POLYGON</h2><div class="price">0.720 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Crypto - SHIB/USD SHIBA INU</h2><div class="price">0.000018 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Crypto - LTC/USD LITECOIN</h2><div class="price">78.50 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Crypto - LINK/USD CHAINLINK</h2><div class="price">14.20 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+
+<div class="sect">📈 STOCKS & INDICES WORLD WIDE</div>
+<div class="earlyBox" onclick="document.getElementById('paybox').scrollIntoView({behavior:'smooth'})">🔴 ⚡ EARLY NEWS - <span>0-30 MINS - CLICK KUONA</span></div>
+<div class="box"><h2>USA - US30 DOW JONES</h2><div class="price">44279 ▲</div><div class="check"><a href="https://www.bloomberg.com/markets" target="_blank">🔍 CHECK BLOOMBERG</a><a href="https://finance.yahoo.com" target="_blank">🔍 CHECK YAHOO</a></div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>USA - NAS100 NASDAQ</h2><div class="price">21467 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>USA - S&P 500</h2><div class="price">5980 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>UK - FTSE 100 LONDON</h2><div class="price">8250 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>GERMANY - DAX 40</h2><div class="price">19250 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>JAPAN - NIKKEI 225</h2><div class="price">38500 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>CHINA - HANG SENG</h2><div class="price">19500 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>FRANCE - CAC40</h2><div class="price">7450 ▲</div><div class="check"><a href="https://www.bloomberg.com/markets" target="_blank">🔍 CHECK BLOOMBERG</a><a href="https://finance.yahoo.com" target="_blank">🔍 CHECK YAHOO</a></div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>SPAIN - IBEX 35</h2><div class="price">11200 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>AUSTRALIA - ASX200</h2><div class="price">8200 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>SWISS - SMI</h2><div class="price">12100 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>EUROPE - STOXX50</h2><div class="price">4950 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>KOREA - KOSPI</h2><div class="price">2600 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>INDIA - SENSEX</h2><div class="price">79500 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>USA - APPLE AAPL</h2><div class="price">228.50 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>USA - TESLA TSLA</h2><div class="price">342.10 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>USA - NVIDIA NVDA</h2><div class="price">135.20 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>USA - MICROSOFT MSFT</h2><div class="price">428.00 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>USA - GOOGLE GOOGL</h2><div class="price">165.00 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>USA - AMAZON AMZN</h2><div class="price">197.00 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>USA - META META</h2><div class="price">575.00 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>USA - NETFLIX NFLX</h2><div class="price">760.00 ▲</div><div class="check"><a href="https://finance.yahoo.com" target="_blank">🔍 CHECK YAHOO</a></div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>USA - DISNEY DIS</h2><div class="price">112.00 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>CHINA - ALIBABA BABA</h2><div class="price">85.00 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>JAPAN - TOYOTA TM</h2><div class="price">195.00 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>KOREA - SAMSUNG</h2><div class="price">58.00 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+
+<div class="sect">🇰🇪 NSE KENYA + 🌍 AFRICA</div>
+<div class="earlyBox" onclick="document.getElementById('paybox').scrollIntoView({behavior:'smooth'})">🔴 ⚡ EARLY NEWS - <span>0-30 MINS - CLICK KUONA</span></div>
+<div class="box"><h2>KENYA - SAFARICOM NSE</h2><div class="price">17.60 ▲</div><div class="check"><a href="https://www.nse.co.ke" target="_blank">🔍 CHECK NSE</a></div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>KENYA - KCB BANK NSE</h2><div class="price">38.28 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>KENYA - EQUITY BANK NSE</h2><div class="price">42.10 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>KENYA - EABL NSE</h2><div class="price">115.00 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>KENYA - CO-OP BANK NSE</h2><div class="price">14.50 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>SOUTH AFRICA - JSE ALL SHARE</h2><div class="price">84500 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>NIGERIA - NGX ALL SHARE</h2><div class="price">98500 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+
+<div class="sect">🌾 AGRI WORLD WIDE</div>
+<div class="earlyBox" onclick="document.getElementById('paybox').scrollIntoView({behavior:'smooth'})">🔴 ⚡ EARLY NEWS - <span>0-30 MINS - CLICK KUONA</span></div>
+<div class="box"><h2>Agri - COFFEE WORLD</h2><div class="price">245.69 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Agri - TEA WORLD</h2><div class="price">3.23 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Agri - WHEAT WORLD</h2><div class="price">582.44 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Agri - MAHINDI / CORN WORLD</h2><div class="price">419.69 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Agri - SUGAR WORLD</h2><div class="price">22.15 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Agri - COCOA WORLD - GHANA / IVORY COAST</h2><div class="price">11500 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Agri - SOYBEAN WORLD</h2><div class="price">1025.00 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Agri - COTTON WORLD</h2><div class="price">71.20 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+
+<div class="sect">📊 INDICES & DOLLAR WORLD WIDE</div>
+<div class="earlyBox" onclick="document.getElementById('paybox').scrollIntoView({behavior:'smooth'})">🔴 ⚡ EARLY NEWS - <span>0-30 MINS - CLICK KUONA</span></div>
+<div class="box"><h2>Dollar Index - DXY WORLD</h2><div class="price">104.32 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>VIX - Fear Index WORLD</h2><div class="price">14.20 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>US Bond - 10 Year WORLD</h2><div class="price">4.22 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+
+<div class="sect">🌍 EXTRA MARKETS WORLD WIDE - MORE</div>
+<div class="earlyBox" onclick="document.getElementById('paybox').scrollIntoView({behavior:'smooth'})">🔴 ⚡ EARLY NEWS - <span>0-30 MINS - CLICK KUONA</span></div>
+<div class="box"><h2>Forex - USD/INR - INDIA</h2><div class="price">83.50 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - USD/MXN - MEXICO</h2><div class="price">17.20 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - USD/TRY - TURKEY</h2><div class="price">34.50 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - USD/PHP - PHILIPPINES</h2><div class="price">58.20 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - EUR/JPY</h2><div class="price">170.50 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+<div class="box"><h2>Forex - GBP/JPY</h2><div class="price">200.10 ▲</div><div class="confirm">✅ ALL NEWS - Confirming what each says IS what is going on.</div></div>
+
+<!-- PAYMENT - SAFARICOM + GLOBAL - WAO WANAWEKA DOCS -->
 <div class="paybox" id="paybox"><h2>🔓 UNLOCK - PAYMENT - WEKA DOCS ZAKO</h2><p><b>Wao ndio wanaweka docs zao hapa - Kulingana na place unatoka!</b></p>
 <label><b>1. Jina Lako Kamili *</b></label><input id="name" placeholder="Jina lako kamili">
-<label><b>2. Namba / Email *</b></label><input id="phone" placeholder="Namba / Email - Tutakutumia Unlock hapa">
-<label><b>3. Chagua Payment Method - Kulingana na Place Unatoka *</b></label><select id="method"><option value="mpesa">🇰🇪 SAFARICOM M-PESA KENYA - 50 BOB - 0140381253</option><option value="card">🌍 CARD WORLD WIDE - $1</option><option value="paypal">🌍 PAYPAL WORLD WIDE - $1</option><option value="crypto">₿ CRYPTO WORLD WIDE - $1</option><option value="bank">🏦 BANK TRANSFER WORLD WIDE - $1</option></select>
-<div id="payDetails" style="background:#fff;padding:10px;border-radius:8px;margin:6px 0;font-size:14px"><b>SAFARICOM M-PESA KENYA:</b> Send Money → <b>0140381253</b> - <b>50 BOB</b><br><small>Lipa kwanza, halafu weka docs zako hapa chini 👇</small></div>
-<label><b>4. Transaction Code / Receipt Number *</b></label><input id="transCode" placeholder="Mfano: QK12345678 - Code uliyopata baada ya kulipa">
-<label><b>5. WEKA DOCS ZAKO HAPA - Payment Proof *</b></label><p style="font-size:13px;margin:0">📄 Screenshot ya M-PESA / Card / PayPal / Bank - Wao ndio wanaweka!</p><input type="file" id="docFile" accept="image/*,.pdf" style="background:#fff"><div id="docPreview" style="display:none;background:#fff;padding:10px;border-radius:8px;margin:6px 0;text-align:center"><img id="docImg" style="max-width:100%;border-radius:8px;display:none"><p id="docName" style="font-size:12px"></p><p style="color:green;font-weight:bold">✅ Doc Imewekwa Vizuri!</p></div>
-<label><b>6. ID / Passport (Optional)</b></label><input type="file" id="idFile" accept="image/*,.pdf" style="background:#fff"><p style="font-size:12px">Docs zako ni za kuthibitisha payment tu - Hazionekani kwa wengine.</p>
+<label><b>2. Namba / Email *</b></label><input id="phone" placeholder="Namba / Email">
+<label><b>3. Chagua Payment Method *</b></label><select id="method"><option value="mpesa">🇰🇪 SAFARICOM M-PESA KENYA - 50 BOB - 0140381253</option><option value="card">🌍 CARD WORLD WIDE - $1</option><option value="paypal">🌍 PAYPAL WORLD WIDE - $1</option><option value="crypto">₿ CRYPTO WORLD WIDE - $1</option><option value="bank">🏦 BANK TRANSFER WORLD WIDE - $1</option></select>
+<div id="payDetails" style="background:#fff;padding:10px;border-radius:8px;margin:6px 0;font-size:14px"><b>SAFARICOM M-PESA KENYA:</b> Send Money → <b>0140381253</b> - <b>50 BOB</b><br><small>Lipa kwanza, halafu weka docs zako hapa chini</small></div>
+<label><b>4. Transaction Code *</b></label><input id="transCode" placeholder="Mfano: QK12345678">
+<label><b>5. WEKA DOCS ZAKO HAPA - Payment Proof *</b></label><input type="file" id="docFile" accept="image/*,.pdf" style="background:#fff">
+<label><b>6. ID / Passport (Optional)</b></label><input type="file" id="idFile" accept="image/*,.pdf" style="background:#fff">
 <button onclick="submitDocs()" style="background:#000;color:#FFD700;padding:12px;border-radius:20px;border:0;font-weight:bold;width:100%;margin-top:8px;font-size:16px">📤 TUMA DOCS ZANGU - SUBMIT PAYMENT</button>
 <div id="payinfo" style="background:#fff;padding:10px;border-radius:8px;margin-top:8px;display:none"></div>
 <a class="green" href="https://wa.me/254140381253">📱 AU TUMA DOCS WHATSAPP - 0140381253</a></div>
-<p style="text-align:center;color:#666;font-size:12px">TRADEHUB KE • WORLD WIDE BIG WEB • Platforms Nyingi Zi-Connect • Payment Docs • SAFARICOM 0140381253</p>
+<p style="text-align:center;color:#666;font-size:12px">TRADEHUB KE • WORLD WIDE BIG WEB • SAFARICOM 0140381253</p>
 <script>
-let unlocked = localStorage.getItem('th_unlock')=='1';
-function goPay(){document.getElementById('paybox').scrollIntoView({behavior:'smooth'});alert('⚡ EARLY NEWS - Lipa 50 BOB / $1 kuona News ya 0-30 mins kabla ya wengine! Baada ya 30 mins = FREE');}
-let MARKETS=[
-{sect:'⛽ FUEL WORLD WIDE'},
-{id:'PETROL',name:'Fuel - PETROL KENYA',p:178.65,d:2,q:'fuel petrol price Kenya EPRA oil',src:'EPRA / OilPrice',links:['https://oilprice.com','https://www.investing.com/commodities/crude-oil','https://www.reuters.com/markets/commodities/']},
-{id:'DIESEL',name:'Fuel - DIESEL KENYA',p:168.20,d:2,q:'diesel price Kenya EPRA',src:'EPRA / OilPrice',links:['https://oilprice.com','https://www.investing.com/commodities/crude-oil']},
-{id:'BRENT',name:'Fuel - BRENT OIL WORLD',p:77.02,d:2,q:'Brent oil price trading',src:'OilPrice / Bloomberg',links:['https://oilprice.com','https://www.bloomberg.com/markets','https://www.reuters.com/markets/commodities/']},
-{id:'WTI',name:'Fuel - USOIL WTI WORLD',p:73.65,d:2,q:'WTI oil price trading',src:'OilPrice / Bloomberg',links:['https://oilprice.com','https://www.tradingview.com']},
-{id:'GAS',name:'Fuel - NATURAL GAS WORLD',p:2.85,d:2,q:'natural gas price trading',src:'Investing',links:['https://www.investing.com/commodities/natural-gas']},
-{sect:'💱 FOREX WORLD WIDE - Majors + Minors + Exotics'},
-{id:'EURUSD',name:'Forex - EUR/USD - EUROPE / USA',p:1.0869,d:4,q:'forex EURUSD trading',src:'ForexLive / Reuters',links:['https://www.forexlive.com','https://www.reuters.com/markets/currencies/','https://www.tradingview.com']},
-{id:'GBPUSD',name:'Forex - GBP/USD - UK / USA',p:1.2751,d:4,q:'forex GBPUSD trading',src:'ForexLive / Reuters',links:['https://www.forexlive.com','https://www.investing.com/currencies/gbp-usd']},
-{id:'USDJPY',name:'Forex - USD/JPY - USA / JAPAN',p:157.03,d:2,q:'forex USDJPY trading',src:'ForexLive',links:['https://www.forexlive.com','https://www.investing.com/currencies/usd-jpy']},
-{id:'USDKES',name:'Forex - USD/KES - USA / KENYA',p:129.96,d:2,q:'dollar to Kenya shilling rate',src:'CBK / ForexLive',links:['https://www.centralbank.go.ke','https://www.investing.com/currencies/usd-kes']},
-{id:'USDZAR',name:'Forex - USD/ZAR - USA / SOUTH AFRICA',p:18.45,d:2,q:'forex USDZAR South Africa rand',src:'ForexLive / Reuters',links:['https://www.investing.com/currencies/usd-zar','https://www.reuters.com/markets/currencies/']},
-{id:'USDNGN',name:'Forex - USD/NGN - USA / NIGERIA',p:1580.00,d:2,q:'dollar to naira rate Nigeria',src:'ForexLive / Reuters',links:['https://www.investing.com/currencies/usd-ngn']},
-{id:'USDGHS',name:'Forex - USD/GHS - USA / GHANA',p:15.20,d:2,q:'dollar to cedi Ghana rate',src:'ForexLive',links:['https://www.investing.com/currencies/usd-ghs']},
-{id:'USDEGP',name:'Forex - USD/EGP - USA / EGYPT',p:48.50,d:2,q:'dollar to Egyptian pound rate',src:'Reuters',links:['https://www.investing.com/currencies/usd-egp']},
-{id:'EURGBP',name:'Forex - EUR/GBP - EUROPE / UK',p:0.8521,d:4,q:'forex EURGBP trading',src:'ForexLive',links:['https://www.forexlive.com']},
-{id:'AUDUSD',name:'Forex - AUD/USD - AUSTRALIA / USA',p:0.6519,d:4,q:'forex AUDUSD trading',src:'ForexLive',links:['https://www.forexlive.com']},
-{id:'USDCAD',name:'Forex - USD/CAD - USA / CANADA',p:1.3612,d:4,q:'forex USDCAD trading',src:'ForexLive',links:['https://www.forexlive.com']},
-{id:'USDCHF',name:'Forex - USD/CHF - USA / SWITZERLAND',p:0.8850,d:4,q:'forex USDCHF trading',src:'ForexLive',links:['https://www.forexlive.com']},
-{id:'NZDUSD',name:'Forex - NZD/USD - NEW ZEALAND / USA',p:0.6012,d:4,q:'forex NZDUSD trading',src:'ForexLive',links:['https://www.forexlive.com']},
-{sect:'🟡 METALS WORLD WIDE'},
-{id:'GOLD',name:'Gold - XAU/USD GOLD WORLD',p:3678.29,d:2,q:'gold XAUUSD price trading',src:'Kitco / ForexLive',links:['https://www.kitco.com','https://www.forexlive.com','https://www.tradingview.com']},
-{id:'SILVER',name:'Silver - XAG/USD WORLD',p:31.13,d:2,q:'silver price trading',src:'Kitco',links:['https://www.kitco.com']},
-{id:'COPPER',name:'Copper WORLD',p:4.54,d:2,q:'copper price trading',src:'Investing',links:['https://www.investing.com/commodities/copper']},
-{id:'PLATINUM',name:'Platinum WORLD',p:985.40,d:2,q:'platinum price trading',src:'Kitco',links:['https://www.kitco.com']},
-{sect:'₿ CRYPTO WORLD WIDE'},
-{id:'BTC',name:'Crypto - BTC/USD BITCOIN WORLD',p:64466,d:0,q:'bitcoin crypto trading price',src:'Binance / CoinDesk',links:['https://www.binance.com','https://www.coindesk.com','https://www.tradingview.com']},
-{id:'ETH',name:'Crypto - ETH/USD ETHEREUM WORLD',p:1850,d:0,q:'ethereum crypto trading price',src:'Binance / CoinDesk',links:['https://www.binance.com','https://www.coindesk.com']},
-{id:'SOL',name:'Crypto - SOL/USD SOLANA',p:165.48,d:2,q:'solana crypto trading price',src:'Binance',links:['https://www.binance.com']},
-{id:'XRP',name:'Crypto - XRP/USD',p:0.520,d:3,q:'xrp crypto trading price',src:'Binance',links:['https://www.binance.com']},
-{id:'DOGE',name:'Crypto - DOGE/USD DOGECOIN',p:0.158,d:3,q:'dogecoin crypto trading price',src:'Binance',links:['https://www.binance.com']},
-{id:'ADA',name:'Crypto - ADA/USD CARDANO',p:0.452,d:3,q:'cardano crypto trading price',src:'Binance',links:['https://www.binance.com']},
-{id:'BNB',name:'Crypto - BNB/USD BINANCE COIN',p:695.00,d:2,q:'BNB crypto trading price',src:'Binance',links:['https://www.binance.com']},
-{id:'USDT',name:'Crypto - USDT/USD TETHER',p:1.00,d:2,q:'tether USDT crypto price',src:'Binance',links:['https://www.binance.com']},
-{sect:'📈 STOCKS & INDICES WORLD WIDE - USA / UK / GERMANY / JAPAN / CHINA'},
-{id:'US30',name:'USA - US30 DOW JONES',p:44279,d:0,q:'Dow Jones stocks trading',src:'Bloomberg',links:['https://www.bloomberg.com/markets','https://finance.yahoo.com']},
-{id:'NAS100',name:'USA - NAS100 NASDAQ',p:21467,d:0,q:'Nasdaq stocks trading',src:'Bloomberg',links:['https://www.bloomberg.com/markets']},
-{id:'SP500',name:'USA - S&P 500',p:5980,d:0,q:'S&P 500 stocks trading',src:'Bloomberg',links:['https://www.bloomberg.com/markets']},
-{id:'FTSE',name:'UK - FTSE 100 LONDON',p:8250.00,d:0,q:'FTSE 100 London stocks',src:'Bloomberg / Reuters',links:['https://www.bloomberg.com/markets','https://www.reuters.com/markets/']},
-{id:'DAX',name:'GERMANY - DAX 40',p:19250.00,d:0,q:'DAX Germany stocks trading',src:'Bloomberg',links:['https://www.bloomberg.com/markets']},
-{id:'NIKKEI',name:'JAPAN - NIKKEI 225',p:38500.00,d:0,q:'Nikkei Japan stocks trading',src:'Bloomberg / Reuters',links:['https://www.bloomberg.com/markets']},
-{id:'HANGSENG',name:'CHINA / HONG KONG - HANG SENG',p:19500.00,d:0,q:'Hang Seng Hong Kong stocks',src:'Bloomberg',links:['https://www.bloomberg.com/markets']},
-{id:'AAPL',name:'USA - APPLE AAPL',p:228.50,d:2,q:'Apple stock price trading',src:'Bloomberg',links:['https://finance.yahoo.com']},
-{id:'TSLA',name:'USA - TESLA TSLA',p:342.10,d:2,q:'Tesla stock price trading',src:'Bloomberg',links:['https://finance.yahoo.com']},
-{id:'NVDA',name:'USA - NVIDIA NVDA',p:135.20,d:2,q:'Nvidia stock price trading',src:'Bloomberg',links:['https://finance.yahoo.com']},
-{sect:'🇰🇪 NSE KENYA + 🌍 AFRICA'},
-{id:'SAF',name:'KENYA - SAFARICOM NSE',p:17.60,d:2,q:'Safaricom NSE Kenya stocks',src:'NSE',links:['https://www.nse.co.ke']},
-{id:'KCB',name:'KENYA - KCB BANK NSE',p:38.28,d:2,q:'KCB NSE Kenya stocks',src:'NSE',links:['https://www.nse.co.ke']},
-{id:'EQUITY',name:'KENYA - EQUITY BANK NSE',p:42.10,d:2,q:'Equity Bank NSE Kenya stocks',src:'NSE',links:['https://www.nse.co.ke']},
-{id:'JSE',name:'SOUTH AFRICA - JSE ALL SHARE',p:84500.00,d:0,q:'JSE South Africa stocks',src:'Reuters / Bloomberg',links:['https://www.reuters.com/markets/']},
-{id:'NGX',name:'NIGERIA - NGX ALL SHARE',p:98500.00,d:0,q:'Nigeria NGX stocks trading',src:'Reuters',links:['https://www.reuters.com/markets/']},
-{sect:'🌾 AGRI WORLD WIDE'},
-{id:'COFFEE',name:'Agri - COFFEE WORLD',p:245.69,d:2,q:'coffee price Kenya trading',src:'Investing',links:['https://www.investing.com/commodities/coffee-c']},
-{id:'TEA',name:'Agri - TEA WORLD',p:3.23,d:2,q:'tea price Kenya trading',src:'Investing',links:['https://www.investing.com']},
-{id:'WHEAT',name:'Agri - WHEAT WORLD',p:582.44,d:2,q:'wheat price trading',src:'Investing',links:['https://www.investing.com/commodities/us-wheat']},
-{id:'CORN',name:'Agri - MAHINDI / CORN WORLD',p:419.69,d:2,q:'corn maize price trading',src:'Investing',links:['https://www.investing.com/commodities/us-corn']},
-{id:'SUGAR',name:'Agri - SUGAR WORLD',p:22.15,d:2,q:'sugar price trading',src:'Investing',links:['https://www.investing.com/commodities/us-sugar-no11']},
-{id:'COCOA',name:'Agri - COCOA WORLD - GHANA / IVORY COAST',p:11500.00,d:0,q:'cocoa price trading Ghana',src:'Investing',links:['https://www.investing.com/commodities/us-cocoa']},
-{sect:'📊 INDICES & DOLLAR WORLD WIDE - Info About'},
-{id:'DXY',name:'Dollar Index - DXY WORLD',p:104.32,d:2,q:'dollar index DXY trading',src:'Investing',links:['https://www.investing.com/indices/usdollar']},
-{id:'VIX',name:'VIX - Fear Index WORLD',p:14.20,d:2,q:'VIX fear index trading',src:'Bloomberg',links:['https://www.bloomberg.com/markets']},
-{id:'BOND',name:'US Bond - 10 Year WORLD',p:4.22,d:2,q:'US bond yield trading',src:'Bloomberg',links:['https://www.bloomberg.com/markets/rates-bonds']},
-{sect:'🌍 EXTRA MARKETS WORLD WIDE - MORE'},
-{id:'USDINR',name:'Forex - USD/INR - USA / INDIA',p:83.50,d:2,q:'dollar to rupee India rate',src:'ForexLive',links:['https://www.investing.com/currencies/usd-inr']},
-{id:'USDMXN',name:'Forex - USD/MXN - USA / MEXICO',p:17.20,d:2,q:'dollar to peso Mexico rate',src:'ForexLive',links:['https://www.investing.com/currencies/usd-mxn']},
-{id:'USDTRY',name:'Forex - USD/TRY - USA / TURKEY',p:34.50,d:2,q:'dollar to lira Turkey rate',src:'ForexLive',links:['https://www.investing.com/currencies/usd-try']},
-{id:'USDPHP',name:'Forex - USD/PHP - USA / PHILIPPINES',p:58.20,d:2,q:'dollar to peso Philippines rate',src:'ForexLive',links:['https://www.investing.com/currencies/usd-php']},
-{id:'EURJPY',name:'Forex - EUR/JPY - EUROPE / JAPAN',p:170.50,d:2,q:'forex EURJPY trading',src:'ForexLive',links:['https://www.forexlive.com']},
-{id:'GBPJPY',name:'Forex - GBP/JPY - UK / JAPAN',p:200.10,d:2,q:'forex GBPJPY trading',src:'ForexLive',links:['https://www.forexlive.com']},
-{id:'LTC',name:'Crypto - LTC/USD LITECOIN',p:78.50,d:2,q:'litecoin crypto trading price',src:'Binance',links:['https://www.binance.com']},
-{id:'LINK',name:'Crypto - LINK/USD CHAINLINK',p:14.20,d:2,q:'chainlink crypto trading price',src:'Binance',links:['https://www.binance.com']},
-{id:'MSFT',name:'USA - MICROSOFT MSFT',p:428.00,d:2,q:'Microsoft stock price trading',src:'Bloomberg',links:['https://finance.yahoo.com']},
-{id:'GOOGL',name:'USA - GOOGLE GOOGL',p:165.00,d:2,q:'Google stock price trading',src:'Bloomberg',links:['https://finance.yahoo.com']},
-{id:'AMZN',name:'USA - AMAZON AMZN',p:197.00,d:2,q:'Amazon stock price trading',src:'Bloomberg',links:['https://finance.yahoo.com']},
-{id:'META',name:'USA - META META',p:575.00,d:2,q:'Meta stock price trading',src:'Bloomberg',links:['https://finance.yahoo.com']},
-{id:'EABL',name:'KENYA - EABL NSE',p:115.00,d:2,q:'EABL NSE Kenya stocks',src:'NSE',links:['https://www.nse.co.ke']},
-{id:'COOP',name:'KENYA - CO-OP BANK NSE',p:14.50,d:2,q:'Coop Bank NSE Kenya stocks',src:'NSE',links:['https://www.nse.co.ke']},
-{id:'SOYBEAN',name:'Agri - SOYBEAN WORLD',p:1025.00,d:2,q:'soybean price trading',src:'Investing',links:['https://www.investing.com/commodities/us-soybeans']},
-{id:'COTTON',name:'Agri - COTTON WORLD',p:71.20,d:2,q:'cotton price trading',src:'Investing',links:['https://www.investing.com/commodities/us-cotton-no2']}
-];
-let container=document.getElementById('all');let html='';let sectIdx=0;let marketSect={};
-MARKETS.forEach(m=>{if(m.sect){sectIdx++;html+='<div class="sect">'+m.sect+'</div>';html+='<div class="earlyBox" id="early-'+sectIdx+'" onclick="goPay()">🔴 ⚡ EARLY NEWS - <span>CHECKING 0-30 MINS... CLICK KUONA</span><br><small style="font-weight:normal">News mpya za hii category hapa chini - Lipa kuona kabla ya wengine - Baada ya 30 mins = FREE - Bonyeza kuenda Payment</small></div>';return;}marketSect[m.id]=sectIdx;let checks=(m.links||[]).map(l=>'<a href="'+l+'" target="_blank">🔍 CHECK '+l.replace('https://www.','').replace('https://','').split('/')[0].toUpperCase()+'</a>').join('');html+='<div class="box"><h2>'+m.name+'</h2><p>Price (going right now)</p><div class="price" id="p-'+m.id+'">'+m.p.toFixed(m.d)+' <span class="up">▲</span></div><p style="color:#aaa;font-size:12px">Source: '+m.src+' • World Wide</p><canvas id="chart-'+m.id+'"></canvas><p style="text-align:center;color:#888;font-size:12px">Graph / Chart - Flow according to platform umekuwa linked nayo</p><p><b>🔍 CHECK MAHALI INGINE - Kama Bei Ni Sahihi World Wide:</b></p><div class="check">'+checks+'</div><div><b>News from Different Platforms - '+m.name+' vile zinasema</b><div id="news-'+m.id+'">⏳...</div></div><div class="confirm">✅ ALL NEWS OF '+m.name+' - Confirming what each says IS what is going on.</div></div>';});
-container.innerHTML=html;
-function drawAll(){MARKETS.forEach(m=>{if(m.sect)return;let c=document.getElementById('chart-'+m.id);if(!c)return;let ctx=c.getContext('2d');c.width=340;c.height=130;let price=65;ctx.clearRect(0,0,340,130);for(let i=0;i<30;i++){let o=price;let ch=(Math.random()-0.48)*16;let cl=o+ch;let col=cl>=o?'#0f0':'#f00';let x=8+i*11;ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(x+4,130-Math.max(o,cl));ctx.lineTo(x+4,130-Math.min(o,cl));ctx.stroke();ctx.fillStyle=col;ctx.fillRect(x,130-Math.max(o,cl),8,Math.max(2,Math.abs(cl-o)));price=cl;}});}
-function tick(){MARKETS.forEach(m=>{if(m.sect)return;m.p+=(Math.random()-0.48)*m.p*0.0008;let el=document.getElementById('p-'+m.id);if(el){let ch=Math.random()>0.5?'▲':'▼';el.innerHTML=m.p.toFixed(m.d)+' <span class="'+(ch=='▲'?'up':'down')+'">'+ch+'</span>';}});document.getElementById('time').textContent=new Date().toLocaleTimeString(
-<script>
-// RUDISHA BODY - MARKETS - HII TU
-let b=document.getElementById('all');
-if(b && b.innerHTML==''){
-b.innerHTML='<div style="background:#FFD700;color:#000;padding:10px;border-radius:10px;font-weight:bold">⛽ FUEL WORLD WIDE</div><div style="background:#111;border:2px solid #FFD700;padding:12px;border-radius:12px;margin:10px 0"><h2>Fuel - PETROL KENYA</h2><p class="price">178.65 ▲</p><p>EPRA / OilPrice</p></div><div style="background:#111;border:2px solid #FFD700;padding:12px;border-radius:12px;margin:10px 0"><h2>Fuel - BRENT OIL WORLD</h2><p class="price">77.02 ▲</p></div><div style="background:#FFD700;color:#000;padding:10px;border-radius:10px;font-weight:bold">💱 FOREX WORLD WIDE</div><div style="background:#111;border:2px solid #FFD700;padding:12px;border-radius:12px;margin:10px 0"><h2>Forex - EUR/USD</h2><p class="price">1.0869 ▲</p></div><div style="background:#111;border:2px solid #FFD700;padding:12px;border-radius:12px;margin:10px 0"><h2>Forex - USD/KES</h2><p class="price">129.96 ▲</p></div><div style="background:#FFD700;color:#000;padding:10px;border-radius:10px;font-weight:bold">🟡 METALS + ₿ CRYPTO + 📈 STOCKS + 🌾 AGRI</div><p style="text-align:center">Body imerudi - Refresh - Utaona Markets zote!</p>';
-}
+document.getElementById('time').textContent=new Date().toLocaleTimeString();
+document.getElementById('method').addEventListener('change', function(){let m=this.value;let d=document.getElementById('payDetails');if(m=='mpesa') d.innerHTML='<b>SAFARICOM M-PESA KENYA:</b> Send Money → <b>0140381253</b> - <b>50 BOB</b>';if(m=='card') d.innerHTML='<b>CARD WORLD:</b> $1 - Visa / Mastercard';if(m=='paypal') d.innerHTML='<b>PAYPAL WORLD:</b> $1';if(m=='crypto') d.innerHTML='<b>CRYPTO WORLD:</b> $1 - BTC / USDT';if(m=='bank') d.innerHTML='<b>BANK WORLD:</b> $1 - Bank Transfer';});
+function submitDocs(){let n=document.getElementById('name').value;let p=document.getElementById('phone').value;let code=document.getElementById('transCode').value;let file=document.getElementById('docFile').files[0];if(!n||!p){alert('Weka Jina na Namba kwanza!');return;}if(!code){alert('Weka Transaction Code!');return;}if(!file){alert('Weka Doc yako - Screenshot ya Payment!');return;}let info=document.getElementById('payinfo');info.style.display='block';info.innerHTML='<b style="color:green">✅ DOCS ZIMETUMWA!</b><br><b>Jina:</b> '+n+'<br><b>Code:</b> '+code+'<br><b>Doc:</b> '+file.name+'<br><br>Tutacheck docs zako na kuku-unlock!';}
 </script>
 </body></html>

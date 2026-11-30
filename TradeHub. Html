@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRADEHUB KE - Worldwide Trading News</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f1115;color:#fff}
+.ticker{background:#c00;overflow:hidden;white-space:nowrap;padding:8px 0;font-size:13px;font-weight:bold}
+.ticker span{display:inline-block;padding-left:30px;animation:move 35s linear infinite}
+@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+header{background:#15171c;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;border-bottom:2px solid #f5c518}
+.logo{font-size:23px;font-weight:900} .logo b{color:#f5c518}
+.btn{background:#f5c518;color:#000;padding:10px 16px;border-radius:20px;font-weight:900;text-decoration:none;font-size:13px}
+.hero{padding:28px 20px}
+.hero h1{font-size:30px;line-height:1.15} .hero p{color:#aaa;margin-top:8px;font-size:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:20px}
+.card{background:#1c1f26;padding:15px;border-radius:12px;border:1px solid #2a2e39}
+.card h3{font-size:12px;color:#aaa} .card .price{font-size:22px;font-weight:900;margin:7px 0} .up{color:#00d68f} .down{color:#ff4d4d}
+.section{padding:0 20px 10px} .section h2{font-size:21px;border-left:5px solid #f5c518;padding-left:10px;margin:28px 0 12px}
+.news-card{background:#1c1f26;padding:14px;border-radius:10px;margin-bottom:12px;display:flex;gap:12px}
+.news-card img{width:95px;height:75px;object-fit:cover;border-radius:8px;background:#333}
+.news-card h4{font-size:15px;line-height:1.3} .news-card p{font-size:12px;color:#aaa;margin-top:6px} .news-card a{color:#f5c518;text-decoration:none;font-weight:bold;font-size:13px}
+.pay{background:#f5c518;color:#000;margin:20px;padding:22px;border-radius:14px}
+.pay h2{font-size:24px;text-align:center} .pay-box{background:#fff;color:#000;padding:16px;border-radius:10px;margin-top:15px}
+.pay-box b{font-size:18px} .step{margin:8px 0;font-size:14px;line-height:1.5}
+.pay a{display:block;background:#25D366;color:#fff;text-align:center;padding:14px;border-radius:25px;margin-top:12px;text-decoration:none;font-weight:900}
+footer{padding:20px;text-align:center;color:#777;font-size:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="ticker"><span id="ticker">LOADING WORLDWIDE MARKETS... GOLD • OIL • S&P 500 • NASDAQ • BTC • EUR/USD • USD/KES •</span></div>
+<header><div class="logo">TRADE<b>HUB</b> KE</div><a class="btn" href="#pay">JOIN 50 BOB</a></header>
+<div class="hero"><h1>Worldwide Trading News, Live.<br>Every Market. Every Country.</h1><p>USA • Europe • Asia • Africa • Gold • Oil • Stocks • Forex • Crypto • Commodities - Reuters, Bloomberg, CNBC via NewsAPI</p><p id="lastUpdate" style="color:#f5c518;font-size:12px;margin-top:10px"></p></div>
+<div class="cards">
+<div class="card"><h3>GOLD</h3><div class="price">$2,650.40</div><div class="up">+0.85% Today</div></div>
+<div class="card"><h3>BRENT OIL</h3><div class="price">$73.42</div><div class="down">-0.42%</div></div>
+<div class="card"><h3>BITCOIN</h3><div class="price" id="btcPrice">Loading...</div><div id="btcChange">-</div></div>
+<div class="card"><h3>S&P 500</h3><div class="price">5,987.12</div><div class="up">+0.45%</div></div>
+<div class="card"><h3>NASDAQ</h3><div class="price">19,842.10</div><div class="up">+0.62%</div></div>
+<div class="card"><h3>EUR/USD</h3><div class="price">1.0842</div><div class="up">+0.12%</div></div>
+<div class="card"><h3>USD/KES</h3><div class="price">129.50</div><div class="down">-0.10%</div></div>
+<div class="card"><h3>SAFARICOM (NSE)</h3><div class="price">KSh 16.85</div><div class="up">+1.20%</div></div>
+</div>
+<div class="section">
+<h2>🌍 WORLD TRADING NEWS</h2><div id="worldNews">Loading...</div>
+<h2>📈 STOCKS - USA, EUROPE, ASIA, NSE</h2><div id="stocksNews">Loading...</div>
+<h2>🟡 GOLD & SILVER</h2><div id="goldNews">Loading...</div>
+<h2>⛽ OIL, PETROL & COMMODITIES</h2><div id="oilNews">Loading...</div>
+<h2>💱 FOREX - WORLD CURRENCIES</h2><div id="forexNews">Loading...</div>
+<h2>₿ CRYPTO WORLDWIDE</h2><div id="cryptoNews">Loading...</div>
+</div>
+<div class="pay" id="pay">
+<h2>JOIN PREMIUM - 50 BOB / WEEK</h2>
+<p style="text-align:center;margin-top:8px">Signals kila siku • Gold • Oil • Forex • Crypto • Stocks</p>
+<div class="pay-box">
+<b>💚 LIPA NA M-PESA - 0140381253</b>
+<div class="step"><b>1.</b> Ingia M-Pesa → Send Money</div>
+<div class="step"><b>2.</b> Namba: <b style="font-size:20px">0140381253</b></div>
+<div class="step"><b>3.</b> Kiasi: <b>50 BOB</b></div>
+<div class="step"><b>4.</b> Jina: <b>Eleazar Ojala</b></div>
+<div class="step"><b>5.</b> Tuma Screenshot kwa WhatsApp hapa chini 👇</div>
+</div>
+<a href="https://wa.me/254140381253?text=Nimelipa%20PREMIUM%2050%20-%20Namba%20yangu%20ni">📲 TUMA SCREENSHOT WHATSAPP → 0140381253</a>
+</div>
+<footer>TRADEHUB KE • Worldwide Trading News • Source: NewsAPI (Reuters, Bloomberg, CNBC)<br>Disclaimer: Sio financial advice. Trading ina risk.<br>Contact: 0140381253 • © 2026 TradeHub KE</footer>
+<script>
+const KEY="2aac6e445c97481281667c669f0c5203";
+async function load(q,el){
+try{
+let r=await fetch(`https://newsapi.org/v2/everything?q=${encodeURIComponent(q)}&language=en&sortBy=publishedAt&pageSize=4&apiKey=${KEY}`);
+let d=await r.json();
+if(!d.articles) throw 0;
+document.getElementById(el).innerHTML=d.articles.map(a=>`<div class="news-card"><img src="${a.urlToImage||'https://via.placeholder.com/95x75'}"><div><h4>${a.title}</h4><p>${a.source.name} • ${new Date(a.publishedAt).toLocaleString()}<br>${(a.description||'').slice(0,95)}...</p><a href="${a.url}" target="_blank">Soma Zaidi →</a></div></div>`).join('');
+}catch(e){document.getElementById(el).innerHTML="<p>Loading news... refresh page.</p>"}
+}
+load("trading stock market world","worldNews");
+load("stock market Apple Tesla Nasdaq","stocksNews");
+load("gold silver price","goldNews");
+load("oil petrol OPEC commodities","oilNews");
+load("forex currency dollar euro","forexNews");
+load("bitcoin crypto ethereum","cryptoNews");
+async function btc(){
+try{let r=await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true");let d=await r.json();
+document.getElementById("btcPrice").textContent="$"+d.bitcoin.usd.toLocaleString();
+document.getElementById("btcChange").innerHTML=`<span class="${d.bitcoin.usd_24h_change>=0?'up':'down'}">${d.bitcoin.usd_24h_change.toFixed(2)}% 24h</span>`;
+document.getElementById("ticker").textContent=`GOLD $2650 +0.85% • OIL $73.42 • BTC $${d.bitcoin.usd.toLocaleString()} • S&P 500 5987 • NASDAQ 19842 • EUR/USD 1.0842 • USD/KES 129.50 • LIVE WORLDWIDE •`;
+document.getElementById("lastUpdate").textContent="Last Updated: "+new Date().toLocaleString();
+}catch(e){}
+} btc();
+</script>
+</body>
+</html>

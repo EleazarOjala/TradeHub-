@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -7,32 +6,22 @@
 <title>TRADEHUB KE - WORLD WIDE - LIVE</title>
 <style>
 body{background:#0f172a;color:#e2e8f0;font-family:Arial,sans-serif;margin:0;padding:12px;font-size:13px}
-h1{font-size:19px;margin:6px 0}
-h1 span{color:#38bdf8}
+h1{font-size:19px;margin:6px 0}h1 span{color:#38bdf8}
 .sub{color:#94a3b8;font-size:11px}
 .livepill{display:inline-block;border:1px solid #22c55e;color:#4ade80;padding:2px 7px;border-radius:20px;font-size:10px}
 .sect{background:#1e293b;padding:8px 10px;border-radius:6px;font-size:12px;font-weight:700;margin:14px 0 6px;display:flex;justify-content:space-between}
 .sect small{color:#94a3b8;font-weight:400}
 .row{background:#1e293b;padding:9px 10px;border-radius:6px;margin:4px 0;cursor:pointer;display:flex;justify-content:space-between}
-.row b{font-size:12.5px;font-weight:500}
-.price{font-size:12.5px;font-weight:700}
-.up{color:#34d399}
-.down{color:#f87171}
+.row b{font-size:12.5px;font-weight:500}.price{font-size:12.5px;font-weight:700}.up{color:#34d399}.down{color:#f87171}
 .detail{display:none;background:#0b1220;border:1px solid #1e293b;border-radius:6px;padding:10px;margin:-2px 0 8px}
 .detail iframe{width:100%;height:210px;border:0;border-radius:4px;background:#fff}
-.step{font-size:10px;color:#38bdf8;font-weight:700;margin:10px 0 4px}
-.step:first-child{margin-top:0}
+.step{font-size:10px;color:#38bdf8;font-weight:700;margin:10px 0 4px}.step:first-child{margin-top:0}
 .livebox{background:#0f172a;border:1px solid #334155;border-radius:6px;padding:8px;display:flex;justify-content:space-between;align-items:center}
-.livebox b{font-size:14px}
-.trusted{font-size:10.5px;color:#94a3b8;margin-top:3px}
+.livebox b{font-size:14px}.trusted{font-size:10.5px;color:#94a3b8;margin-top:3px}
 .check a,.catfoot a{display:inline-block;background:#0f172a;color:#94a3b8;border:1px solid #334155;padding:6px 8px;border-radius:4px;font-size:10.5px;text-decoration:none;margin:2px}
-.box30{background:#1e293b;border:1px solid #334155;border-radius:6px;padding:7px 9px;font-size:11px}
-.box30.hot{border-color:#ef4444}
-.box30.hot b{color:#f87171}
-.oldbox{background:#0f172a;border:1px solid #1e293b;border-radius:6px;padding:8px}
-.oldbox a{color:#94a3b8;font-size:11px;display:block;margin:3px 0;text-decoration:none}
-.catfoot{background:#0b1220;border:1px solid #1e293b;border-radius:6px;padding:10px;margin:6px 0 14px}
-.catfoot b{font-size:11px}
+.box30{background:#1e293b;border:1px solid #334155;border-radius:6px;padding:7px 9px;font-size:11px}.box30.hot{border-color:#ef4444}.box30.hot b{color:#f87171}
+.oldbox{background:#0f172a;border:1px solid #1e293b;border-radius:6px;padding:8px}.oldbox a{color:#94a3b8;font-size:11px;display:block;margin:3px 0;text-decoration:none}
+.catfoot{background:#0b1220;border:1px solid #1e293b;border-radius:6px;padding:10px;margin:6px 0 14px}.catfoot b{font-size:11px}
 .paybox{background:#f8fafc;color:#0f172a;padding:14px;border-radius:8px;margin-top:18px}
 .paybox input,.paybox select{width:100%;padding:9px;margin:5px 0;border-radius:6px;border:1px solid #cbd5e1;box-sizing:border-box;font-size:12px}
 .btn{background:#0f172a;color:#fff;padding:10px;border-radius:6px;border:0;font-weight:700;width:100%;margin-top:6px}
@@ -49,13 +38,7 @@ h1 span{color:#38bdf8}
 <label><b style="font-size:11px">Full Name *</b></label><input id="name" placeholder="Full name">
 <label><b style="font-size:11px">Phone / Email *</b></label><input id="phone" placeholder="Phone / Email">
 <label><b style="font-size:11px">Payment Method *</b></label>
-<select id="method">
-<option value="mpesa">Kenya — M-PESA — 50 BOB — 0140381253</option>
-<option value="card">World — Card — $1</option>
-<option value="paypal">World — PayPal — $1</option>
-<option value="crypto">World — Crypto — $1</option>
-<option value="bank">World — Bank Transfer — $1</option>
-</select>
+<select id="method"><option value="mpesa">Kenya — M-PESA — 50 BOB — 0140381253</option><option value="card">World — Card — $1</option><option value="paypal">World — PayPal — $1</option><option value="crypto">World — Crypto — $1</option><option value="bank">World — Bank Transfer — $1</option></select>
 <div id="payDetails" style="background:#fff;padding:9px;border-radius:6px;font-size:12px;border:1px solid #e2e8f0"><b>M-PESA Kenya:</b> Send Money → <b>0140381253</b> — <b>50 BOB</b></div>
 <label><b style="font-size:11px">Transaction Code *</b></label><input id="transCode" placeholder="e.g. QK12345678">
 <label><b style="font-size:11px">Payment Proof *</b></label><input type="file" id="docFile" accept="image/*,.pdf">
@@ -66,13 +49,8 @@ h1 span{color:#38bdf8}
 </div>
 <p style="text-align:center;color:#64748b;font-size:10.5px">TRADEHUB KE • Safaricom 0140381253</p>
 <script>
-function tog(id){
-var d=document.getElementById('d-'+id);
-d.style.display=(d.style.display=='block')?'none':'block';
-}
-function tv(sym){
-return 'https://s.tradingview.com/widgetembed/?frameElementId=tv&symbol='+encodeURIComponent(sym)+'&interval=15&hidesidetoolbar=1&symboledit=1&saveimage=1&toolbarbg=f1f3f6&studies=[]&theme=Dark&style=1&timezone=Africa%2FNairobi&withdateranges=1&hideideas=1';
-}
+function tog(id){var d=document.getElementById('d-'+id);d.style.display=(d.style.display=='block')?'none':'block';}
+function tv(sym){return 'https://s.tradingview.com/widgetembed/?frameElementId=tv&symbol='+encodeURIComponent(sym)+'&interval=15&hidesidetoolbar=1&symboledit=1&saveimage=1&toolbarbg=f1f3f6&studies=[]&theme=Dark&style=1&timezone=Africa%2FNairobi&withdateranges=1&hideideas=1';}
 var CATS=[
 {title:'FOREX — MOST TRADED',sub:'Most Agent • No.1'},
 {title:'INDICES — No.2',sub:'Index Nzima'},
@@ -85,10 +63,7 @@ var CATS=[
 {title:'ETFs • BONDS • FUTURES — No.9',sub:'Pro Traders'}
 ];
 var MARKETS=[];
-function add(cat,id,n,p,tvS,live,trust,trustUrl,n30,links){
-MARKETS.push({cat:cat,id:id,n:n,p:p,q:n,tv:tvS,live:live,trust:trust,trustUrl:trustUrl,n30:n30,l:links});
-}
-// FOREX 26
+function add(cat,id,n,p,tvS,live,trust,trustUrl,n30,links){MARKETS.push({cat:cat,id:id,n:n,p:p,q:n,tv:tvS,live:live,trust:trust,trustUrl:trustUrl,n30:n30,l:links});}
 add(0,'EURUSD','EUR/USD — Europe / USA','1.0869','OANDA:EURUSD','FX:EUR','ForexLive','https://www.forexlive.com','EUR/USD moves on US Jobs + ECB — 12 mins ago',['https://www.forexlive.com','https://www.tradingview.com/symbols/EURUSD/','https://www.investing.com/currencies/eur-usd','https://www.reuters.com/markets/','https://www.bloomberg.com/markets','https://finance.yahoo.com/quote/EURUSD=X/']);
 add(0,'USDJPY','USD/JPY — USA / Japan','157.03','OANDA:USDJPY','FX:JPY','ForexLive','https://www.forexlive.com','USD/JPY up on BoJ talk — 18 mins ago',['https://www.forexlive.com','https://www.tradingview.com/symbols/USDJPY/','https://www.investing.com/currencies/usd-jpy']);
 add(0,'GBPUSD','GBP/USD — UK / USA','1.2751','OANDA:GBPUSD','FX:GBP','ForexLive','https://www.forexlive.com',null,['https://www.forexlive.com','https://www.tradingview.com/symbols/GBPUSD/','https://www.investing.com/currencies/gbp-usd']);
@@ -115,7 +90,6 @@ add(0,'USDIDR','USD/IDR — Indonesia','15800','OANDA:USDIDR','FX:IDR','Investin
 add(0,'USDKRW','USD/KRW — Korea','1375.00','OANDA:USDKRW','FX:KRW','Investing','https://www.investing.com/currencies/usd-krw',null,['https://www.investing.com/currencies/usd-krw']);
 add(0,'USDPHP','USD/PHP — Philippines','58.20','OANDA:USDPHP','FX:PHP','Investing','https://www.investing.com/currencies/usd-php',null,['https://www.investing.com/currencies/usd-php']);
 add(0,'USDPLN','USD/PLN — Poland','3.98','OANDA:USDPLN','FX:PLN','Investing','https://www.investing.com/currencies/usd-pln',null,['https://www.investing.com/currencies/usd-pln']);
-// INDICES
 add(1,'SP500','S&P 500 — USA','7328.27','OANDA:SPX500USD','ST:^GSPC','Bloomberg','https://www.bloomberg.com/markets','S&P up on AI rebound — 18 mins ago',['https://www.bloomberg.com/markets','https://finance.yahoo.com/quote/%5EGSPC/','https://www.tradingview.com/symbols/SPX/']);
 add(1,'NAS100','NAS100 — Nasdaq USA','24263.15','NASDAQ:NDX','ST:^IXIC','Bloomberg','https://www.bloomberg.com/markets','Nasdaq up 0.9% — 18 mins ago',['https://www.bloomberg.com/markets','https://finance.yahoo.com/quote/%5EIXIC/']);
 add(1,'US30','US30 — Dow Jones USA','51012.51','DJ:DJI','ST:^DJI','Bloomberg','https://www.bloomberg.com/markets',null,['https://www.bloomberg.com/markets','https://finance.yahoo.com/quote/%5EDJI/']);
@@ -124,7 +98,6 @@ add(1,'FTSE','FTSE 100 — London','8250','OANDA:UK100GBP','ST:^FTSE','Bloomberg
 add(1,'NIKKEI','Nikkei 225 — Japan','38500','OANDA:JP225USD','ST:^N225','Bloomberg','https://www.bloomberg.com/markets',null,['https://www.bloomberg.com/markets','https://finance.yahoo.com/quote/%5EN225/']);
 add(1,'HANGSENG','Hang Seng — China','19500','HKEX:HSI','ST:^HSI','Bloomberg','https://www.bloomberg.com/markets',null,['https://www.bloomberg.com/markets','https://finance.yahoo.com/quote/%5EHSI/']);
 add(1,'DXY','Dollar Index — DXY','104.32','TVC:DXY','ST:DX-Y.NYB','TradingView','https://www.tradingview.com/symbols/TVC-DXY/',null,['https://www.investing.com/indices/usdollar','https://www.tradingview.com/symbols/TVC-DXY/']);
-// STOCKS
 add(2,'AAPL','Apple — AAPL','354.00','NASDAQ:AAPL','ST:aapl.us','Yahoo Finance','https://finance.yahoo.com/quote/AAPL/','Apple leads gains — 22 mins ago',['https://finance.yahoo.com/quote/AAPL/','https://www.bloomberg.com/quote/AAPL:US','https://www.tradingview.com/symbols/NASDAQ-AAPL/']);
 add(2,'NVDA','Nvidia — NVDA','149.19','NASDAQ:NVDA','ST:nvda.us','Yahoo Finance','https://finance.yahoo.com/quote/NVDA/','Nvidia lags despite AI rebound — 22 mins ago',['https://finance.yahoo.com/quote/NVDA/','https://www.bloomberg.com/quote/NVDA:US']);
 add(2,'MSFT','Microsoft — MSFT','428.00','NASDAQ:MSFT','ST:msft.us','Yahoo Finance','https://finance.yahoo.com/quote/MSFT/',null,['https://finance.yahoo.com/quote/MSFT/','https://www.bloomberg.com/quote/MSFT:US']);
@@ -135,10 +108,9 @@ add(2,'TSLA','Tesla — TSLA','407.79','NASDAQ:TSLA','ST:tsla.us','Yahoo Finance
 add(2,'NFLX','Netflix — NFLX','760.00','NASDAQ:NFLX','ST:nflx.us','Yahoo Finance','https://finance.yahoo.com/quote/NFLX/',null,['https://finance.yahoo.com/quote/NFLX/']);
 add(2,'BABA','Alibaba — BABA','85.00','NYSE:BABA','ST:baba.us','Yahoo Finance','https://finance.yahoo.com/quote/BABA/',null,['https://finance.yahoo.com/quote/BABA/']);
 add(2,'AMD','AMD — AMD','430.57','NASDAQ:AMD','ST:amd.us','Yahoo Finance','https://finance.yahoo.com/quote/AMD/',null,['https://finance.yahoo.com/quote/AMD/']);
-// CRYPTO
 add(3,'BTC','BTC/USD — Bitcoin','58800','BINANCE:BTCUSDT','BIN:BTCUSDT','Binance','https://www.binance.com/en/trade/BTC_USDT','Bitcoin drops below $59k — 8 mins ago',['https://www.binance.com/en/trade/BTC_USDT','https://www.coindesk.com/price/bitcoin','https://www.tradingview.com/symbols/BTCUSD/']);
 add(3,'ETH','ETH/USD — Ethereum','1635','BINANCE:ETHUSDT','BIN:ETHUSDT','Binance','https://www.binance.com/en/trade/ETH_USDT','Ether leads gains — 10 mins ago',['https://www.binance.com/en/trade/ETH_USDT','https://www.coindesk.com/price/ethereum']);
-add(3,'USDT','USDT/USD — Tether','1.00','BINANCE:USDTUSD','BIN:BTCUSDT','Binance','https://www.binance.com/en/trade/USDT_USD',null,['https://www.binance.com/en/trade/USDT_USD']);
+add(3,'USDT','USDT/USD — Tether','1.00','BINANCE:USDTUSD','','Binance','https://www.binance.com/en/trade/USDT_USD',null,['https://www.binance.com/en/trade/USDT_USD']);
 add(3,'XRP','XRP/USD','0.93','BINANCE:XRPUSDT','BIN:XRPUSDT','Binance','https://www.binance.com/en/trade/XRP_USDT',null,['https://www.binance.com/en/trade/XRP_USDT','https://www.coindesk.com/price/xrp']);
 add(3,'SOL','SOL/USD — Solana','70.70','BINANCE:SOLUSDT','BIN:SOLUSDT','Binance','https://www.binance.com/en/trade/SOL_USDT',null,['https://www.binance.com/en/trade/SOL_USDT','https://www.coindesk.com/price/solana']);
 add(3,'BNB','BNB/USD','550.00','BINANCE:BNBUSDT','BIN:BNBUSDT','Binance','https://www.binance.com/en/trade/BNB_USDT',null,['https://www.binance.com/en/trade/BNB_USDT']);
@@ -146,153 +118,22 @@ add(3,'DOGE','DOGE/USD','0.058','BINANCE:DOGEUSDT','BIN:DOGEUSDT','Binance','htt
 add(3,'ADA','ADA/USD — Cardano','0.14','BINANCE:ADAUSDT','BIN:ADAUSDT','Binance','https://www.binance.com/en/trade/ADA_USDT',null,['https://www.binance.com/en/trade/ADA_USDT']);
 add(3,'TRX','TRX/USD — Tron','0.297','BINANCE:TRXUSDT','BIN:TRXUSDT','Binance','https://www.binance.com/en/trade/TRX_USDT',null,['https://www.binance.com/en/trade/TRX_USDT']);
 add(3,'LINK','LINK/USD — Chainlink','14.20','BINANCE:LINKUSDT','BIN:LINKUSDT','Binance','https://www.binance.com/en/trade/LINK_USDT',null,['https://www.binance.com/en/trade/LINK_USDT']);
-// FUEL
-add(4,'BRENT','Brent Oil — World','77.02','TVC:UKOIL','BIN:BTCUSDT','OilPrice','https://oilprice.com',null,['https://oilprice.com','https://www.reuters.com/markets/','https://www.investing.com/commodities/brent-oil']);
-add(4,'WTI','US Oil WTI — World','73.65','TVC:USOIL','BIN:BTCUSDT','OilPrice','https://oilprice.com',null,['https://oilprice.com','https://www.investing.com/commodities/crude-oil']);
-add(4,'GAS','Natural Gas — World','2.85','TVC:NATURALGAS','BIN:ETHUSDT','Investing','https://www.investing.com/commodities/natural-gas',null,['https://www.investing.com/commodities/natural-gas','https://oilprice.com']);
+add(4,'BRENT','Brent Oil — World','77.02','TVC:UKOIL','','OilPrice','https://oilprice.com',null,['https://oilprice.com','https://www.reuters.com/markets/','https://www.investing.com/commodities/brent-oil']);
+add(4,'WTI','US Oil WTI — World','73.65','TVC:USOIL','','OilPrice','https://oilprice.com',null,['https://oilprice.com','https://www.investing.com/commodities/crude-oil']);
+add(4,'GAS','Natural Gas — World','2.85','TVC:NATURALGAS','','Investing','https://www.investing.com/commodities/natural-gas',null,['https://www.investing.com/commodities/natural-gas','https://oilprice.com']);
 add(4,'PETROL','Petrol — Kenya','178.65','TVC:UKOIL','FX:KES','EPRA','https://www.epra.go.ke',null,['https://oilprice.com','https://www.epra.go.ke']);
 add(4,'DIESEL','Diesel — Kenya','168.20','TVC:USOIL','FX:KES','EPRA','https://www.epra.go.ke',null,['https://oilprice.com','https://www.epra.go.ke']);
-// METALS
 add(5,'GOLD','Gold — XAU/USD','3678.29','OANDA:XAUUSD','BIN:PAXGUSDT','Kitco','https://www.kitco.com','Gold holds near high — 25 mins ago',['https://www.kitco.com','https://www.reuters.com/markets/','https://www.investing.com/commodities/gold']);
-add(5,'SILVER','Silver — XAG/USD','31.13','OANDA:XAGUSD','BIN:ETHUSDT','Kitco','https://www.kitco.com',null,['https://www.kitco.com','https://www.investing.com/commodities/silver']);
-add(5,'COPPER','Copper','4.54','COMEX:HG1!','BIN:ETHUSDT','Investing','https://www.investing.com/commodities/copper',null,['https://www.investing.com/commodities/copper']);
-add(5,'PLATINUM','Platinum','985.40','NYMEX:PL1!','BIN:ETHUSDT','Kitco','https://www.kitco.com',null,['https://www.kitco.com']);
-// NSE
+add(5,'SILVER','Silver — XAG/USD','31.13','OANDA:XAGUSD','','Kitco','https://www.kitco.com',null,['https://www.kitco.com','https://www.investing.com/commodities/silver']);
+add(5,'COPPER','Copper','4.54','COMEX:HG1!','','Investing','https://www.investing.com/commodities/copper',null,['https://www.investing.com/commodities/copper']);
+add(5,'PLATINUM','Platinum','985.40','NYMEX:PL1!','','Kitco','https://www.kitco.com',null,['https://www.kitco.com']);
 add(6,'SAF','Safaricom — NSE','17.60','NSE:SCOM','FX:KES','NSE','https://www.nse.co.ke',null,['https://www.nse.co.ke','https://www.reuters.com/markets/']);
 add(6,'KCB','KCB Bank — NSE','38.28','NSE:KCB','FX:KES','NSE','https://www.nse.co.ke',null,['https://www.nse.co.ke']);
 add(6,'EQUITY','Equity Bank — NSE','42.10','NSE:EQTY','FX:KES','NSE','https://www.nse.co.ke',null,['https://www.nse.co.ke']);
 add(6,'EABL','EABL — NSE','115.00','NSE:EABL','FX:KES','NSE','https://www.nse.co.ke',null,['https://www.nse.co.ke']);
 add(6,'JSE','JSE All Share — South Africa','84500','JSE:J203','FX:ZAR','Reuters','https://www.reuters.com/markets/',null,['https://www.reuters.com/markets/']);
 add(6,'NGX','NGX All Share — Nigeria','98500','NGX:NGXASI','FX:NGN','Reuters','https://www.reuters.com/markets/',null,['https://www.reuters.com/markets/']);
-// AGRI
-add(7,'COFFEE','Coffee — World','245.69','ICEUS:KC1!','BIN:ETHUSDT','Investing','https://www.investing.com/commodities/coffee-c',null,['https://www.investing.com/commodities/coffee-c']);
-add(7,'COCOA','Cocoa — Ghana / Ivory Coast','11500','ICEUS:CC1!','BIN:ETHUSDT','Investing','https://www.investing.com/commodities/us-cocoa',null,['https://www.investing.com/commodities/us-cocoa']);
-add(7,'WHEAT','Wheat — World','582.44','CBOT:ZW1!','BIN:ETHUSDT','Investing','https://www.investing.com/commodities/us-wheat',null,['https://www.investing.com/commodities/us-wheat']);
-add(7,'CORN','Corn / Mahindi — World','419.69','CBOT:ZC1!','BIN:ETHUSDT','Investing','https://www.investing.com/commodities/us-corn',null,['https://www.investing.com/commodities/us-corn']);
-add(7,'SUGAR','Sugar — World','22.15','ICEUS:SB1!','BIN:ETHUSDT','Investing','https://www.investing.com/commodities/us-sugar-no11',null,['https://www.investing.com/commodities/us-sugar-no11']);
-add(7,'TEA','Tea — World','3.23','TVC:UKOIL','BIN:ETHUSDT','Investing','https://www.investing.com',null,['https://www.investing.com']);
-// ETFs
-add(8,'SPY','ETF — SPY S&P 500 ETF','598.00','AMEX:SPY','ST:spy.us','Yahoo Finance','https://finance.yahoo.com/quote/SPY/',null,['https://finance.yahoo.com/quote/SPY/']);
-add(8,'QQQ','ETF — QQQ Nasdaq ETF','512.00','NASDAQ:QQQ','ST:qqq.us','Yahoo Finance','https://finance.yahoo.com/quote/QQQ/',null,['https://finance.yahoo.com/quote/QQQ/']);
-add(8,'GLD','ETF — GLD Gold ETF','225.00','AMEX:GLD','ST:gld.us','Yahoo Finance','https://finance.yahoo.com/quote/GLD/',null,['https://finance.yahoo.com/quote/GLD/']);
-add(8,'BOND10','Bond — US 10 Year Yield','4.22','TVC:US10Y','ST:^TNX','Bloomberg','https://www.bloomberg.com/markets/rates-bonds','US 10Y Yield moves — 15 mins ago',['https://www.bloomberg.com/markets/rates-bonds']);
-add(8,'VIX','VIX — Fear Index','14.20','TVC:VIX','ST:^VIX','Bloomberg','https://www.bloomberg.com/markets',null,['https://www.bloomberg.com/markets']);
-var h='';
-for(var ci=0;ci<CATS.length;ci++){
-h+='<div class="sect"><span>'+CATS[ci].title+'</span><small>'+CATS[ci].sub+'</small></div>';
-for(var mi=0;mi<MARKETS.length;mi++){
-var m=MARKETS[mi];
-if(m.cat!==ci) continue;
-var checks='';
-for(var li=0;li<m.l.length;li++){
-var nm=m.l[li].replace('https://www.','').replace('https://','').split('/')[0];
-checks+='<a href="'+m.l[li]+'" target="_blank">'+nm+'</a>';
-}
-var old1='https://news.google.com/search?q='+encodeURIComponent(m.q+' last week');
-var old2='https://news.google.com/search?q='+encodeURIComponent(m.q+' last month');
-var box30='';
-if(m.n30){box30='<div class="box30 hot"><span><b>🔴 30 MINS NEWS IPO</b> — '+m.n30+'</span></div>';}
-else{box30='<div class="box30"><span><b style="color:#94a3b8">○ NO 30-MIN NEWS</b> — Hakuna news mpya ya 30 mins kwa hii market</span></div>';}
-h+='<div class="row" onclick="tog(\''+m.id+'\')"><b>'+m.n+'</b><span class="price" id="p-'+m.id+'" data-live="'+m.live+'" data-old="'+m.p+'">'+m.p+' <span class="up">▲ LIVE</span></span></div>';
-h+='<div class="detail" id="d-'+m.id+'">';
-h+='<div class="step">1) BEI LIVELY YAA SAI + MOST TRUSTED YENYE BEI IMETOKA</div>';
-h+='<div class="livebox"><div><div style="font-size:11px;color:#94a3b8">'+m.n+' — LIVE PRICE SAI</div><b id="pd-'+m.id+'">'+m.p+'</b> <span style="color:#4ade80;font-size:10px">● LIVE</span><div class="trusted">Most Trusted: <b><a href="'+m.trustUrl+'" target="_blank" style="color:#38bdf8;text-decoration:none">'+m.trust+' →</a></b> — Bei imetoka hapa</div></div><a href="'+m.trustUrl+'" target="_blank" style="background:#38bdf8;color:#000;padding:6px 10px;border-radius:4px;font-size:11px;font-weight:700;text-decoration:none">CHECK LIVE →</a></div>';
-h+='<div class="step">2) GRAPH — LIVE</div><iframe src="'+tv(m.tv)+'"></iframe>';
-h+='<div class="step">3) CHECK FROM THIS — ZILE PLATFORM</div><div class="check">'+checks+'</div>';
-h+='<div class="step">4) SMALL BOX — 30 MINUTES NEWS</div>'+box30;
-h+='<div class="step">5) OLD NEWS — KWA HIYO SITE / HIYO MARKET</div><div class="oldbox"><a href="'+old1+'" target="_blank">📰 Old News — '+m.n+' — Last Week →</a><a href="'+old2+'" target="_blank">📰 Old News — '+m.n+' — Last Month →</a><a href="https://news.google.com/search?q='+encodeURIComponent(m.q)+'" target="_blank">📰 All News — '+m.n+' →</a><div style="color:#64748b;font-size:10.5px;margin-top:6px">✓ Cross-checked — Most Trusted hapo juu.</div></div>';
-h+='</div>';
-}
-h+='<div class="catfoot"><b>🔍 YOU CAN ALSO CHECK FROM — '+CATS[ci].title+'</b></div>';
-}
-document.getElementById('all').innerHTML=h;
-function setPrice(id,newVal,dec){
-var el=document.getElementById('p-'+id);
-var eld=document.getElementById('pd-'+id);
-if(!el) return;
-var old=parseFloat(el.getAttribute('data-old')||el.textContent);
-var v=parseFloat(newVal);
-if(!v) return;
-var txt=v.toFixed(dec);
-var arrow=(v>=old)?'▲':'▼';
-var cls=(v>=old)?'up':'down';
-el.innerHTML=txt+' <span class="'+cls+'">'+arrow+' LIVE</span>';
-if(eld) eld.textContent=txt;
-el.setAttribute('data-old',v);
-}
-async function fetchLive(){
-try{
-var bins=[];
-for(var i=0;i<MARKETS.length;i++){if(MARKETS[i].live.indexOf('BIN:')===0){var s=MARKETS[i].live.slice(4);if(bins.indexOf(s)===-1) bins.push(s);}}
-if(bins.length){
-var r=await fetch('https://api.binance.com/api/v3/ticker/price?symbols='+encodeURIComponent(JSON.stringify(bins)));
-var j=await r.json();
-for(var k=0;k<j.length;k++){
-for(var i2=0;i2<MARKETS.length;i2++){
-if(MARKETS[i2].live==='BIN:'+j[k].symbol){
-var dec=(parseFloat(j[k].price)>1000)?2:(parseFloat(j[k].price)>1)?2:4;
-setPrice(MARKETS[i2].id,parseFloat(j[k].price),dec);
-}
-}
-}
-}
-}catch(e){}
-try{
-var r2=await fetch('https://open.er-api.com/v6/latest/USD');
-var j2=await r2.json();
-var rates=j2.rates||{};
-for(var i3=0;i3<MARKETS.length;i3++){
-if(MARKETS[i3].live.indexOf('FX:')!==0) continue;
-var code=MARKETS[i3].live.slice(3);
-if(code==='EUR'||code==='GBP'||code==='AUD'||code==='NZD'){if(rates[code]) setPrice(MARKETS[i3].id,1/rates[code],4);}
-else if(code==='EURGBP'){if(rates.EUR&&rates.GBP) setPrice(MARKETS[i3].id,rates.GBP/rates.EUR,4);}
-else if(code==='EURJPY'){if(rates.EUR&&rates.JPY) setPrice(MARKETS[i3].id,rates.JPY/rates.EUR,2);}
-else if(code==='GBPJPY'){if(rates.GBP&&rates.JPY) setPrice(MARKETS[i3].id,rates.JPY/rates.GBP,2);}
-else if(rates[code]) setPrice(MARKETS[i3].id,rates[code],2);
-}
-}catch(e){}
-try{
-var sts=[];
-for(var i4=0;i4<MARKETS.length;i4++){if(MARKETS[i4].live.indexOf('ST:')===0){var ss=MARKETS[i4].live.slice(3);if(sts.indexOf(ss)===-1) sts.push(ss);}}
-if(sts.length){
-var r3=await fetch('https://stooq.com/q/l/?s='+sts.join(',')+'&f=sd2t2ohlcv&h&e=csv');
-var t=await r3.text();
-var lines=t.split('\n');
-for(var li2=1;li2<lines.length;li2++){
-var p=lines[li2].split(',');
-if(p.length>6){
-var sym=p[0].toLowerCase();
-var close=parseFloat(p[6]);
-for(var i5=0;i5<MARKETS.length;i5++){if(MARKETS[i5].live.toLowerCase()==='st:'+sym){setPrice(MARKETS[i5].id,close,2);}}
-}
-}
-}
-}catch(e){}
-document.getElementById('lastUpd').textContent='Last Live: '+new Date().toLocaleTimeString('en-GB',{timeZone:'Africa/Nairobi'})+' EAT • Next 30s';
-}
-fetchLive();
-setInterval(fetchLive,30000);
-document.getElementById('method').addEventListener('change',function(){
-var m=this.value;
-var d=document.getElementById('payDetails');
-if(m=='mpesa') d.innerHTML='<b>M-PESA Kenya:</b> Send Money → <b>0140381253</b> — <b>50 BOB</b>';
-if(m=='card') d.innerHTML='<b>Card — World:</b> $1 — Visa / Mastercard';
-if(m=='paypal') d.innerHTML='<b>PayPal — World:</b> $1';
-if(m=='crypto') d.innerHTML='<b>Crypto — World:</b> $1 — BTC / USDT';
-if(m=='bank') d.innerHTML='<b>Bank — World:</b> $1 — Bank Transfer';
-});
-function submitDocs(){
-var n=document.getElementById('name').value;
-var p=document.getElementById('phone').value;
-var code=document.getElementById('transCode').value;
-var f=document.getElementById('docFile').files[0];
-if(!n||!p){alert('Enter name and phone/email');return;}
-if(!code){alert('Enter transaction code');return;}
-if(!f){alert('Upload your document');return;}
-var i=document.getElementById('payinfo');
-i.style.display='block';
-i.innerHTML='<b style="color:green">✓ Documents submitted</b><br><b>Name:</b> '+n+'<br><b>Code:</b> '+code+'<br><b>File:</b> '+f.name;
-}
-</script>
-</body>
-</html>
+add(7,'COFFEE','Coffee — World','245.69','ICEUS:KC1!','','Investing','https://www.investing.com/commodities/coffee-c',null,['https://www.investing.com/commodities/coffee-c']);
+add(7,'COCOA','Cocoa — Ghana / Ivory Coast','11500','ICEUS:CC1!','','Investing','https://www.investing.com/commodities/us-cocoa',null,['https://www.investing.com/commodities/us-cocoa']);
+add(7,'WHEAT','Wheat — World','582.44','CBOT:ZW1!','','Investing','https://www.investing.com/commodities/us-wheat',null,['https://www.investing.com/commodities/us-wheat']);
+add(7,'CORN','Corn / Mahindi — World','419.69','CBOT:ZC1!','','Investing','https://www.investing.com/commodities/us-corn',null,['https://www.investing.com/commodities/us-

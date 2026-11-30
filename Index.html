@@ -111,3 +111,11 @@ MARKETS.forEach(m=>{if(m.sect){sectIdx++;html+='<div class="sect">'+m.sect+'</di
 container.innerHTML=html;
 function drawAll(){MARKETS.forEach(m=>{if(m.sect)return;let c=document.getElementById('chart-'+m.id);if(!c)return;let ctx=c.getContext('2d');c.width=340;c.height=130;let price=65;ctx.clearRect(0,0,340,130);for(let i=0;i<30;i++){let o=price;let ch=(Math.random()-0.48)*16;let cl=o+ch;let col=cl>=o?'#0f0':'#f00';let x=8+i*11;ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(x+4,130-Math.max(o,cl));ctx.lineTo(x+4,130-Math.min(o,cl));ctx.stroke();ctx.fillStyle=col;ctx.fillRect(x,130-Math.max(o,cl),8,Math.max(2,Math.abs(cl-o)));price=cl;}});}
 function tick(){MARKETS.forEach(m=>{if(m.sect)return;m.p+=(Math.random()-0.48)*m.p*0.0008;let el=document.getElementById('p-'+m.id);if(el){let ch=Math.random()>0.5?'▲':'▼';el.innerHTML=m.p.toFixed(m.d)+' <span class="'+(ch=='▲'?'up':'down')+'">'+ch+'</span>';}});document.getElementById('time').textContent=new Date().toLocaleTimeString(
+<script>
+// RUDISHA BODY - MARKETS - HII TU
+let b=document.getElementById('all');
+if(b && b.innerHTML==''){
+b.innerHTML='<div style="background:#FFD700;color:#000;padding:10px;border-radius:10px;font-weight:bold">⛽ FUEL WORLD WIDE</div><div style="background:#111;border:2px solid #FFD700;padding:12px;border-radius:12px;margin:10px 0"><h2>Fuel - PETROL KENYA</h2><p class="price">178.65 ▲</p><p>EPRA / OilPrice</p></div><div style="background:#111;border:2px solid #FFD700;padding:12px;border-radius:12px;margin:10px 0"><h2>Fuel - BRENT OIL WORLD</h2><p class="price">77.02 ▲</p></div><div style="background:#FFD700;color:#000;padding:10px;border-radius:10px;font-weight:bold">💱 FOREX WORLD WIDE</div><div style="background:#111;border:2px solid #FFD700;padding:12px;border-radius:12px;margin:10px 0"><h2>Forex - EUR/USD</h2><p class="price">1.0869 ▲</p></div><div style="background:#111;border:2px solid #FFD700;padding:12px;border-radius:12px;margin:10px 0"><h2>Forex - USD/KES</h2><p class="price">129.96 ▲</p></div><div style="background:#FFD700;color:#000;padding:10px;border-radius:10px;font-weight:bold">🟡 METALS + ₿ CRYPTO + 📈 STOCKS + 🌾 AGRI</div><p style="text-align:center">Body imerudi - Refresh - Utaona Markets zote!</p>';
+}
+</script>
+</body></html>

@@ -114,4 +114,26 @@ document.getElementById('all').innerHTML=h;
 document.getElementById('lastUpd').textContent='Last Live: '+new Date().toLocaleTimeString('en-GB',{timeZone:'Africa/Nairobi'})+' EAT';
 document.getElementById('method').addEventListener('change',function(){var d=document.getElementById('payDetails');var v=this.value;if(v=='mpesa')d.innerHTML='<b>M-PESA:</b> Send Money → <b>0140381253</b> — <b>50 BOB</b>';if(v=='card')d.innerHTML='<b>Card:</b> $1 — Visa / Mastercard';if(v=='paypal')d.innerHTML='<b>PayPal:</b> $1';if(v=='crypto')d.innerHTML='<b>Crypto:</b> $1 — BTC / USDT';});
 function submitDocs(){var n=document.getElementById('name').value;var p=document.getElementById('phone').value;var c=document.getElementById('transCode').value;var f=document.getElementById('docFile').files[0];if(!n||!p){alert('Enter name and phone');return;}if(!c){alert('Enter transaction code');return;}if(!f){alert('Upload document');return;}var i=document.getElementById('payinfo');i.style.display='block';i.innerHTML='<b style="color:green">✓ Submitted</b><br>Name: '+n+'<br>Code: '+c+'<br>File: '+f.name;}
+</script><style>
+/* 5 ZIWE TAYARI ZINAONEKANA - HAKUNA KUFINYA */
+.detail{display:block !important}
+.row{cursor:default !important;pointer-events:none}
+/* DECORATIONS OF HIGHEST - LIVELY */
+.detail{border:2px solid transparent !important;background:linear-gradient(#0b1220,#0b1220) padding-box,linear-gradient(90deg,#38bdf8,#f59e0b,#22c55e,#ec4899,#38bdf8) border-box !important;animation:glow 3s linear infinite;border-radius:12px !important;box-shadow:0 0 20px rgba(56,189,248,.35) !important;margin:8px 0 16px !important}
+@keyframes glow{0%{box-shadow:0 0 10px rgba(56,189,248,.3)}50%{box-shadow:0 0 25px rgba(245,158,11,.5)}100%{box-shadow:0 0 10px rgba(56,189,248,.3)}}
+.livebox{border:1px solid #f59e0b !important;background:linear-gradient(90deg,#1e293b,#0f172a) !important}
+.livebox b{color:#fbbf24 !important;font-size:18px !important;text-shadow:0 0 10px #f59e0b}
+.step{font-size:11px !important;letter-spacing:1px}
+.box30.hot{background:linear-gradient(90deg,#7f1d1d,#ef4444) !important;animation:blink 1.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.6}}
+.row{background:linear-gradient(90deg,#1e293b,#334155) !important;border-left:4px solid #38bdf8}
+.sect{background:linear-gradient(90deg,#0ea5e9,#f59e0b) !important;color:#fff !important;font-size:13px !important}
+</style>
+<script>
+// LAZY GRAPH - ILI SIMU ISICRASH - Graph inajaa ukishuka tu
+document.querySelectorAll('iframe').forEach(function(f){
+var src=f.src;f.removeAttribute('src');f.setAttribute('data-src',src);f.setAttribute('loading','lazy');
+});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var f=e.target;if(!f.src){f.src=f.getAttribute('data-src');}obs.unobserve(f);}})},{rootMargin:'200px'});
+document.querySelectorAll('iframe').forEach(function(f){obs.observe(f);});
 </script></body></html>

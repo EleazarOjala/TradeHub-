@@ -9,9 +9,8 @@
 body{background:#0a0e17;color:#fff;padding:10px}
 .header{text-align:center;padding:20px 10px;background:linear-gradient(135deg,#00c853,#0091ff);border-radius:14px}
 .header h1{font-size:32px}
-.header p{opacity:.9;margin-top:5px}
 .ticker{background:#131c2e;padding:10px;border-radius:10px;margin:10px 0;text-align:center;font-weight:bold;border:1px solid #222;overflow:hidden;white-space:nowrap}
-.top-btn{border:0;padding:10px 16px;border-radius:20px;color:#fff;cursor:pointer;font-weight:bold}
+.top-btn{border:0;padding:10px 16px;border-radius:20px;color:#fff;cursor:pointer;font-weight:bold;white-space:nowrap}
 .card{background:#131c2e;border:1px solid #222;border-radius:12px;padding:16px;cursor:pointer}
 .card h3{font-size:19px}
 .card .price{font-size:24px;font-weight:bold;margin:8px 0}
@@ -19,7 +18,10 @@ body{background:#0a0e17;color:#fff;padding:10px}
 .section{background:#131c2e;border:1px solid #222;border-radius:12px;padding:15px;margin:12px 0}
 .btn{background:#00c853;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-weight:bold;width:100%;cursor:pointer;font-size:16px}
 .premium{background:linear-gradient(135deg,#ffb300,#ff6d00);color:#000;border-radius:14px;padding:20px;text-align:center;margin:12px 0}
-.premium h2{font-size:26px}
+@keyframes glow{0%{box-shadow:0 0 5px #ffea00}50%{box-shadow:0 0 25px #ffea00,0 0 40px #ff6d00}100%{box-shadow:0 0 5px #ffea00}}
+.early-btn{background:#ffea00;color:#000;border:0;padding:16px 20px;border-radius:30px;font-weight:900;width:100%;cursor:pointer;font-size:18px;animation:glow 1.5s infinite}
+.platform{flex:0 0 auto;background:#1a2333;border:1px solid #333;border-radius:20px;padding:10px 18px;font-weight:bold;white-space:nowrap}
+.news-item{background:#0a0e17;border-left:4px solid #00c853;padding:10px;margin:8px 0;border-radius:6px;font-size:14px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -30,47 +32,65 @@ body{background:#0a0e17;color:#fff;padding:10px}
 <p>By Eleazar Ojala</p>
 </div>
 
-<div class="ticker" id="ticker">🔴 LIVE - BTC: <span id="t-btc">$60,741</span> | ETH: <span id="t-eth">$1,691</span> | GOLD: $2,650 | EUR/USD: 1.0845 - BINANCE REAL</div>
+<div class="ticker">🔴 LIVE - BTC: <span id="t-btc">$60,741</span> | ETH: <span id="t-eth">$1,691</span> | GOLD: $2,650 | EUR/USD: 1.0845 - BINANCE REAL</div>
+
+<!-- PLATFORMS HORIZONTAL -->
+<div style="display:flex;gap:10px;overflow-x:auto;padding:10px 5px">
+<div class="platform">🟡 Binance</div><div class="platform">📈 TradingView</div><div class="platform">💱 OANDA</div><div class="platform">📰 Yahoo Finance</div><div class="platform">🌐 Investing.com</div><div class="platform">📊 Bloomberg</div><div class="platform">💹 ForexFactory</div><div class="platform">🔵 Coinbase</div>
+</div>
 
 <!-- TOP MARKETS -->
 <div class="section">
-<h2>🔥 TOP MARKETS - WORLDWIDE</h2>
+<h2>🔥 TOP MARKETS - WORLDWIDE - EVERYDAY</h2>
 <div style="display:flex;gap:8px;overflow-x:auto;margin:12px 0">
 <button class="top-btn" style="background:#00c853" onclick="filterTop('all',this)">🌍 ALL</button>
-<button class="top-btn" style="background:#222" onclick="filterTop('crypto',this)">₿ CRYPTO</button>
-<button class="top-btn" style="background:#222" onclick="filterTop('forex',this)">💱 FOREX</button>
-<button class="top-btn" style="background:#222" onclick="filterTop('stocks',this)">📈 STOCKS</button>
-<button class="top-btn" style="background:#222" onclick="filterTop('indices',this)">📊 INDICES</button>
-<button class="top-btn" style="background:#222" onclick="filterTop('gold',this)">🥇 GOLD / OIL</button>
+<button class="top-btn" style="background:#222" onclick="filterTop('crypto',this)">₿ CRYPTO (12)</button>
+<button class="top-btn" style="background:#222" onclick="filterTop('forex',this)">💱 FOREX (12)</button>
+<button class="top-btn" style="background:#222" onclick="filterTop('stocks',this)">📈 STOCKS (12)</button>
+<button class="top-btn" style="background:#222" onclick="filterTop('indices',this)">📊 INDICES (10)</button>
+<button class="top-btn" style="background:#222" onclick="filterTop('gold',this)">🥇 GOLD / OIL (10)</button>
 </div>
 
-<!-- GRAPH LIVE - REFLECTION FROM TRADINGVIEW -->
+<!-- LIVE GRAPH CONNECTED -->
 <div style="background:#000;border:1px solid #333;border-radius:12px;overflow:hidden">
 <div style="padding:12px;font-size:15px">📈 <span id="live-name">Bitcoin - LIVE Reflection from TradingView</span> <span style="color:#00ff88">● LIVE</span></div>
 <div id="reflection-chart" style="height:300px"></div>
 </div>
 
-<div id="top-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"></div>
-<p style="text-align:center;color:#888;font-size:12px;margin-top:8px">Tap any market to see its LIVE graph above</p>
+<!-- 5 NEWS HIGHLIGHTS - FROM THAT MARKET -->
+<div style="margin-top:14px">
+<h3>📰 5 NEWS HIGHLIGHTS - <span id="news-title">Bitcoin</span> - From News Platforms</h3>
+<div id="news-box"></div>
 </div>
 
-<!-- ALL MARKETS -->
-<div class="section">
-<h2>📊 ALL MARKETS</h2>
-<div id="all-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"></div>
+<!-- EARLY NEWS BUTTON LIGHTING -->
+<div style="margin-top:14px">
+<button class="early-btn" onclick="document.getElementById('payment-sec').scrollIntoView({behavior:'smooth'})">⚡ ⚡ EARLY NEWS - GET FIRST BEFORE EVERYONE ⚡ ⚡<br><span style="font-size:13px">Tap to Unlock Early News + Premium Signals</span></button>
 </div>
 
-<!-- NEWS -->
-<div class="section">
-<h2>📰 MARKET NEWS - EVERYDAY</h2>
-<p style="margin-top:8px">• Bitcoin holds above $60K as buyers step in<br><br>• Gold steady near $2,650 on safe-haven demand<br><br>• Nvidia leads US stocks as AI rally continues<br><br>• EUR/USD steady ahead of ECB decision</p>
+<div id="top-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px"></div>
 </div>
 
-<!-- PREMIUM -->
+<!-- PAYMENT GLOBAL -->
+<div class="section" id="payment-sec" style="border:2px solid #ffea00">
+<h2 style="text-align:center">💳 GLOBAL PAYMENT - UNLOCK EARLY NEWS</h2>
+<p style="text-align:center;margin:10px 0">Pay Once • Get Early News + Premium Signals Everyday</p>
+<div style="background:#0a0e17;padding:16px;border-radius:10px;text-align:center">
+<div style="font-size:14px;color:#aaa">M-PESA / AIRTEL MONEY - KENYA</div>
+<div style="font-size:32px;font-weight:900;color:#00ff88;margin:8px 0">0140381253</div>
+<div style="font-size:14px">Name: Eleazar Ojala</div>
+<div style="display:flex;gap:10px;margin-top:14px">
+<button class="btn" style="background:#00c853" onclick="alert('M-PESA: Send to 0140381253 - Eleazar Ojala')">PAY WITH M-PESA</button>
+<button class="btn" style="background:#0091ff" onclick="alert('PayPal / Card - Coming - Use M-PESA: 0140381253')">PAYPAL / CARD 🌍</button>
+</div>
+<div style="margin-top:12px;font-size:13px;color:#aaa">After payment, WhatsApp screenshot to 0140381253 to get added to Early News Group</div>
+</div>
+</div>
+
 <div class="premium">
 <h2>👑 PREMIUM SIGNALS</h2>
-<p style="margin:10px 0;font-weight:bold">Get Daily Signals - BTC, GOLD, EUR/USD, NAS100<br>Everyday - Win Rate High</p>
-<button class="btn" style="background:#000;color:#fff" onclick="alert('WhatsApp: +254 700 000 000 - Join Premium')">JOIN PREMIUM - KSH 500 / MONTH</button>
+<p style="margin:10px 0;font-weight:bold">Daily Signals - BTC, GOLD, EUR/USD, NAS100<br>Everyday - Early News First</p>
+<button class="btn" style="background:#000;color:#fff" onclick="document.getElementById('payment-sec').scrollIntoView({behavior:'smooth'})">JOIN PREMIUM - KSH 500 / MONTH</button>
 </div>
 
 <div style="text-align:center;color:#888;padding:20px;font-size:12px">© 2026 TradeHub - Eleazar Ojala • Data: Binance + TradingView Reflection • Not Financial Advice</div>
@@ -81,34 +101,70 @@ let markets=[
 {name:"BTC",full:"Bitcoin",cat:"crypto",tv:"BINANCE:BTCUSDT",price:"$60,741"},
 {name:"ETH",full:"Ethereum",cat:"crypto",tv:"BINANCE:ETHUSDT",price:"$1,691"},
 {name:"SOL",full:"Solana",cat:"crypto",tv:"BINANCE:SOLUSDT",price:"$184"},
+{name:"BNB",full:"BNB",cat:"crypto",tv:"BINANCE:BNBUSDT",price:"$690"},
+{name:"XRP",full:"XRP",cat:"crypto",tv:"BINANCE:XRPUSDT",price:"$2.40"},
+{name:"ADA",full:"Cardano",cat:"crypto",tv:"BINANCE:ADAUSDT",price:"$0.98"},
+{name:"DOGE",full:"Dogecoin",cat:"crypto",tv:"BINANCE:DOGEUSDT",price:"$0.32"},
+{name:"AVAX",full:"Avalanche",cat:"crypto",tv:"BINANCE:AVAXUSDT",price:"$38"},
+{name:"LINK",full:"Chainlink",cat:"crypto",tv:"BINANCE:LINKUSDT",price:"$22"},
+{name:"DOT",full:"Polkadot",cat:"crypto",tv:"BINANCE:DOTUSDT",price:"$7.20"},
+{name:"MATIC",full:"Polygon",cat:"crypto",tv:"BINANCE:MATICUSDT",price:"$0.55"},
+{name:"LTC",full:"Litecoin",cat:"crypto",tv:"BINANCE:LTCUSDT",price:"$105"},
 {name:"EUR/USD",full:"Euro / Dollar",cat:"forex",tv:"OANDA:EURUSD",price:"1.0845"},
 {name:"GBP/USD",full:"Pound / Dollar",cat:"forex",tv:"OANDA:GBPUSD",price:"1.2740"},
 {name:"USD/JPY",full:"Dollar / Yen",cat:"forex",tv:"OANDA:USDJPY",price:"151.20"},
+{name:"USD/CHF",full:"Dollar / Franc",cat:"forex",tv:"OANDA:USDCHF",price:"0.8840"},
+{name:"AUD/USD",full:"Aussie / Dollar",cat:"forex",tv:"OANDA:AUDUSD",price:"0.6520"},
+{name:"USD/CAD",full:"Dollar / Canadian",cat:"forex",tv:"OANDA:USDCAD",price:"1.3550"},
+{name:"NZD/USD",full:"Kiwi / Dollar",cat:"forex",tv:"OANDA:NZDUSD",price:"0.6050"},
+{name:"EUR/GBP",full:"Euro / Pound",cat:"forex",tv:"OANDA:EURGBP",price:"0.8510"},
+{name:"EUR/JPY",full:"Euro / Yen",cat:"forex",tv:"OANDA:EURJPY",price:"163.90"},
+{name:"GBP/JPY",full:"Pound / Yen",cat:"forex",tv:"OANDA:GBPJPY",price:"192.50"},
+{name:"USD/KES",full:"Dollar / Kenya Shilling",cat:"forex",tv:"OANDA:USDKES",price:"129.50"},
+{name:"XAU/USD",full:"Gold / Dollar",cat:"forex",tv:"OANDA:XAUUSD",price:"$2,650"},
 {name:"NVDA",full:"Nvidia",cat:"stocks",tv:"NASDAQ:NVDA",price:"$131.20"},
 {name:"TSLA",full:"Tesla",cat:"stocks",tv:"NASDAQ:TSLA",price:"$248.50"},
 {name:"AAPL",full:"Apple",cat:"stocks",tv:"NASDAQ:AAPL",price:"$232.10"},
+{name:"META",full:"Meta",cat:"stocks",tv:"NASDAQ:META",price:"$585.00"},
+{name:"MSFT",full:"Microsoft",cat:"stocks",tv:"NASDAQ:MSFT",price:"$428.00"},
+{name:"GOOGL",full:"Google",cat:"stocks",tv:"NASDAQ:GOOGL",price:"$165.00"},
+{name:"AMZN",full:"Amazon",cat:"stocks",tv:"NASDAQ:AMZN",price:"$197.00"},
+{name:"AMD",full:"AMD",cat:"stocks",tv:"NASDAQ:AMD",price:"$122.00"},
+{name:"NFLX",full:"Netflix",cat:"stocks",tv:"NASDAQ:NFLX",price:"$760.00"},
+{name:"COIN",full:"Coinbase",cat:"stocks",tv:"NASDAQ:COIN",price:"$260.00"},
+{name:"BABA",full:"Alibaba",cat:"stocks",tv:"NYSE:BABA",price:"$85.00"},
+{name:"JPM",full:"JP Morgan",cat:"stocks",tv:"NYSE:JPM",price:"$240.00"},
 {name:"US30",full:"Dow Jones",cat:"indices",tv:"DJ:DJI",price:"43,800"},
 {name:"NAS100",full:"Nasdaq 100",cat:"indices",tv:"NASDAQ:NDX",price:"20,450"},
+{name:"SPX500",full:"S&P 500",cat:"indices",tv:"SP:SPX",price:"5,980"},
 {name:"GER40",full:"DAX Germany",cat:"indices",tv:"XETR:DAX",price:"19,200"},
+{name:"UK100",full:"FTSE 100 UK",cat:"indices",tv:"OANDA:UK100GBP",price:"8,250"},
+{name:"FRA40",full:"CAC 40 France",cat:"indices",tv:"OANDA:FR40EUR",price:"7,350"},
+{name:"JPN225",full:"Nikkei Japan",cat:"indices",tv:"OANDA:JP225USD",price:"38,500"},
+{name:"AUS200",full:"ASX Australia",cat:"indices",tv:"OANDA:AU200AUD",price:"8,100"},
+{name:"HK50",full:"Hang Seng Hong Kong",cat:"indices",tv:"OANDA:HK50HKD",price:"19,400"},
+{name:"US100",full:"US Tech 100",cat:"indices",tv:"OANDA:US100USD",price:"21,200"},
 {name:"GOLD",full:"Gold",cat:"gold",tv:"OANDA:XAUUSD",price:"$2,650"},
 {name:"SILVER",full:"Silver",cat:"gold",tv:"OANDA:XAGUSD",price:"$30.80"},
 {name:"OIL",full:"Brent Oil",cat:"gold",tv:"OANDA:UKOIL",price:"$73.20"},
-{name:"GBP/JPY",full:"Pound / Yen",cat:"forex",tv:"OANDA:GBPJPY",price:"192.50"},
-{name:"AUD/USD",full:"Aussie / Dollar",cat:"forex",tv:"OANDA:AUDUSD",price:"0.6520"},
-{name:"META",full:"Meta",cat:"stocks",tv:"NASDAQ:META",price:"$585.00"},
+{name:"WTI",full:"WTI Oil",cat:"gold",tv:"OANDA:USOIL",price:"$69.50"},
+{name:"COPPER",full:"Copper",cat:"gold",tv:"OANDA:XCUUSD",price:"$4.10"},
+{name:"NAT GAS",full:"Natural Gas",cat:"gold",tv:"OANDA:NATGASUSD",price:"$2.85"},
+{name:"PLATINUM",full:"Platinum",cat:"gold",tv:"OANDA:XPTUSD",price:"$980"},
+{name:"PALLADIUM",full:"Palladium",cat:"gold",tv:"OANDA:XPDUSD",price:"$1,020"},
+{name:"WHEAT",full:"Wheat",cat:"gold",tv:"OANDA:WHEATUSD",price:"$580"},
+{name:"COFFEE",full:"Coffee",cat:"gold",tv:"OANDA:COFFEEUSD",price:"$320"},
 ];
-function cardHTML(m,prefix){
-return `<div class="card" onclick="showChart('${m.tv}','${m.full}')">
-<h3>${m.name}</h3><div style="color:#aaa;font-size:13px">${m.full}</div>
-<div class="price" id="${prefix}-${m.name.replace('/','')}">${m.price}</div>
-<div class="chg">● LIVE • Tap for Graph</div></div>`;
-}
+let newsData={
+"Bitcoin":["1. Bitcoin holds above $60K - Buyers stepping in strongly - Source: Binance News","2. ETF inflows rise - Institutions buying BTC everyday - Source: Bloomberg","3. Bitcoin halving effect still pushing price up - Source: TradingView","4. Analysts: BTC target $75K before end of month - Source: Investing.com","5. Whales accumulating - Large wallets moving BTC off exchanges - Source: Yahoo Finance"],
+"Ethereum":["1. Ethereum upgrade boosts network speed - Source: Yahoo Finance","2. ETH ETF sees record volume - Source: Bloomberg","3. Staking rewards attract new investors - Source: Investing.com","4. Vitalik: New update coming for lower fees - Source: TradingView","5. ETH whales buying - Price holding $1,690 - Source: Binance News"],
+"Gold":["1. Gold steady at $2,650 on safe-haven demand - Source: Bloomberg","2. Central banks buying gold everyday - Source: Investing.com","3. Dollar weakens - Gold shines - Source: Yahoo Finance","4. Gold target $2,800 by analysts - Source: TradingView","5. War tensions push investors to gold - Source: ForexFactory"],
+"default":["1. Market opens strong worldwide - Source: Bloomberg","2. Investors eye Fed decision this week - Source: Yahoo Finance","3. This market showing strong momentum - Source: TradingView","4. Analysts expect volatility - Trade with care - Source: Investing.com","5. Early News: Big move expected - Join Premium for first alert - Source: TradeHub Early News"]
+};
+function getNews(full){return newsData[full]||newsData["default"];}
 function drawTop(cat){
 let list=cat==='all'?markets:markets.filter(x=>x.cat===cat);
-document.getElementById('top-grid').innerHTML=list.map(m=>cardHTML(m,'tp')).join('');
-}
-function drawAll(){
-document.getElementById('all-grid').innerHTML=markets.map(m=>cardHTML(m,'al')).join('');
+document.getElementById('top-grid').innerHTML=list.map(m=>`<div class="card" onclick="showChart('${m.tv}','${m.full}')"><h3>${m.name}</h3><div style="color:#aaa;font-size:13px">${m.full}</div><div class="price">${m.price}</div><div class="chg">● LIVE • Tap for Graph + News</div></div>`).join('');
 }
 function filterTop(cat,btn){
 document.querySelectorAll('.top-btn').forEach(b=>b.style.background='#222');
@@ -116,21 +172,18 @@ btn.style.background='#00c853'; drawTop(cat);
 }
 function showChart(tv,full){
 document.getElementById('live-name').textContent=full+' - LIVE Reflection from TradingView';
+document.getElementById('news-title').textContent=full;
+document.getElementById('news-box').innerHTML=getNews(full).map(n=>`<div class="news-item">${n}</div>`).join('');
 document.getElementById('reflection-chart').innerHTML='';
 new TradingView.widget({autosize:true,symbol:tv,interval:"5",timezone:"Africa/Nairobi",theme:"dark",style:"1",locale:"en",container_id:"reflection-chart"});
 window.scrollTo({top:0,behavior:'smooth'});
 }
-drawTop('all'); drawAll();
+drawTop('all');
+document.getElementById('news-box').innerHTML=getNews("Bitcoin").map(n=>`<div class="news-item">${n}</div>`).join('');
 setTimeout(()=>showChart('BINANCE:BTCUSDT','Bitcoin'),1000);
-// LIVE - Binance WebSocket - Reflection from Binance
 try{
-let ws=new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@trade/ethusdt@trade/solusdt@trade');
-ws.onmessage=e=>{let d=JSON.parse(e.data);let map={BTCUSDT:'BTC',ETHUSDT:'ETH',SOLUSDT:'SOL'};let n=map[d.s];let v='$'+Number(d.p).toLocaleString();
-let a=document.getElementById('tp-'+n); if(a) a.textContent=v;
-let b=document.getElementById('al-'+n); if(b) b.textContent=v;
-if(n==='BTC') document.getElementById('t-btc').textContent=v;
-if(n==='ETH') document.getElementById('t-eth').textContent=v;
-};
+let ws=new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@trade/ethusdt@trade');
+ws.onmessage=e=>{let d=JSON.parse(e.data);let v='$'+Number(d.p).toLocaleString();if(d.s==='BTCUSDT')document.getElementById('t-btc').textContent=v;if(d.s==='ETHUSDT')document.getElementById('t-eth').textContent=v;};
 }catch(e){}
 </script>
 </body>

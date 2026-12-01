@@ -136,4 +136,36 @@ var src=f.src;f.removeAttribute('src');f.setAttribute('data-src',src);f.setAttri
 });
 var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var f=e.target;if(!f.src){f.src=f.getAttribute('data-src');}obs.unobserve(f);}})},{rootMargin:'200px'});
 document.querySelectorAll('iframe').forEach(function(f){obs.observe(f);});
+</script><style>
+body{background:#050816 !important}
+#all{display:block !important}
+.sect{display:none}
+.row{display:none !important}
+.detail{display:none !important}
+/* PREMIUM COLOR - SERIOUS */
+h1{background:linear-gradient(90deg,#FFD700,#FF8C00,#FFD700);-webkit-background-clip:text;-webkit-text-fill-color:transparent !important;font-size:22px !important;font-weight:900 !important}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0;position:sticky;top:0;background:#050816;z-index:99}
+#tabs button{background:#11152e;color:#a5b4fc;border:1px solid #2e3a6e;padding:8px 12px;border-radius:20px;white-space:nowrap;font-weight:700;font-size:11px}
+#tabs button.on{background:linear-gradient(90deg,#FFD700,#FF8C00);color:#000;border-color:#FFD700}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{background:linear-gradient(145deg,#0f1533,#1a1f4d);border:1px solid #2e3a6e;border-radius:14px;padding:10px}
+.card b{font-size:12px;color:#fff}
+.card .p{color:#FFD700;font-size:15px;font-weight:900}
+.card .t{font-size:10px;color:#94a3b8}
+.card .b30{font-size:10px;padding:5px;border-radius:6px;margin:6px 0;background:#1e293b}
+.card .hot{background:#7f1d1d}
+.card a{color:#38bdf8;font-size:10px}
+.graphbtn{background:linear-gradient(90deg,#FFD700,#FF8C00);color:#000;border:0;padding:8px;border-radius:8px;font-weight:900;width:100%;margin-top:6px}
+#viewer{position:sticky;top:48px;z-index:98;background:#050816;padding:8px 0}
+#viewer iframe{width:100%;height:280px;border:2px solid #FFD700;border-radius:12px;background:#000}
+</style>
+<div id="tabs"></div><div id="viewer" style="display:none"><div style="display:flex;justify-content:space-between"><b id="vTitle" style="color:#FFD700"></b><button onclick="document.getElementById('viewer').style.display='none';document.getElementById('viewer').innerHTML=''" style="background:#ef4444;color:#fff;border:0;border-radius:6px;padding:4px 10px">X Close</button></div><div id="vBox"></div></div><div id="grid"></div>
+<script>
+var CATS2=['FOREX','INDICES','STOCKS','CRYPTO','FUEL','METALS','NSE KENYA','AGRI','ETFs'];
+var cur=0;
+function renderTabs(){var t='';for(var i=0;i<CATS2.length;i++){t+='<button class="'+(i==cur?'on':'')+'" onclick="setCat('+i+')">'+CATS2[i]+'</button>';}document.getElementById('tabs').innerHTML=t;}
+function setCat(i){cur=i;renderTabs();renderGrid();}
+function openGraph(id){var m=M.find(function(x){return x.id==id});if(!m)return;document.getElementById('viewer').style.display='block';document.getElementById('vTitle').textContent=m.n+' — LIVE GRAPH FROM '+m.trust;document.getElementById('vBox').innerHTML='<iframe src="'+tv(m.tv)+'"></iframe><div style="font-size:11px;color:#94a3b8;margin-top:4px">Graph hii imetoka kwa: <b style="color:#FFD700">'+m.trust+'</b> — Forex ni OANDA, Gold ni XAUUSD, BTC ni BINANCE, Apple ni NASDAQ — Kila market na platform yake!</div>';document.getElementById('viewer').scrollIntoView({behavior:'smooth'});}
+function renderGrid(){var g='';for(var i=0;i<M.length;i++){var m=M[i];if(m.c!==cur)continue;var b30=m.n30?'<div class="b30 hot">🔴 30 MINS NEWS IPO<br>'+m.n30+'</div>':'<div class="b30">○ NO 30-MIN NEWS</div>';var checks='';for(var k=0;k<m.l.length;k++){checks+='<a href="'+m.l[k]+'" target="_blank">'+m.l[k].replace('https://www.','').replace('https://','').split('/')[0]+' • </a>';}var o1='https://news.google.com/search?q='+encodeURIComponent(m.q+' last week');g+='<div class="card"><b>'+m.n+'</b><div class="p">'+m.p+' <span style="color:#34d399;font-size:10px">▲ LIVE</span></div><div class="t">1) Most Trusted: <a href="'+m.tu+'" target="_blank">'+m.trust+' →</a></div><button class="graphbtn" onclick="openGraph(\''+m.id+'\')">▶ VIEW LIVE GRAPH — '+m.trust+'</button><div style="margin-top:6px"><b style="font-size:10px;color:#38bdf8">3) CHECK IF TRUE</b><div>'+checks+'</div></div><b style="font-size:10px;color:#38bdf8">4) 30 MIN NEWS</b>'+b30+'<b style="font-size:10px;color:#38bdf8">5) OLD NEWS</b><div><a href="'+o1+'" target="_blank">📰 Last Week →</a> <a href="https://news.google.com/search?q='+encodeURIComponent(m.q)+'" target="_blank">📰 All News →</a></div></div>';}document.getElementById('grid').innerHTML=g;}
+document.getElementById('all').style.display='none';renderTabs();renderGrid();
 </script></body></html>

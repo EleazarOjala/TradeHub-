@@ -3,56 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TradeHub - IG x YouTube Live</title>
+<title>TradeHub - 5 LIVE Graphs</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#000;color:#fff;padding-bottom:80px}
-.yt-top{position:sticky;top:0;z-index:99;background:#0f0f0f;display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #222}
-.yt-top h1{font-size:22px}
-.search{flex:1;background:#121212;border:1px solid #333;border-radius:20px;padding:8px 14px;color:#888;font-size:14px}
+body{background:#000;color:#fff}
+.top{position:sticky;top:0;z-index:99;background:#0f0f0f;display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #222}
 .avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);display:flex;align-items:center;justify-content:center;font-weight:bold}
-.stories{display:flex;gap:12px;overflow-x:auto;padding:12px;border-bottom:1px solid #222;background:#000}
+.stories{display:flex;gap:12px;overflow-x:auto;padding:12px;border-bottom:1px solid #222}
 .story{flex:0 0 auto;text-align:center;cursor:pointer}
-.story-ring{width:62px;height:62px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}
-.story-in{width:100%;height:100%;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid #000}
+.ring{width:60px;height:60px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}
+.ring-in{width:100%;height:100%;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid #000}
 .story span{font-size:11px;display:block;margin-top:4px}
 .post{background:#0f0f0f;border:1px solid #222;border-radius:12px;margin:12px 10px;overflow:hidden}
 .post-head{display:flex;align-items:center;gap:10px;padding:12px}
-.post-head b{font-size:15px}
-.post-head small{color:#888}
-.live-badge{background:red;color:#fff;font-size:11px;padding:3px 8px;border-radius:4px;font-weight:bold}
-.actions{display:flex;gap:18px;padding:12px;font-size:22px}
-.actions span{cursor:pointer}
+.live{background:red;color:#fff;font-size:11px;padding:3px 8px;border-radius:4px;font-weight:bold}
 .news-item{background:#000;border-left:3px solid #dc2743;padding:9px;margin:7px 0;border-radius:6px;font-size:13px;line-height:1.5}
-.platform{flex:0 0 auto;background:#1a1a1a;border:1px solid #333;border-radius:20px;padding:9px 16px;font-weight:bold;font-size:13px;white-space:nowrap}
+.plat{flex:0 0 auto;background:#1a1a1a;border:1px solid #333;border-radius:20px;padding:10px 18px;font-weight:bold;font-size:13px;white-space:nowrap}
+.news-plat{flex:0 0 auto;background:#fff;color:#000;border-radius:12px;padding:12px 18px;font-weight:900;font-size:14px;white-space:nowrap;text-align:center;min-width:110px}
 @keyframes glow{0%{box-shadow:0 0 5px #ffea00}50%{box-shadow:0 0 25px #ffea00,0 0 40px #ff6d00}100%{box-shadow:0 0 5px #ffea00}}
-.early-btn{background:#ffea00;color:#000;border:0;padding:16px;border-radius:30px;font-weight:900;width:100%;cursor:pointer;font-size:17px;animation:glow 1.2s infinite}
+.early-btn{background:#ffea00;color:#000;border:0;padding:14px;border-radius:30px;font-weight:900;width:100%;cursor:pointer;font-size:16px;animation:glow 1.2s infinite}
 .cat-btn{border:0;padding:9px 15px;border-radius:20px;color:#fff;cursor:pointer;font-weight:bold;white-space:nowrap;background:#222}
-.btn{border:0;padding:13px;border-radius:10px;font-weight:bold;width:100%;cursor:pointer;font-size:15px}
+.graph-box{background:#000;border:1px solid #333;border-radius:10px;overflow:hidden}
+.graph-box h4{padding:8px;font-size:13px}
 </style>
 </head>
 <body>
 
-<!-- YOUTUBE TOP -->
-<div class="yt-top">
-<div style="font-size:24px">☰</div>
-<h1>▶️ TradeHub <span style="font-size:12px;color:#aaa">IG x YT LIVE</span></h1>
-<div class="search">🔍 Search BTC, GOLD, EUR/USD...</div>
-<div style="font-size:22px">🔔</div>
-<div class="avatar">E</div>
-</div>
+<div class="top"><h1>▶️ TradeHub</h1><div style="margin-left:auto;font-size:20px">🔔</div><div class="avatar">E</div></div>
+<div style="text-align:center;padding:8px;font-size:13px;background:#111">🔴 LIVE - <span id="t-btc">BTC $60,741</span> | <span id="t-eth">ETH $1,691</span> | GOLD $2,650 - Eleazar Ojala</div>
 
-<div style="text-align:center;padding:8px;font-size:13px;background:#111">🔴 LIVE NOW - <span id="t-btc">BTC $60,741</span> | <span id="t-eth">ETH $1,691</span> | GOLD $2,650 - By Eleazar Ojala</div>
-
-<!-- IG STORIES -->
+<!-- STORIES -->
 <div class="stories" id="stories"></div>
 
-<!-- PLATFORMS HORIZONTAL -->
-<div style="display:flex;gap:8px;overflow-x:auto;padding:10px">
-<div class="platform">🟡 Binance</div><div class="platform">📺 YouTube</div><div class="platform">📸 Instagram</div><div class="platform">📈 TradingView</div><div class="platform">💱 OANDA</div><div class="platform">📰 Yahoo</div><div class="platform">🌐 Investing.com</div>
+<!-- 5 GRAPHS LIVE - PAMOJA -->
+<div style="padding:10px"><b>📈 5 GRAPHS LIVE - PAMOJA - ZOTE ZINATEMBEA</b><br><span style="color:#888;font-size:12px">BTC • ETH • GOLD • EUR/USD • NAS100 - Live kwa wakati mmoja</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 10px">
+<div class="graph-box"><h4>₿ BTC <span style="color:#00ff88">● LIVE</span></h4><div id="g1" style="height:160px"></div></div>
+<div class="graph-box"><h4>Ξ ETH <span style="color:#00ff88">● LIVE</span></h4><div id="g2" style="height:160px"></div></div>
+<div class="graph-box"><h4>🥇 GOLD <span style="color:#00ff88">● LIVE</span></h4><div id="g3" style="height:160px"></div></div>
+<div class="graph-box"><h4>💶 EUR/USD <span style="color:#00ff88">● LIVE</span></h4><div id="g4" style="height:160px"></div></div>
+<div class="graph-box" style="grid-column:1/3"><h4>📊 NAS100 <span style="color:#00ff88">● LIVE</span></h4><div id="g5" style="height:180px"></div></div>
 </div>
 
-<!-- CATEGORIES LIKE YOUTUBE CHIPS -->
+<!-- NEWS PLATFORMS HORIZONTAL -->
+<div style="padding:14px 10px 4px"><b>📰 NEWS PLATFORMS - Swipe 👉</b></div>
+<div style="display:flex;gap:10px;overflow-x:auto;padding:10px">
+<div class="news-plat">📺 BBC</div><div class="news-plat" style="background:#cc0000;color:#fff">CNN</div><div class="news-plat" style="background:#111;color:#fff;border:1px solid #333">Bloomberg</div><div class="news-plat" style="background:#ff8000">Reuters</div><div class="news-plat" style="background:#720e9e;color:#fff">Yahoo Finance</div><div class="news-plat" style="background:#00c853">Investing.com</div><div class="news-plat" style="background:#0091ff">ForexFactory</div><div class="news-plat" style="background:#f7931a">CoinDesk</div>
+</div>
+<div style="display:flex;gap:8px;overflow-x:auto;padding:0 10px 10px">
+<div class="plat">🟡 Binance</div><div class="plat">📈 TradingView</div><div class="plat">💱 OANDA</div><div class="plat">🔵 Coinbase</div><div class="plat">🌐 Investing.com</div>
+</div>
+
+<!-- CATEGORIES -->
 <div style="display:flex;gap:8px;overflow-x:auto;padding:0 10px">
 <button class="cat-btn" style="background:#fff;color:#000" onclick="filterTop('all',this)">All</button>
 <button class="cat-btn" onclick="filterTop('crypto',this)">₿ Crypto (12)</button>
@@ -62,67 +64,25 @@ body{background:#000;color:#fff;padding-bottom:80px}
 <button class="cat-btn" onclick="filterTop('gold',this)">🥇 Gold/Oil (10)</button>
 </div>
 
-<!-- MAIN POST - LIKE IG POST -->
+<!-- MAIN POST - BIG GRAPH -->
 <div class="post">
-<div class="post-head">
-<div class="avatar" id="post-avatar">₿</div>
-<div style="flex:1"><b id="post-name">TradeHub • Bitcoin</b><br><small>Original audio • LIVE • Africa/Nairobi</small></div>
-<div class="live-badge">● LIVE</div>
-<div>⋯</div>
-</div>
-<div style="background:#000;border-top:1px solid #222;border-bottom:1px solid #222">
-<div style="padding:10px;font-size:14px">📈 <span id="live-name">Bitcoin - LIVE Graph</span> <span style="color:#00ff88">● LIVE</span></div>
-<div id="reflection-chart" style="height:300px"></div>
-</div>
-<div class="actions">
-<span onclick="this.textContent='❤️';this.style.color='red'">🤍</span>
-<span>💬</span>
-<span>↗️</span>
-<span style="margin-left:auto">🔖</span>
-</div>
-<div style="padding:0 12px 6px"><b>12,482 likes</b> • <span id="post-price" style="color:#00ff88">$60,741 • +2.4% LIVE</span></div>
-<div style="padding:0 12px"><b>tradehub_ke</b> <span id="post-caption">Bitcoin holding strong! Tap story to switch market 👆</span></div>
-
-<!-- 5 NEWS - LIKE IG COMMENTS -->
-<div style="padding:12px">
-<h3>📰 5 NEWS HIGHLIGHTS - <span id="news-title">Bitcoin</span></h3>
-<div id="news-box"></div>
-<div style="color:#888;font-size:13px;margin-top:8px">View all 128 comments...</div>
+<div class="post-head"><div class="avatar" id="post-avatar">₿</div><div style="flex:1"><b id="post-name">TradeHub • Bitcoin</b><br><small style="color:#888">LIVE • Africa/Nairobi</small></div><div class="live">● LIVE</div></div>
+<div style="background:#000;border-top:1px solid #222;border-bottom:1px solid #222"><div style="padding:10px">📈 <span id="live-name">Bitcoin - LIVE Graph</span> <span style="color:#00ff88">● LIVE</span></div><div id="reflection-chart" style="height:280px"></div></div>
+<div style="padding:12px;display:flex;gap:18px;font-size:22px"><span onclick="this.textContent='❤️'">🤍</span><span>💬</span><span>↗️</span><span style="margin-left:auto">🔖</span></div>
+<div style="padding:0 12px"><b>12,482 likes</b> • <span id="post-price" style="color:#00ff88">$60,741 • LIVE</span></div>
+<div style="padding:12px"><h3>📰 5 NEWS HIGHLIGHTS - <span id="news-title">Bitcoin</span></h3><div id="news-box"></div></div>
+<div style="padding:0 12px 14px"><button class="early-btn" onclick="document.getElementById('pay-small').scrollIntoView({behavior:'smooth'})">⚡ EARLY NEWS - GET FIRST ⚡</button></div>
 </div>
 
-<!-- EARLY NEWS BUTTON LIGHTING -->
-<div style="padding:0 12px 14px">
-<button class="early-btn" onclick="document.getElementById('payment-sec').scrollIntoView({behavior:'smooth'})">⚡ EARLY NEWS - GET FIRST ⚡<br><span style="font-size:12px">Tap - Unlock Before Everyone</span></button>
-</div>
-</div>
-
-<!-- FEED - ALL MARKETS LIKE IG FEED -->
 <div id="top-grid" style="padding:0 10px"></div>
 
-<!-- PAYMENT -->
-<div class="post" id="payment-sec" style="border:2px solid #ffea00">
-<div style="padding:18px;text-align:center">
-<h2>💳 GLOBAL PAYMENT - UNLOCK EARLY NEWS</h2>
-<p style="margin:10px 0;color:#aaa">Pay Once • Get Early News + Premium Everyday</p>
-<div style="background:#000;padding:16px;border-radius:12px">
-<div style="font-size:13px;color:#aaa">M-PESA / AIRTEL - KENYA</div>
-<div style="font-size:34px;font-weight:900;color:#00ff88;margin:8px 0">0140381253</div>
-<div>Eleazar Ojala</div>
-<div style="display:flex;gap:10px;margin-top:14px">
-<button class="btn" style="background:#00c853;color:#fff" onclick="alert('M-PESA: Send to 0140381253 - Eleazar Ojala')">PAY M-PESA</button>
-<button class="btn" style="background:#0091ff;color:#fff" onclick="alert('PayPal / Card - Use M-PESA: 0140381253')">PAYPAL 🌍</button>
-</div>
-<p style="font-size:12px;color:#888;margin-top:10px">After payment, WhatsApp screenshot to 0140381253</p>
-</div>
-</div>
+<!-- PAYMENT - SMALL - KIDOGO -->
+<div id="pay-small" style="margin:12px 10px;background:#111;border:1px solid #ffea00;border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px">
+<div style="flex:1"><div style="font-size:13px;font-weight:bold">💳 Early News - M-PESA</div><div style="font-size:18px;font-weight:900;color:#00ff88">0140381253</div><div style="font-size:11px;color:#888">Eleazar Ojala • KSH 500/mo</div></div>
+<button style="background:#00c853;color:#fff;border:0;padding:10px 16px;border-radius:20px;font-weight:bold;cursor:pointer" onclick="alert('M-PESA: Send to 0140381253 - Eleazar Ojala')">PAY →</button>
 </div>
 
-<div style="text-align:center;color:#666;padding:16px;font-size:12px">© 2026 TradeHub - Eleazar Ojala • IG x YT Format • Data: Binance + TradingView • Not Financial Advice</div>
-
-<!-- BOTTOM NAV LIKE IG -->
-<div style="position:fixed;bottom:0;left:0;right:0;background:#0f0f0f;border-top:1px solid #222;display:flex;justify-content:space-around;padding:12px;font-size:24px;z-index:99">
-<span>🏠</span><span>🔍</span><span>➕</span><span>🎬</span><span>👤</span>
-</div>
+<div style="text-align:center;color:#666;padding:14px;font-size:12px">© 2026 TradeHub - Eleazar Ojala • Data: Binance + TradingView • Not Financial Advice</div>
 
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
@@ -191,32 +151,30 @@ let newsData={
 "default":["1. Market opens strong worldwide - Bloomberg","2. Investors eye Fed decision - Yahoo Finance","3. Strong momentum on this market - TradingView","4. Analysts expect volatility - Investing.com","5. Early News: Big move expected - Join Premium - TradeHub"]
 };
 function getNews(f){return newsData[f]||newsData["default"];}
-function drawStories(){
-document.getElementById('stories').innerHTML=markets.slice(0,18).map(m=>`<div class="story" onclick="showChart('${m.tv}','${m.full}','${m.emoji}','${m.price}')"><div class="story-ring"><div class="story-in">${m.emoji}</div></div><span>${m.name}</span></div>`).join('');
-}
+function drawStories(){document.getElementById('stories').innerHTML=markets.slice(0,18).map(m=>`<div class="story" onclick="showChart('${m.tv}','${m.full}','${m.emoji}','${m.price}')"><div class="ring"><div class="ring-in">${m.emoji}</div></div><span>${m.name}</span></div>`).join('');}
 function drawTop(cat){
 let list=cat==='all'?markets:markets.filter(x=>x.cat===cat);
-document.getElementById('top-grid').innerHTML='<h3 style="margin:10px 0">📱 Feed - Tap Any Post To Open LIVE Graph</h3>'+list.map(m=>`<div class="post" onclick="showChart('${m.tv}','${m.full}','${m.emoji}','${m.price}')" style="margin:10px 0"><div class="post-head"><div class="avatar">${m.emoji}</div><div style="flex:1"><b>${m.full}</b><br><small>${m.name} • LIVE</small></div><div class="live-badge">● LIVE</div></div><div style="padding:0 12px 12px"><b>${m.price}</b> <span style="color:#00ff88">● LIVE</span><br><span style="color:#888;font-size:13px">Tap to open graph + 5 news 👆</span></div><div class="actions"><span>🤍</span><span>💬</span><span>↗️</span><span style="margin-left:auto">🔖</span></div></div>`).join('');
+document.getElementById('top-grid').innerHTML='<h3 style="margin:10px 0">📱 Feed - Tap Any Post</h3>'+list.map(m=>`<div class="post" onclick="showChart('${m.tv}','${m.full}','${m.emoji}','${m.price}')" style="margin:10px 0"><div class="post-head"><div class="avatar">${m.emoji}</div><div style="flex:1"><b>${m.full}</b><br><small style="color:#888">${m.name} • LIVE</small></div><div class="live">● LIVE</div></div><div style="padding:0 12px 12px"><b>${m.price}</b> <span style="color:#00ff88">● LIVE</span></div></div>`).join('');
 }
-function filterTop(cat,btn){
-document.querySelectorAll('.cat-btn').forEach(b=>{b.style.background='#222';b.style.color='#fff'});
-btn.style.background='#fff';btn.style.color='#000';drawTop(cat);
-}
+function filterTop(cat,btn){document.querySelectorAll('.cat-btn').forEach(b=>{b.style.background='#222';b.style.color='#fff'});btn.style.background='#fff';btn.style.color='#000';drawTop(cat);}
 function showChart(tv,full,emoji,price){
 document.getElementById('post-avatar').textContent=emoji||'₿';
 document.getElementById('post-name').textContent='TradeHub • '+full;
 document.getElementById('live-name').textContent=full+' - LIVE Graph';
 document.getElementById('post-price').textContent=(price||'')+' • LIVE';
-document.getElementById('post-caption').textContent=full+' is moving! Check 5 news below 👇';
 document.getElementById('news-title').textContent=full;
 document.getElementById('news-box').innerHTML=getNews(full).map(n=>`<div class="news-item">${n}</div>`).join('');
 document.getElementById('reflection-chart').innerHTML='';
 new TradingView.widget({autosize:true,symbol:tv,interval:"5",timezone:"Africa/Nairobi",theme:"dark",style:"1",locale:"en",container_id:"reflection-chart"});
 window.scrollTo({top:0,behavior:'smooth'});
 }
+function load5(){
+let pairs=[["BINANCE:BTCUSDT","g1"],["BINANCE:ETHUSDT","g2"],["OANDA:XAUUSD","g3"],["OANDA:EURUSD","g4"],["NASDAQ:NDX","g5"]];
+pairs.forEach(p=>{new TradingView.widget({autosize:true,symbol:p[0],interval:"5",timezone:"Africa/Nairobi",theme:"dark",style:"1",locale:"en",container_id:p[1]});});
+}
 drawStories();drawTop('all');
 document.getElementById('news-box').innerHTML=getNews("Bitcoin").map(n=>`<div class="news-item">${n}</div>`).join('');
-setTimeout(()=>showChart('BINANCE:BTCUSDT','Bitcoin','₿','$60,741'),1000);
+setTimeout(()=>{showChart('BINANCE:BTCUSDT','Bitcoin','₿','$60,741');load5();},800);
 try{
 let ws=new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@trade/ethusdt@trade');
 ws.onmessage=e=>{let d=JSON.parse(e.data);let v='$'+Number(d.p).toLocaleString();if(d.s==='BTCUSDT')document.getElementById('t-btc').textContent='BTC '+v;if(d.s==='ETHUSDT')document.getElementById('t-eth').textContent='ETH '+v;};

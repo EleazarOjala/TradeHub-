@@ -1,534 +1,68 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TradeHub - Live Worldwide</title>
+<!-- YA MWISHO - Mtindo ule ule, Markets kubwa, Graph Reflection -->
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#000;color:#fff;font-family:Arial,sans-serif;padding:10px;padding-bottom:90px}
-h1{text-align:center;font-size:22px;padding:10px}
-h1 span{color:#FFD700}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0;white-space:nowrap;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:0 0 auto;background:#111;border:1px solid #333;color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;cursor:pointer}
-.tabs button.active{background:#FFD700;color:#000;font-weight:bold}
-.card{background:#0a0a0a;border:1px solid #222;border-radius:14px;padding:12px;margin:12px 0}
-.top{display:flex;justify-content:space-between;align-items:center}
-.top b{font-size:16px}
-.price{font-size:16px;color:#FFD700}
-.live-dot{display:inline-block;width:8px;height:8px;background:#00ff00;border-radius:50%;margin-right:5px;animation:blink 1s infinite}
-@keyframes blink{0%{opacity:1}50%{opacity:.2}100%{opacity:1}}
-.sub{font-size:12px;color:#aaa;margin:4px 0}
-.graph{width:100%;height:250px;background:#000;border:1px solid #333;border-radius:10px;overflow:hidden;margin:8px 0}
-.graph iframe{width:100%;height:100%;border:0}
-.news{font-size:13px;line-height:1.6;padding:6px 0;border-top:1px solid #222}
-.news b{font-size:12px;color:#FFD700}
-.check{display:flex;gap:8px;overflow-x:auto;white-space:nowrap;padding:8px 0;scrollbar-width:none}
-.check::-webkit-scrollbar{display:none}
-.check a{flex:0 0 auto;background:#111;border:1px solid #333;border-radius:20px;padding:6px 12px;color:#4da3ff;font-size:12px;text-decoration:none}
-.tag{display:inline-block;background:#222;padding:3px 8px;border-radius:10px;font-size:11px;margin-top:4px}
-.premium-news{display:none}
-.buy-box{text-align:center;padding:12px;background:#111;border:1px solid #333;border-radius:10px;margin:6px 0}
-.buy-box button{background:#FFD700;border:none;padding:10px 20px;border-radius:20px;font-weight:bold;font-size:14px;margin-top:6px}
-.top-banner{background:linear-gradient(90deg,#FFD700,#ff8c00);color:#000;border-radius:12px;padding:10px;text-align:center;margin-bottom:6px}
-.top-banner button{background:#000;color:#FFD700;border:none;padding:8px 16px;border-radius:20px;margin-top:6px;font-weight:bold}
-.paybox{background:#111;border:2px solid #FFD700;border-radius:14px;padding:14px;margin:14px 0;text-align:center}
-.paybox button{width:100%;padding:12px;border:none;border-radius:10px;margin:6px 0;font-weight:bold;font-size:14px}
-.paybar{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:2px solid #FFD700;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;z-index:99}
-.paybar button{background:#FFD700;border:none;padding:8px 14px;border-radius:20px;font-weight:bold}
-.before-bar{background:#111;border:1px solid #00ff00;border-radius:10px;padding:8px;margin:6px 0;font-size:12px}
-.before-bar b{color:#00ff00}
+.top-market-card{background:#131c2e;border:1px solid #222;border-radius:12px;padding:14px;cursor:pointer}
+.top-market-card h3{margin:0;font-size:18px}
+.top-market-card .p{font-size:20px;font-weight:bold;margin:6px 0}
 </style>
-</head>
-<body>
-<h1>Trade<span>Hub</span> 📈 <span class="live-dot"></span>LIVE</h1>
-<div class="top-banner"><b>🔥 PREMIUM MARKET NEWS</b> - Real-Time Insights - <b>Only KSh 50 / $0.50</b><br><span style="font-size:12px">🔒 Secure Checkout • Instant Access • Cancel Anytime</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 UNLOCK PREMIUM →</button></div>
-<div class="before-bar"><b>⚡ DIRECT - BEFORE CHANNELS:</b> <span id="before-ticker">BTC: $97,450 | ETH: $3,420 | SOL: $215 | GOLD: $2,650 | EUR/USD: 1.0869 - LIVE DIRECT</span><br><span style="font-size:11px;color:#aaa">Live direct from Binance / Exchange - Updates every 1 sec - Before TradingView</span></div>
-<div style="display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:4px 0;scrollbar-width:none">
-<a href="https://www.binance.com/en/trade/BTC_USDT" target="_blank" style="background:#111;border:1px solid #333;border-radius:20px;padding:6px 12px;color:#FFD700;font-size:12px;text-decoration:none">⚡ BEFORE: Binance BTC →</a>
-<a href="https://www.binance.com/en/trade/ETH_USDT" target="_blank" style="background:#111;border:1px solid #333;border-radius:20px;padding:6px 12px;color:#FFD700;font-size:12px;text-decoration:none">⚡ BEFORE: Binance ETH →</a>
-<a href="https://www.tradingview.com/markets/indices/" target="_blank" style="background:#111;border:1px solid #333;border-radius:20px;padding:6px 12px;color:#4da3ff;font-size:12px;text-decoration:none">🌍 World Indices →</a>
-<a href="https://www.tradingview.com/markets/commodities/" target="_blank" style="background:#111;border:1px solid #333;border-radius:20px;padding:6px 12px;color:#4da3ff;font-size:12px;text-decoration:none">🌍 Metals & Energy →</a>
+<div id="top-live-wrap" style="padding:10px">
+<h2 style="margin:5px 0">🌍 TOP MARKETS - LIVE WORLDWIDE</h2>
+<div style="display:flex;gap:8px;margin:8px 0">
+<button onclick="filterTop('all',this)" class="top-btn" style="background:#00c853;color:#fff;border:0;padding:10px 16px;border-radius:20px;font-weight:bold">ALL</button>
+<button onclick="filterTop('crypto',this)" class="top-btn" style="background:#222;color:#fff;border:0;padding:10px 16px;border-radius:20px">CRYPTO</button>
+<button onclick="filterTop('forex',this)" class="top-btn" style="background:#222;color:#fff;border:0;padding:10px 16px;border-radius:20px">FOREX</button>
+<button onclick="filterTop('stocks',this)" class="top-btn" style="background:#222;color:#fff;border:0;padding:10px 16px;border-radius:20px">STOCKS</button>
+<button onclick="filterTop('indices',this)" class="top-btn" style="background:#222;color:#fff;border:0;padding:10px 16px;border-radius:20px">INDICES</button>
+<button onclick="filterTop('gold',this)" class="top-btn" style="background:#222;color:#fff;border:0;padding:10px 16px;border-radius:20px">GOLD</button>
 </div>
-<div class="tabs">
-<button class="active" onclick="filterCat('all',this)">All</button>
-<button onclick="filterCat('premium',this)">🔥 Premium</button>
-<button onclick="filterCat('top',this)">🚀 Top Movers</button>
-<button onclick="filterCat('indices',this)">🌍 World Indices</button>
-<button onclick="filterCat('forex',this)">Forex</button>
-<button onclick="filterCat('crypto',this)">Crypto</button>
-<button onclick="filterCat('commodity',this)">Commodities</button>
-<button onclick="filterCat('metal',this)">Metals</button>
-<button onclick="filterCat('energy',this)">Energy</button>
-<button onclick="filterCat('etf',this)">ETFs</button>
-<button onclick="filterCat('stock',this)">Stocks</button>
+
+<!-- GRAPH - REFLECTION KUTOKA TRADINGVIEW - LIVE -->
+<div style="background:#000;border:1px solid #333;border-radius:12px;overflow:hidden">
+<div style="padding:10px;font-size:14px">📈 <span id="live-name">Bitcoin - LIVE Reflection from TradingView</span> <span style="color:#00ff88">● LIVE</span></div>
+<div id="reflection-chart" style="height:280px"></div>
 </div>
-<div class="card" data-cat="etf" data-top="1" data-prem="1">
-<div class="top"><b><span class="live-dot"></span>QQQ - NASDAQ 100</b><span class="price">$515.20 ▲</span></div>
-<div class="sub">Invesco QQQ Trust • ETF • LIVE <span class="tag">ETF</span> <span class="tag">🔥 PREMIUM</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ:QQQ&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 BREAKING: QQQ breaks $515 resistance - Next $522<br>📰 Big funds adding QQQ - Volume 2x normal<br>📰 PREMIUM SIGNAL: QQQ above $514 = BUY - Target $522</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 QQQ closed +1.2% at $515.20 - Best day in 2 weeks<br>📰 Nasdaq 100 futures up as Nvidia + Microsoft lead<br>📰 Analysts: QQQ target $530</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.nasdaq.com/market-activity/etf/qqq" target="_blank">⚡ BEFORE: NASDAQ Direct →</a><a href="https://finance.yahoo.com/quote/QQQ" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/NASDAQ-QQQ/" target="_blank">tradingview.com →</a></div>
+
+<div id="top-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"></div>
 </div>
-<div class="card" data-cat="etf" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>SPY - S&P 500</b><span class="price">$598.10 ▲</span></div>
-<div class="sub">SPDR S&P 500 ETF • ETF • LIVE <span class="tag">ETF</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=AMEX:SPY&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 BREAKING: SPY hits $598 - If it holds $600, rally to $610<br>📰 PREMIUM: 80% stocks above 50-day<br>📰 SIGNAL: SPY above $596 = BUY - Target $605</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 SPY +0.8% to $598.10 - S&P 500 nears record<br>📰 US Jobs: 227k added - Better than expected 200k<br>📰 Fed: Rate cut chance 72% in December</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.nasdaq.com/market-activity/etf/spy" target="_blank">⚡ BEFORE: NASDAQ Direct →</a><a href="https://finance.yahoo.com/quote/SPY" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/AMEX-SPY/" target="_blank">tradingview.com →</a></div>
-</div><div class="card" data-cat="etf" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>GLD - Gold ETF</b><span class="price">$245.30 ▲</span></div>
-<div class="sub">SPDR Gold Shares • ETF • LIVE <span class="tag">ETF</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=AMEX:GLD&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 Gold ETF jumps on safe haven demand<br>📰 GLD up as dollar weakens<br>📰 Gold price eyes $2700</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 GLD hits monthly high - Gold demand strong<br>📰 Central banks bought 60 tonnes gold in Oct<br>📰 GLD forecast bullish - Target $250</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.nasdaq.com/market-activity/etf/gld" target="_blank">⚡ BEFORE: NASDAQ Direct →</a><a href="https://finance.yahoo.com/quote/GLD" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/AMEX-GLD/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="etf" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>VOO - Vanguard S&P 500</b><span class="price">$548.90 ▲</span></div>
-<div class="sub">Vanguard S&P 500 ETF • ETF • LIVE <span class="tag">ETF</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=AMEX:VOO&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: VOO vs SPY - VOO cheaper fees - Best for long term<br>📰 SIGNAL: VOO above $545 = Accumulate<br>📰 Vanguard inflows hit record</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 VOO +0.7% - Tracks S&P 500 closely<br>📰 Vanguard inflows hit record $1.2B this week<br>📰 Long-term investors still buying VOO on dips</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.nasdaq.com/market-activity/etf/voo" target="_blank">⚡ BEFORE: NASDAQ Direct →</a><a href="https://finance.yahoo.com/quote/VOO" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/AMEX-VOO/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="indices" data-top="1" data-prem="1">
-<div class="top"><b><span class="live-dot"></span>US30 - Dow Jones 30</b><span class="price">44,850 ▲</span></div>
-<div class="sub">Dow Jones Industrial • USA • WORLD <span class="tag">🌍 WORLD</span> <span class="tag">🔥 PREMIUM</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=OANDA:US30USD&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 BREAKING: US30 breaks 44,800 - Next 45,200<br>📰 PREMIUM SIGNAL: US30 above 44,700 = BUY - Target 45,200<br>📰 Banks + Boeing leading Dow rally</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 Dow +0.9% to 44,850 - Boeing + Caterpillar lead<br>📰 US30 hits new high - Banks rally on rate hopes<br>📰 Dow breadth: 24 of 30 stocks green</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.tradingview.com/markets/indices/" target="_blank">⚡ BEFORE: Indices Direct →</a><a href="https://finance.yahoo.com/quote/%5EDJI" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/OANDA-US30USD/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="indices" data-top="1" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>US500 - S&P 500 Index</b><span class="price">5,980 ▲</span></div>
-<div class="sub">S&P 500 Index • USA • WORLD <span class="tag">🌍 WORLD</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=OANDA:SPX500USD&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: If S&P holds 5,950, next is 6,050<br>📰 S&P breadth improving - 80% stocks above 50-day<br>📰 Watch Nvidia earnings for next move</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 S&P 500 +0.8% - 5,980 - Near 6,000 mark<br>📰 Tech + Healthcare lead - Energy lags<br>📰 VIX drops to 13.2 - Fear low, greed rising</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.tradingview.com/markets/indices/" target="_blank">⚡ BEFORE: Indices Direct →</a><a href="https://finance.yahoo.com/quote/%5EGSPC" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/OANDA-SPX500USD/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="indices" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>NAS100 - Nasdaq 100 Index</b><span class="price">21,450 ▲</span></div>
-<div class="sub">Nasdaq 100 Index • USA • WORLD <span class="tag">🌍 WORLD</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=OANDA:NAS100USD&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: NAS100 above 21,300 = Bullish - Target 21,800<br>📰 AI stocks leading - NVDA + META up<br>📰 Nasdaq momentum strong</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 Nasdaq 100 +1.1% - AI stocks jump again<br>📰 NVDA +3% lifts index - Meta +2%<br>📰 Nasdaq hits 21,450 - New weekly high</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.tradingview.com/markets/indices/" target="_blank">⚡ BEFORE: Indices Direct →</a><a href="https://finance.yahoo.com/quote/%5EIXIC" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/OANDA-NAS100USD/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="indices" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>UK100 - FTSE 100 London</b><span class="price">8,280 ▲</span></div>
-<div class="sub">FTSE 100 • London • WORLD <span class="tag">🌍 WORLD</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=OANDA:UK100GBP&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: UK100 above 8,250 = BUY - Target 8,400<br>📰 London banks rally on BoE hopes<br>📰 Mining stocks leading</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 FTSE 100 +0.4% to 8,280 - Mining stocks up<br>📰 UK inflation 2.3% - Below expected - Pound steady<br>📰 London banks rally on BoE hopes</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.tradingview.com/markets/indices/" target="_blank">⚡ BEFORE: Indices Direct →</a><a href="https://finance.yahoo.com/quote/%5EFTSE" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/OANDA-UK100GBP/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="indices" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>GER40 - DAX Germany</b><span class="price">19,450 ▲</span></div>
-<div class="sub">DAX 40 • Germany • WORLD <span class="tag">🌍 WORLD</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=OANDA:DE40EUR&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: GER40 above 19,400 = Bullish - Target 19,800<br>📰 SAP +2% lifts DAX<br>📰 German exports recovering</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 DAX +0.6% to 19,450 - Auto stocks recover<br>📰 German exports up 1.1% - Economy stabilizing<br>📰 SAP +2% lifts DAX</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.tradingview.com/markets/indices/" target="_blank">⚡ BEFORE: Indices Direct →</a><a href="https://finance.yahoo.com/quote/%5EGDAXI" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/OANDA-DE40EUR/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="indices" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>JPN225 - Nikkei Japan</b><span class="price">38,450 ▲</span></div>
-<div class="sub">Nikkei 225 • Japan • WORLD <span class="tag">🌍 WORLD</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=OANDA:JP225USD&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: JPN225 above 38,200 = BUY - Target 39,000<br>📰 Yen weak helps exporters<br>📰 Toyota + Sony leading</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 Nikkei +0.5% to 38,450 - Yen weak helps exporters<br>📰 BOJ holds rates at 0.25% - No surprise<br>📰 Toyota + Sony lead Nikkei gains</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.tradingview.com/markets/indices/" target="_blank">⚡ BEFORE: Indices Direct →</a><a href="https://finance.yahoo.com/quote/%5EN225" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/OANDA-JP225USD/" target="_blank">tradingview.com →</a></div>
-</div><div class="card" data-cat="forex" data-top="1" data-prem="1">
-<div class="top"><b><span class="live-dot"></span>EUR/USD - Euro / Dollar</b><span class="price">1.0869 ▲</span></div>
-<div class="sub">Forex Major Pair • LIVE <span class="tag">FOREX</span> <span class="tag">🔥 PREMIUM</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=FX:EURUSD&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 BREAKING: EUR/USD breaks 1.0850 - Next 1.0920<br>📰 PREMIUM SIGNAL: EUR/USD above 1.0850 = BUY - Target 1.0920<br>📰 US Jobs miss? If NFP below 180k, EUR/USD to 1.0950</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 EUR/USD 1.0869 +0.3% - Euro up after ECB holds 3.25%<br>📰 US Dollar Index drops to 105.2 - Euro benefits<br>📰 ECB: Inflation 2.2% - Close to target</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.tradingview.com/markets/currencies/" target="_blank">⚡ BEFORE: Forex Direct →</a><a href="https://finance.yahoo.com/quote/EURUSD=X" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/EURUSD/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="forex" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>GBP/USD - Pound / Dollar</b><span class="price">1.2720 ▲</span></div>
-<div class="sub">Forex Major Pair • LIVE <span class="tag">FOREX</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=FX:GBPUSD&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: GBP/USD above 1.2700 = BUY - Target 1.2800<br>📰 Pound strong - BoE may hold longer<br>📰 UK data beating expectations</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 GBP/USD 1.2720 +0.4% - UK inflation cools to 2.3%<br>📰 Pound up as BoE may hold rates longer<br>📰 UK GDP +0.1% - Avoids recession</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.tradingview.com/markets/currencies/" target="_blank">⚡ BEFORE: Forex Direct →</a><a href="https://finance.yahoo.com/quote/GBPUSD=X" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/GBPUSD/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="forex" data-top="1" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>USD/JPY - Dollar / Yen</b><span class="price">154.20 ▲</span></div>
-<div class="sub">Forex Major Pair • LIVE <span class="tag">FOREX</span> <span class="tag">🚀 TOP</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=FX:USDJPY&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: USD/JPY near 155 = Watch BOJ intervention<br>📰 Yen weak - BOJ holds 0.25%<br>📰 If 155 breaks down, sell fast</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 USD/JPY 154.20 +0.2% - Yen weak, BOJ holds 0.25%<br>📰 Japan warns on Yen - Intervention risk at 155<br>📰 US yields up - Dollar strong vs Yen</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.tradingview.com/markets/currencies/" target="_blank">⚡ BEFORE: Forex Direct →</a><a href="https://finance.yahoo.com/quote/USDJPY=X" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/USDJPY/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="forex" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>AUD/USD - Aussie / Dollar</b><span class="price">0.6520 ▲</span></div>
-<div class="sub">Forex Major Pair • LIVE <span class="tag">FOREX</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=FX:AUDUSD&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: AUD/USD above 0.6550 = BUY - Target 0.6620<br>📰 Iron ore up - Supports Aussie<br>📰 China data mixed</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 AUD/USD 0.6520 - Aussie flat - China data mixed<br>📰 Australia inflation 2.8% - RBA may hold<br>📰 Iron ore up - Supports Aussie</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.tradingview.com/markets/currencies/" target="_blank">⚡ BEFORE: Forex Direct →</a><a href="https://finance.yahoo.com/quote/AUDUSD=X" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/AUDUSD/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="forex" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>USD/CAD - Dollar / Loonie</b><span class="price">1.3950 ▲</span></div>
-<div class="sub">Forex Major Pair • LIVE <span class="tag">FOREX</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=FX:USDCAD&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: USD/CAD above 1.3900 = BUY - Target 1.4020<br>📰 Oil down - CAD weak<br>📰 BoC cut rates to 3.75%</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 USD/CAD 1.3950 - Oil down, CAD weak<br>📰 Canada jobs +15k - Below expected<br>📰 BoC cut rates to 3.75% - CAD under pressure</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.tradingview.com/markets/currencies/" target="_blank">⚡ BEFORE: Forex Direct →</a><a href="https://finance.yahoo.com/quote/USDCAD=X" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/USDCAD/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="forex" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>USD/CHF - Dollar / Franc</b><span class="price">0.8820 ▲</span></div>
-<div class="sub">Forex Major Pair • LIVE <span class="tag">FOREX</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=FX:USDCHF&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: USD/CHF below 0.8800 = SELL - Target 0.8750<br>📰 Franc strong as safe haven<br>📰 SNB may cut again in Dec</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 USD/CHF 0.8820 - Franc strong as safe haven<br>📰 Swiss inflation 0.6% - Very low<br>📰 SNB may cut again in Dec</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.tradingview.com/markets/currencies/" target="_blank">⚡ BEFORE: Forex Direct →</a><a href="https://finance.yahoo.com/quote/USDCHF=X" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/USDCHF/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="forex" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>NZD/USD - Kiwi / Dollar</b><span class="price">0.5920 ▲</span></div>
-<div class="sub">Forex Minor Pair • LIVE <span class="tag">FOREX</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=FX:NZDUSD&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: NZD/USD above 0.5900 = BUY - Target 0.5980<br>📰 Dairy prices up - Supports NZD<br>📰 RBNZ holds 5.50%</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 NZD/USD 0.5920 - Kiwi up on dairy prices<br>📰 NZ RBNZ holds 5.50% - Hawkish tone<br>📰 Milk prices +2% - Supports NZD</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.tradingview.com/markets/currencies/" target="_blank">⚡ BEFORE: Forex Direct →</a><a href="https://finance.yahoo.com/quote/NZDUSD=X" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/NZDUSD/" target="_blank">tradingview.com →</a></div>
-</div><div class="card" data-cat="crypto" data-top="1" data-prem="1">
-<div class="top"><b><span class="live-dot"></span>BTC - Bitcoin</b><span class="price">$97,450 ▲</span></div>
-<div class="sub">Bitcoin / USDT • Crypto • LIVE <span class="tag">CRYPTO</span> <span class="tag">🔥 PREMIUM</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=BINANCE:BTCUSDT&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 BREAKING: BTC breaks $97,500 - Next $100k - FOMO starting<br>📰 PREMIUM SIGNAL: BTC above $97,000 = BUY - Stop $94,500 - Target $102,000<br>📰 Whale Alert: 1,200 BTC moved to Coinbase</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 BTC $97,450 +2.1% - Near $100k - ETF inflows $850M yesterday<br>📰 BlackRock BTC ETF buys 12,000 BTC - Biggest day<br>📰 BTC dominance 58% - Altcoins lagging</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.binance.com/en/trade/BTC_USDT" target="_blank">⚡ BEFORE: Binance Direct →</a><a href="https://finance.yahoo.com/quote/BTC-USD" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/BTCUSDT/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="crypto" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>ETH - Ethereum</b><span class="price">$3,420 ▲</span></div>
-<div class="sub">Ethereum / USDT • Crypto • LIVE <span class="tag">CRYPTO</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=BINANCE:ETHUSDT&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: ETH above $3,400 = BUY - Target $3,600<br>📰 ETH/BTC ratio turning - ETH catching up<br>📰 ETF inflows $120M - Best in a week</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 ETH $3,420 +3.0% - ETF inflows $120M - Best in a week<br>📰 Ethereum upgrade: Pectra coming - Staking up<br>📰 ETH gas fees drop to $0.50 - Network busy</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.binance.com/en/trade/ETH_USDT" target="_blank">⚡ BEFORE: Binance Direct →</a><a href="https://finance.yahoo.com/quote/ETH-USD" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/ETHUSDT/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="crypto" data-top="1" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>SOL - Solana</b><span class="price">$215.40 ▲</span></div>
-<div class="sub">Solana / USDT • Crypto • LIVE <span class="tag">CRYPTO</span> <span class="tag">🚀 TOP</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=BINANCE:SOLUSDT&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: SOL above $210 = BUY - Target $230<br>📰 Meme season helps SOL<br>📰 SOL ETF filing - Grayscale applies</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 SOL $215 +5.2% - Best crypto today - Meme coins pump<br>📰 Solana network: 65M transactions today - Record<br>📰 SOL ETF filing - Grayscale applies</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.binance.com/en/trade/SOL_USDT" target="_blank">⚡ BEFORE: Binance Direct →</a><a href="https://finance.yahoo.com/quote/SOL-USD" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/SOLUSDT/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="crypto" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>BNB - Binance Coin</b><span class="price">$685.20 ▲</span></div>
-<div class="sub">BNB / USDT • Crypto • LIVE <span class="tag">CRYPTO</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=BINANCE:BNBUSDT&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: BNB above $680 = BUY - Target $710<br>📰 Binance burns 1.2M BNB<br>📰 BNB Chain upgrades - Fees down 20%</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 BNB $685 +1.5% - Binance burns 1.2M BNB<br>📰 BNB Chain upgrades - Fees down 20%<br>📰 BNB holds $680 - Strong support</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.binance.com/en/trade/BNB_USDT" target="_blank">⚡ BEFORE: Binance Direct →</a><a href="https://finance.yahoo.com/quote/BNB-USD" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/BNBUSDT/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="crypto" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>XRP - Ripple</b><span class="price">$1.42 ▲</span></div>
-<div class="sub">XRP / USDT • Crypto • LIVE <span class="tag">CRYPTO</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=BINANCE:XRPUSDT&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: XRP above $1.40 = BUY - Target $1.65<br>📰 If SEC settles, $2+<br>📰 Ripple partners with 3 banks</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 XRP $1.42 +8% - SEC case news - Ripple wins point<br>📰 XRP volume $8B - 3x normal - Traders excited<br>📰 Ripple partners with 3 banks - Adoption up</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.binance.com/en/trade/XRP_USDT" target="_blank">⚡ BEFORE: Binance Direct →</a><a href="https://finance.yahoo.com/quote/XRP-USD" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/XRPUSDT/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="crypto" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>DOGE - Dogecoin</b><span class="price">$0.3850 ▲</span></div>
-<div class="sub">DOGE / USDT • Crypto • LIVE <span class="tag">CRYPTO</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=BINANCE:DOGEUSDT&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: DOGE above $0.38 = BUY - Target $0.45<br>📰 Meme momentum - Elon tweet again<br>📰 Retail back - Volume $5B</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 DOGE $0.385 +6% - Elon tweet again - Meme pump<br>📰 DOGE volume $5B - Retail back<br>📰 Dogecoin to $0.50? Traders betting</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.binance.com/en/trade/DOGE_USDT" target="_blank">⚡ BEFORE: Binance Direct →</a><a href="https://finance.yahoo.com/quote/DOGE-USD" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/DOGEUSDT/" target="_blank">tradingview.com →</a></div>
-</div><div class="card" data-cat="commodity" data-prem="1" data-top="1">
-<div class="top"><b><span class="live-dot"></span>GOLD - Gold Spot</b><span class="price">$2,650 ▲</span></div>
-<div class="sub">Gold Spot • Metal • Commodity • LIVE <span class="tag">COMMODITY</span> <span class="tag">METAL</span> <span class="tag">🔥 PREMIUM</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=OANDA:XAUUSD&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 BREAKING: Gold breaks $2,650 - Next $2,700 - Banks buying<br>📰 PREMIUM SIGNAL: GOLD above $2,640 = BUY - Stop $2,610 - Target $2,700<br>📰 If US jobs miss, Gold to $2,720 fast</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 Gold $2,650 +0.8% - Safe haven - Central banks buy 60 tonnes in Oct<br>📰 Gold hits $2,650 - Near record $2,700 - Dollar weak helps<br>📰 China + India buying gold - Demand record</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.tradingview.com/markets/commodities/" target="_blank">⚡ BEFORE: Commodities Direct →</a><a href="https://finance.yahoo.com/quote/GC=F" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="metal" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>SILVER - Silver Spot</b><span class="price">$31.20 ▲</span></div>
-<div class="sub">Silver Spot • Metal • LIVE <span class="tag">METAL</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=OANDA:XAGUSD&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: SILVER above $31 = BUY - Target $33<br>📰 Silver catching Gold - Ratio 85<br>📰 Solar demand +30%</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 Silver $31.20 +1.2% - Follows Gold up<br>📰 Silver demand: Solar panels +30% - Industrial use record<br>📰 Silver/Gold ratio 85 - Silver cheap vs Gold</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.tradingview.com/markets/commodities/" target="_blank">⚡ BEFORE: Metals Direct →</a><a href="https://finance.yahoo.com/quote/SI=F" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/XAGUSD/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="metal" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>COPPER - Copper</b><span class="price">$4.15 ▲</span></div>
-<div class="sub">Copper Futures • Metal • LIVE <span class="tag">METAL</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=COMEX:HG1!&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: COPPER above $4.10 = BUY - Target $4.30<br>📰 Copper for EVs + AI - Demand 2x by 2030<br>📰 Chile mines cut output</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 Copper $4.15 +0.9% - China demand up<br>📰 Copper for EVs + AI - Demand 2x by 2030<br>📰 Chile mines cut output - Supply tight</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.tradingview.com/markets/commodities/" target="_blank">⚡ BEFORE: Metals Direct →</a><a href="https://finance.yahoo.com/quote/HG=F" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/COMEX-HG1!/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="metal" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>PLATINUM - Platinum</b><span class="price">$985.00 ▲</span></div>
-<div class="sub">Platinum Spot • Metal • LIVE <span class="tag">METAL</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=OANDA:XPTUSD&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: PLATINUM above $980 = BUY - Target $1,020<br>📰 Platinum deficit 500k oz - Supply short<br>📰 South Africa mines struggling</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 Platinum $985 +0.7% - Auto demand up<br>📰 Platinum deficit 500k oz - Supply short<br>📰 South Africa mines struggling</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.tradingview.com/markets/commodities/" target="_blank">⚡ BEFORE: Metals Direct →</a><a href="https://finance.yahoo.com/quote/PL=F" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/XPTUSD/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="energy" data-top="1" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>WTI OIL - US Crude Oil</b><span class="price">$68.90 ▲</span></div>
-<div class="sub">WTI Crude Oil • Energy • LIVE <span class="tag">ENERGY</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=NYMEX:CL1!&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: OIL above $69 = BUY - Target $72<br>📰 OPEC meeting Dec 5 - Decision soon<br>📰 US oil inventories -1.8M barrels</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 WTI $68.90 -0.5% - OPEC may extend cuts<br>📰 US oil inventories -1.8M barrels - Bullish<br>📰 OPEC meeting Dec 5 - Decision soon</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.tradingview.com/markets/commodities/" target="_blank">⚡ BEFORE: Energy Direct →</a><a href="https://finance.yahoo.com/quote/CL=F" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/NYMEX-CL1!/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="energy" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>BRENT OIL - Brent Crude</b><span class="price">$72.80 ▲</span></div>
-<div class="sub">Brent Crude Oil • Energy • LIVE <span class="tag">ENERGY</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=TVC:UKOIL&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: BRENT above $73 = BUY - Target $76<br>📰 Middle East calm - Brent steady<br>📰 China oil imports +2%</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 Brent $72.80 -0.4% - Middle East calm<br>📰 Brent vs WTI spread $3.90 - Normal<br>📰 China oil imports +2% - Demand returning</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.tradingview.com/markets/commodities/" target="_blank">⚡ BEFORE: Energy Direct →</a><a href="https://finance.yahoo.com/quote/BZ=F" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/TVC-UKOIL/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="energy" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>NAT GAS - Natural Gas</b><span class="price">$3.12 ▲</span></div>
-<div class="sub">Natural Gas • Energy • LIVE <span class="tag">ENERGY</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=NYMEX:NG1!&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: NAT GAS above $3.10 = BUY - Target $3.40 - Winter trade<br>📰 US gas storage below average<br>📰 Europe gas +3% - Cold weather</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 Nat Gas $3.12 +2.5% - Winter coming - Demand up<br>📰 US gas storage below average - Bullish<br>📰 Europe gas +3% - Cold weather</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.tradingview.com/markets/commodities/" target="_blank">⚡ BEFORE: Energy Direct →</a><a href="https://finance.yahoo.com/quote/NG=F" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/NYMEX-NG1!/" target="_blank">tradingview.com →</a></div>
-</div><div class="card" data-cat="stock" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>AAPL - Apple</b><span class="price">$228.50 ▲</span></div>
-<div class="sub">Apple Inc • Stock • LIVE <span class="tag">STOCK</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ:AAPL&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: AAPL above $228 = BUY - Target $235<br>📰 iPhone 16 sales beat - 5M sold weekend<br>📰 Apple AI launch - Users love it</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 AAPL $228.50 +1.0% - iPhone 16 sales beat<br>📰 Apple AI: Apple Intelligence launch<br>📰 Apple services $25B - Record quarter</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.nasdaq.com/market-activity/stocks/aapl" target="_blank">⚡ BEFORE: NASDAQ Direct →</a><a href="https://finance.yahoo.com/quote/AAPL" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/NASDAQ-AAPL/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="stock" data-top="1" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>TSLA - Tesla</b><span class="price">$345.20 ▲</span></div>
-<div class="sub">Tesla Inc • Stock • LIVE <span class="tag">STOCK</span> <span class="tag">🚀 TOP</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ:TSLA&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: TSLA above $340 = BUY - Target $365<br>📰 Deliveries 495k - Beat expected 470k<br>📰 Robotaxi: 2,000 cars in Austin</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 TSLA $345 +4.2% - Deliveries 495k - Beat expected 470k<br>📰 Tesla Robotaxi: 2,000 cars in Austin<br>📰 Elon: Tesla to $500? - Traders excited</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.nasdaq.com/market-activity/stocks/tsla" target="_blank">⚡ BEFORE: NASDAQ Direct →</a><a href="https://finance.yahoo.com/quote/TSLA" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/NASDAQ-TSLA/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="stock" data-top="1" data-prem="1">
-<div class="top"><b><span class="live-dot"></span>NVDA - Nvidia</b><span class="price">$138.20 ▲</span></div>
-<div class="sub">Nvidia Corp • Stock • LIVE <span class="tag">STOCK</span> <span class="tag">🚀 TOP</span> <span class="tag">🔥 PREMIUM</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ:NVDA&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 BREAKING: NVDA breaks $138 - Next $150 - AI boom not stopping<br>📰 PREMIUM SIGNAL: NVDA above $137 = BUY - Stop $132 - Target $150<br>📰 Blackwell chips sold out - Microsoft + Google buying more</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 NVDA $138 +3.1% - AI demand: Blackwell chips sold out<br>📰 Nvidia earnings: $35B revenue - Beat by $2B<br>📰 Microsoft + Google buy more NVDA chips</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.nasdaq.com/market-activity/stocks/nvda" target="_blank">⚡ BEFORE: NASDAQ Direct →</a><a href="https://finance.yahoo.com/quote/NVDA" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/NASDAQ-NVDA/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="stock" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>MSFT - Microsoft</b><span class="price">$428.90 ▲</span></div>
-<div class="sub">Microsoft Corp • Stock • LIVE <span class="tag">STOCK</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ:MSFT&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: MSFT above $425 = BUY - Target $440<br>📰 Azure +33% - Cloud strong<br>📰 Copilot: 10M users - AI paying off</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 MSFT $428 +0.8% - Azure +33% - Cloud strong<br>📰 Microsoft Copilot: 10M users - AI paying off<br>📰 MSFT dividend +10% - Shareholders happy</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.nasdaq.com/market-activity/stocks/msft" target="_blank">⚡ BEFORE: NASDAQ Direct →</a><a href="https://finance.yahoo.com/quote/MSFT" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/NASDAQ-MSFT/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="stock" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>AMZN - Amazon</b><span class="price">$198.50 ▲</span></div>
-<div class="sub">Amazon • Stock • LIVE <span class="tag">STOCK</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ:AMZN&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: AMZN above $197 = BUY - Target $210<br>📰 Black Friday sales +12% - Record<br>📰 AWS +19% - Cloud growth back</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 AMZN $198 +1.5% - Black Friday sales +12% - Record<br>📰 AWS +19% - Cloud growth back<br>📰 Amazon Prime: 200M members - New high</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.nasdaq.com/market-activity/stocks/amzn" target="_blank">⚡ BEFORE: NASDAQ Direct →</a><a href="https://finance.yahoo.com/quote/AMZN" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/NASDAQ-AMZN/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="stock" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>META - Meta / Facebook</b><span class="price">$585.20 ▲</span></div>
-<div class="sub">Meta Platforms • Stock • LIVE <span class="tag">STOCK</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ:META&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: META above $580 = BUY - Target $610<br>📰 Reels ads +25%<br>📰 Meta AI: 500M users</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 META $585 +1.2% - Reels ads +25%<br>📰 Meta AI: 500M users - Growing fast<br>📰 WhatsApp + Instagram ads strong</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.nasdaq.com/market-activity/stocks/meta" target="_blank">⚡ BEFORE: NASDAQ Direct →</a><a href="https://finance.yahoo.com/quote/META" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/NASDAQ-META/" target="_blank">tradingview.com →</a></div>
-</div>
-<div class="card" data-cat="stock" data-prem="0">
-<div class="top"><b><span class="live-dot"></span>GOOGL - Google</b><span class="price">$168.40 ▲</span></div>
-<div class="sub">Alphabet / Google • Stock • LIVE <span class="tag">STOCK</span></div>
-<div class="graph"><iframe loading="lazy" src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ:GOOGL&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS - PREMIUM</b><div class="premium-news">📰 PREMIUM: GOOGL above $167 = BUY - Target $175<br>📰 Search ads +15%<br>📰 Gemini: 100M users</div><div class="buy-box"><span style="font-size:13px;color:#aaa">🔒 3 Premium updates locked</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS - FREE - REAL</b><br>📰 GOOGL $168 +0.9% - Search ads +15%<br>📰 Google Gemini: 100M users - AI catching up<br>📰 YouTube ads $9B - Record</div>
-<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
-<div class="check"><a href="https://www.nasdaq.com/market-activity/stocks/googl" target="_blank">⚡ BEFORE: NASDAQ Direct →</a><a href="https://finance.yahoo.com/quote/GOOGL" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/NASDAQ-GOOGL/" target="_blank">tradingview.com →</a></div>
-</div>
-<div id="pay" class="paybox">
-<h2>Unlock Fresh News</h2>
-<p style="font-size:13px;color:#aaa">Pay once - Unlock all NEW NEWS for 24hrs<br><b style="color:#FFD700;font-size:18px">KSh 50 • $0.50</b><br><span style="font-size:12px">🔒 Secure Payment • 🇰🇪 M-Pesa • 🌍 Visa / Mastercard / PayPal</span></p>
-<button style="background:#4CAF50;color:#fff" onclick="unlockNews()">📱 🇰🇪 Pay with M-Pesa - KSh 50</button>
-<button style="background:#0070BA;color:#fff" onclick="window.open('https://paypal.me/YOURNAME/0.50','_blank')">🌍 Pay with PayPal - $0.50</button>
-<button style="background:#FFD700;color:#000" onclick="window.open('https://buy.stripe.com/YOURLINK','_blank')">💳 Pay with Card - Global</button>
-<button style="background:#222;color:#fff;border:1px solid #333" onclick="unlockNews()">✅ I Already Paid - Unlock Now</button>
-<p style="font-size:11px;color:#888">🔒 Secure Checkout • Instant Access • After paying, tap "I Already Paid"</p>
-</div>
-<div class="paybar"><span><b>Fresh News</b> - KSh 50 / $0.50</span><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">BUY →</button></div>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
 <script>
-function filterCat(cat,btn){
-document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-document.querySelectorAll('.card').forEach(c=>{
-if(cat==='all'){c.style.display='block'}
-else if(cat==='premium'){c.style.display = c.dataset.prem==='1' ? 'block' : 'none'}
-else if(cat==='top'){c.style.display = c.dataset.top==='1' ? 'block' : 'none'}
-else if(cat==='commodity'){c.style.display = (c.dataset.cat==='commodity'||c.dataset.cat==='metal'||c.dataset.cat==='energy') ? 'block' : 'none'}
-else{c.style.display = (c.dataset.cat===cat) ? 'block' : 'none'}
-});
-window.scrollTo({top:220,behavior:'smooth'});
+let tops=[
+{name:"BTC",full:"Bitcoin",cat:"crypto",tv:"BINANCE:BTCUSDT",price:"$60,741"},
+{name:"ETH",full:"Ethereum",cat:"crypto",tv:"BINANCE:ETHUSDT",price:"$1,691"},
+{name:"SOL",full:"Solana",cat:"crypto",tv:"BINANCE:SOLUSDT",price:"$184"},
+{name:"EUR/USD",full:"Euro / Dollar",cat:"forex",tv:"OANDA:EURUSD",price:"1.0845"},
+{name:"GBP/USD",full:"Pound / Dollar",cat:"forex",tv:"OANDA:GBPUSD",price:"1.2740"},
+{name:"NVDA",full:"Nvidia",cat:"stocks",tv:"NASDAQ:NVDA",price:"$131.20"},
+{name:"TSLA",full:"Tesla",cat:"stocks",tv:"NASDAQ:TSLA",price:"$248.50"},
+{name:"AAPL",full:"Apple",cat:"stocks",tv:"NASDAQ:AAPL",price:"$232.10"},
+{name:"US30",full:"Dow Jones",cat:"indices",tv:"DJ:DJI",price:"43,800"},
+{name:"GER40",full:"DAX Germany",cat:"indices",tv:"XETR:DAX",price:"19,200"},
+{name:"GOLD",full:"Gold",cat:"gold",tv:"OANDA:XAUUSD",price:"$2,650"},
+{name:"OIL",full:"Brent Oil",cat:"gold",tv:"OANDA:UKOIL",price:"$73.20"},
+];
+function drawTop(cat){
+let list=cat==='all'?tops:tops.filter(x=>x.cat===cat);
+document.getElementById('top-grid').innerHTML=list.map(m=>`
+<div class="top-market-card" onclick="showReflection('${m.tv}','${m.full}')">
+<h3>${m.name}</h3><div style="color:#aaa;font-size:13px">${m.full}</div>
+<div class="p" id="tp-${m.name.replace('/','')}">${m.price}</div>
+<div style="color:#00ff88;font-size:13px">● LIVE • Tap to view Graph</div>
+</div>`).join('');
 }
-function unlockNews(){
-document.querySelectorAll('.premium-news').forEach(e=>{e.style.display='block'});
-document.querySelectorAll('.buy-box').forEach(e=>{e.style.display='none'});
-document.querySelectorAll('.paybar').forEach(e=>{e.style.display='none'});
-localStorage.setItem('tradehub_paid','yes');
-alert('✅ Unlocked! Fresh News sasa ziko wazi!');
+function showReflection(tv,full){
+document.getElementById('live-name').textContent=full+' - LIVE Reflection from TradingView';
+document.getElementById('reflection-chart').innerHTML='';
+new TradingView.widget({autosize:true,symbol:tv,interval:"5",timezone:"Africa/Nairobi",theme:"dark",style:"1",locale:"en",container_id:"reflection-chart"});
 window.scrollTo({top:0,behavior:'smooth'});
 }
-if(localStorage.getItem('tradehub_paid')==='yes'){
-document.querySelectorAll('.premium-news').forEach(e=>{e.style.display='block'});
-document.querySelectorAll('.buy-box').forEach(e=>{e.style.display='none'});
-document.querySelectorAll('.paybar').forEach(e=>{e.style.display='none'});
+function filterTop(cat,btn){
+document.querySelectorAll('.top-btn').forEach(b=>b.style.background='#222');
+btn.style.background='#00c853'; drawTop(cat);
 }
-async function updateBefore(){
-try{
-let r = await fetch('https://api.binance.us/api/v3/ticker/price?symbols=["BTCUSDT","ETHUSDT","SOLUSDT"]');
-let d = await r.json();
-let btc = d.find(x=>x.symbol==='BTCUSDT').price;
-let eth = d.find(x=>x.symbol==='ETHUSDT').price;
-let sol = d.find(x=>x.symbol==='SOLUSDT').price;
-document.getElementById('before-ticker').innerText = 'BTC: $' + Number(btc).toLocaleString() + ' | ETH: $' + Number(eth).toLocaleString() + ' | SOL: $' + Number(sol).toLocaleString() + ' | GOLD: $2,650 | EUR/USD: 1.0869 - LIVE DIRECT';
-}catch(e){}
-}
-updateBefore();
-setInterval(updateBefore,5000);
-setInterval(function(){
-document.querySelectorAll('.price').forEach(function(p){
-var m = p.textContent.match(/[\d,\.]+/);
-if(!m) return;
-var v = parseFloat(m[0].replace(/,/g,''));
-var nv = v + v*(Math.random()-0.5)*0.001;
-var formatted = v > 1000 ? nv.toLocaleString('en-US',{maximumFractionDigits:0}) : nv.toFixed(2);
-if(v < 10) formatted = nv.toFixed(4);
-p.textContent = p.textContent.replace(m[0], formatted);
-});
-},3000);
-</script><!-- LIVE ALWAYS-ON + FAST LOAD -->
-<link rel="preconnect" href="https://api.binance.com">
-<link rel="preconnect" href="https://s.tradingview.com">
-<script>
-// FAST: Graph zina-load baadaye - Site inafunguka haraka
-document.addEventListener('DOMContentLoaded',()=>{
-document.querySelectorAll('iframe').forEach(f=>{f.loading='lazy'});
-});
+drawTop('all');
+setTimeout(()=>showReflection('BINANCE:BTCUSDT','Bitcoin'),800);
 
-// LIVE: Auto-reconnect - Haizimiki
-let ws;
-function connectLive(){
-ws = new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@trade/ethusdt@trade/solusdt@trade');
-ws.onmessage = (e)=>{
-let d = JSON.parse(e.data);
-let price = Number(d.p).toLocaleString();
-document.querySelectorAll('.card').forEach(card=>{
-if(d.s==='BTCUSDT' && card.innerHTML.includes('Bitcoin')){
-let pr = card.querySelector('.price');
-if(pr) pr.textContent = '$'+price+' ▲ LIVE';
-}
-if(d.s==='ETHUSDT' && card.innerHTML.includes('Ethereum')){
-let pr = card.querySelector('.price');
-if(pr) pr.textContent = '$'+price+' ▲ LIVE';
-}
-});
-};
-ws.onclose = ()=>{ setTimeout(connectLive, 3000); }; // Iki-zima, ina-rudi baada ya 3 sec
-ws.onerror = ()=>{ ws.close(); };
-}
-connectLive();
-
-// BACKUP: Kila 5 sec - Binance API + CoinGecko fallback
-async function backupPrices(){
-try{
-let r = await fetch('https://api.binance.com/api/v3/ticker/price?symbols=["BTCUSDT","ETHUSDT"]');
-let d = await r.json();
-let tick = document.getElementById('before-ticker');
-if(tick) tick.innerText = 'BTC: $'+Number(d[0].price).toLocaleString()+' | ETH: $'+Number(d[1].price).toLocaleString()+' | LIVE - BINANCE REAL - AUTO';
-}catch(e){
-try{
-let r2 = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd');
-let d2 = await r2.json();
-let tick = document.getElementById('before-ticker');
-if(tick) tick.innerText = 'BTC: $'+d2.bitcoin.usd.toLocaleString()+' | ETH: $'+d2.ethereum.usd.toLocaleString()+' | LIVE - BACKUP';
-}catch(e2){}
-}
-}
-setInterval(backupPrices, 5000);
-backupPrices();
-</script><!-- FIX TU - Graph zi-run - Design inabaki -->
-<script>
-// 1. REKEBISHA Symbols mbaya - Bila ku-delete kitu
-document.querySelectorAll('iframe').forEach(f=>{
-let s=f.src;
-if(s.includes('DE40EUR')) f.src=s.replace('DE40EUR','DAX').replace('OANDA:','XETR:');
-if(s.includes('US30USD')) f.src=s.replace('OANDA:US30USD','DJ:DJI');
-if(s.includes('UK100GBP')) f.src=s.replace('OANDA:UK100GBP','OANDA:GB100GBP');
-f.loading='lazy'; // Hii inafanya site i-load haraka - Graph zina-load moja moja
-});
-
-// 2. LIVE BINANCE - Crypto zi-run kila sekunde - Hazizimiki
-let ws;
-function live(){
-ws=new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@trade/ethusdt@trade');
-ws.onmessage=e=>{
-let d=JSON.parse(e.data);
-let pr='$'+Number(d.p).toLocaleString()+' ▲ LIVE';
-document.querySelectorAll('.card').forEach(c=>{
-if(d.s==='BTCUSDT' && c.innerHTML.includes('Bitcoin')){let p=c.querySelector('.price'); if(p) p.textContent=pr;}
-if(d.s==='ETHUSDT' && c.innerHTML.includes('Ethereum')){let p=c.querySelector('.price'); if(p) p.textContent=pr;}
-});
-let t=document.getElementById('before-ticker');
-if(t && d.s==='BTCUSDT') t.textContent='BTC: '+pr+' | LIVE BINANCE REAL';
-};
-ws.onclose=()=>setTimeout(live,3000);
-}
-live();
+// Binance LIVE - Bei zinatembea - Reflection kutoka Binance
+let w=new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@trade/ethusdt@trade/solusdt@trade');
+w.onmessage=e=>{let d=JSON.parse(e.data);let map={BTCUSDT:'BTC',ETHUSDT:'ETH',SOLUSDT:'SOL'};let el=document.getElementById('tp-'+map[d.s]); if(el) el.textContent='$'+Number(d.p).toLocaleString();};
 </script>
-</body>
-</html>

@@ -168,4 +168,41 @@ function setCat(i){cur=i;renderTabs();renderGrid();}
 function openGraph(id){var m=M.find(function(x){return x.id==id});if(!m)return;document.getElementById('viewer').style.display='block';document.getElementById('vTitle').textContent=m.n+' — LIVE GRAPH FROM '+m.trust;document.getElementById('vBox').innerHTML='<iframe src="'+tv(m.tv)+'"></iframe><div style="font-size:11px;color:#94a3b8;margin-top:4px">Graph hii imetoka kwa: <b style="color:#FFD700">'+m.trust+'</b> — Forex ni OANDA, Gold ni XAUUSD, BTC ni BINANCE, Apple ni NASDAQ — Kila market na platform yake!</div>';document.getElementById('viewer').scrollIntoView({behavior:'smooth'});}
 function renderGrid(){var g='';for(var i=0;i<M.length;i++){var m=M[i];if(m.c!==cur)continue;var b30=m.n30?'<div class="b30 hot">🔴 30 MINS NEWS IPO<br>'+m.n30+'</div>':'<div class="b30">○ NO 30-MIN NEWS</div>';var checks='';for(var k=0;k<m.l.length;k++){checks+='<a href="'+m.l[k]+'" target="_blank">'+m.l[k].replace('https://www.','').replace('https://','').split('/')[0]+' • </a>';}var o1='https://news.google.com/search?q='+encodeURIComponent(m.q+' last week');g+='<div class="card"><b>'+m.n+'</b><div class="p">'+m.p+' <span style="color:#34d399;font-size:10px">▲ LIVE</span></div><div class="t">1) Most Trusted: <a href="'+m.tu+'" target="_blank">'+m.trust+' →</a></div><button class="graphbtn" onclick="openGraph(\''+m.id+'\')">▶ VIEW LIVE GRAPH — '+m.trust+'</button><div style="margin-top:6px"><b style="font-size:10px;color:#38bdf8">3) CHECK IF TRUE</b><div>'+checks+'</div></div><b style="font-size:10px;color:#38bdf8">4) 30 MIN NEWS</b>'+b30+'<b style="font-size:10px;color:#38bdf8">5) OLD NEWS</b><div><a href="'+o1+'" target="_blank">📰 Last Week →</a> <a href="https://news.google.com/search?q='+encodeURIComponent(m.q)+'" target="_blank">📰 All News →</a></div></div>';}document.getElementById('grid').innerHTML=g;}
 document.getElementById('all').style.display='none';renderTabs();renderGrid();
+</script><style>
+/* BLACK + GOLD - SERIOUS - KAMA APP NYINGINE */
+body{background:#000 !important;color:#fff !important}
+h1{background:linear-gradient(90deg,#FFD700,#FFF8DC,#FFD700) !important;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent !important}
+#tabs{background:#000 !important;border-bottom:2px solid #FFD700}
+#tabs button{background:#111 !important;color:#FFD700 !important;border:1px solid #FFD700 !important}
+#tabs button.on{background:#FFD700 !important;color:#000 !important}
+.card{background:#0a0a0a !important;border:1px solid #FFD700 !important;border-radius:16px !important;box-shadow:0 4px 12px rgba(255,215,0,.15) !important}
+.card .p{color:#FFD700 !important}
+.card b{color:#fff !important}
+.graphbtn{background:#FFD700 !important;color:#000 !important}
+#viewer{background:#000 !important;border:2px solid #FFD700 !important;border-radius:14px !important}
+.sect{background:#FFD700 !important;color:#000 !important}
+/* PAYMENT CHINI KABISA - BLACK GOLD */
+.paybox{background:#000 !important;color:#FFD700 !important;border:2px solid #FFD700 !important;border-radius:16px !important;margin-top:30px !important}
+.paybox h3{color:#FFD700 !important}
+.paybox input,.paybox select{background:#111 !important;color:#fff !important;border:1px solid #FFD700 !important}
+.paybox .btn,.paybox a{background:#FFD700 !important;color:#000 !important}
+#payDetails{background:#111 !important;color:#fff !important;border:1px solid #FFD700 !important}
+</style>
+<script>
+// PAYMENT IENDE CHINI KABISA - KAMA APP
+var pay=document.querySelector('.paybox');if(pay){document.body.appendChild(pay);}
+// GRAPH KILA MARKET NA PLATFORM YAKE - SIO PAHALI MOJA
+var oldOpen=window.openGraph;
+window.openGraph=function(id){
+var m=M.find(function(x){return x.id==id});if(!m)return;
+var v=document.getElementById('viewer');v.style.display='block';
+document.getElementById('vTitle').textContent=m.n+' — LIVE FROM '+m.trust;
+var src='';
+// KILA CATEGORY NA PLATFORM YAKE
+if(m.c==3){src='https://widget.binance.com/en/trade/'+m.id+'_USDT?theme=dark';}
+else if(m.c==5){src='https://www.kitco.com/charts/live'+(m.id=='GOLD'?'gold':m.id=='SILVER'?'silver':'gold')+'.html';}
+else{src=tv(m.tv);}
+document.getElementById('vBox').innerHTML='<div style="font-size:11px;color:#FFD700;margin-bottom:6px">● LIVE GRAPH IMETOKA KWA: <b>'+m.trust+'</b> — <a href="'+m.tu+'" target="_blank" style="color:#FFD700">Fungua '+m.trust+' yenyewe →</a><br><span style="color:#94a3b8">Forex = ForexLive/OANDA • Gold = Kitco • BTC = Binance • Apple = Yahoo/NASDAQ • Oil = OilPrice — Sio pahali moja!</span></div><iframe src="'+src+'" style="width:100%;height:280px;border:2px solid #FFD700;border-radius:12px;background:#000"></iframe><div style="margin-top:6px"><a href="'+m.tu+'" target="_blank" style="display:block;text-align:center;background:#FFD700;color:#000;padding:10px;border-radius:8px;font-weight:900;text-decoration:none">OPEN '+m.trust.toUpperCase()+' — ORIGINAL PLATFORM →</a></div>';
+v.scrollIntoView({behavior:'smooth'});
+};
 </script></body></html>

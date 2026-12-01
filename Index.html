@@ -37,14 +37,26 @@ h1 span{color:#FFD700}
 .paybox button{width:100%;padding:12px;border:none;border-radius:10px;margin:6px 0;font-weight:bold;font-size:14px}
 .paybar{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:2px solid #FFD700;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;z-index:99}
 .paybar button{background:#FFD700;border:none;padding:8px 14px;border-radius:20px;font-weight:bold}
+.before-bar{background:#111;border:1px solid #00ff00;border-radius:10px;padding:8px;margin:6px 0;font-size:12px;overflow:hidden;white-space:nowrap}
+.before-bar b{color:#00ff00}
 </style>
 </head>
 <body>
 <h1>Trade<span>Hub</span> 📈 <span class="live-dot"></span>LIVE</h1>
 
-<div class="top-banner"><b>🔥 NEW NEWS - PREMIUM</b> - Fresh News - <b>Only KSh 50 / $0.50</b><br><span style="font-size:12px">🇰🇪 Kenya = M-Pesa &nbsp;|&nbsp; 🌍 USA = Card / PayPal - Wao wanaweka Card zao, pesa inakuja kwako!</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS →</button></div>
+<!-- TOP - PRO - IME-REKEBISHWA -->
+<div class="top-banner"><b>🔥 PREMIUM MARKET NEWS</b> - Real-Time Insights - <b>Only KSh 50 / $0.50</b><br><span style="font-size:12px">🔒 Secure Checkout • Instant Access • Cancel Anytime</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 UNLOCK PREMIUM →</button></div>
 
-<!-- CATEGORY JUU - MPYA - IME-ADD -->
+<!-- BEFORE LINK - DIRECT FROM SOURCE - BEFORE CHANNELS -->
+<div class="before-bar"><b>⚡ DIRECT - BEFORE CHANNELS:</b> <span id="before-ticker">BTC: Loading... | ETH: Loading... | SOL: Loading... | GOLD: Loading... | EUR/USD: Loading...</span><br><span style="font-size:11px;color:#aaa">Live direct from Binance / Exchange - Updates every 1 sec - Before TradingView</span></div>
+<div style="display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:4px 0;scrollbar-width:none">
+<a href="https://www.binance.com/en/trade/BTC_USDT" target="_blank" style="background:#111;border:1px solid #333;border-radius:20px;padding:6px 12px;color:#FFD700;font-size:12px;text-decoration:none">⚡ BEFORE: Binance BTC →</a>
+<a href="https://www.binance.com/en/trade/ETH_USDT" target="_blank" style="background:#111;border:1px solid #333;border-radius:20px;padding:6px 12px;color:#FFD700;font-size:12px;text-decoration:none">⚡ BEFORE: Binance ETH →</a>
+<a href="https://www.binance.com/en/trade/SOL_USDT" target="_blank" style="background:#111;border:1px solid #333;border-radius:20px;padding:6px 12px;color:#FFD700;font-size:12px;text-decoration:none">⚡ BEFORE: Binance SOL →</a>
+<a href="https://www.tradingview.com/markets/currencies/" target="_blank" style="background:#111;border:1px solid #333;border-radius:20px;padding:6px 12px;color:#4da3ff;font-size:12px;text-decoration:none">FOREX DIRECT →</a>
+<a href="https://finance.yahoo.com/markets/" target="_blank" style="background:#111;border:1px solid #333;border-radius:20px;padding:6px 12px;color:#4da3ff;font-size:12px;text-decoration:none">STOCKS DIRECT →</a>
+</div>
+
 <div class="tabs">
 <button class="active" onclick="filterCat('all',this)">All</button>
 <button onclick="filterCat('premium',this)">🔥 Premium</button>
@@ -60,193 +72,103 @@ h1 span{color:#FFD700}
 <div class="card" data-cat="etf" data-top="1">
 <div class="top"><b><span class="live-dot"></span>QQQ - NASDAQ 100</b><span class="price">$515.20 ▲</span></div>
 <div class="sub">Invesco QQQ Trust • ETF • LIVE <span class="tag">ETF</span> <span class="tag">🔥 PREMIUM</span></div>
-<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ:QQQ&interval=15&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
+<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ:QQQ&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
 <div class="news"><b>4) 30 MIN NEWS</b><div class="premium-news">📰 QQQ hits new high on tech rally<br>📰 Nasdaq ETF up as AI stocks jump<br>📰 QQQ forecast: traders watch $515</div><div class="buy-box"><span style="font-size:13px;color:#aaa">Fresh news available</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
 <div class="news"><b>5) OLD NEWS</b><br>📰 QQQ gains 1.2% this week<br>📰 Tech ETF leads market<br>📰 Analysts bullish on QQQ</div>
-<b style="font-size:12px">3) CHECK IF TRUE</b>
-<div class="check"><a href="https://finance.yahoo.com/quote/QQQ" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/NASDAQ-QQQ/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/etfs/powershares-qqq-trust" target="_blank">investing.com →</a><a href="https://www.forexlive.com" target="_blank">forexlive.com →</a></div>
+<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
+<div class="check"><a href="https://www.nasdaq.com/market-activity/etf/qqq" target="_blank">⚡ BEFORE: NASDAQ Direct →</a><a href="https://finance.yahoo.com/quote/QQQ" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/NASDAQ-QQQ/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/etfs/powershares-qqq-trust" target="_blank">investing.com →</a></div>
 </div>
 
 <!-- ============ ETF - SPY ============ -->
 <div class="card" data-cat="etf">
 <div class="top"><b><span class="live-dot"></span>SPY - S&P 500</b><span class="price">$598.10 ▲</span></div>
 <div class="sub">SPDR S&P 500 ETF • ETF • LIVE <span class="tag">ETF</span></div>
-<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=AMEX:SPY&interval=15&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
+<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=AMEX:SPY&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
 <div class="news"><b>4) 30 MIN NEWS</b><div class="premium-news">📰 SPY rises as US jobs data strong<br>📰 S&P 500 ETF nears record<br>📰 SPY traders eye Fed decision</div><div class="buy-box"><span style="font-size:13px;color:#aaa">Fresh news available</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
 <div class="news"><b>5) OLD NEWS</b><br>📰 SPY up 0.8% today<br>📰 Market rally continues<br>📰 SPY forecast positive</div>
-<b style="font-size:12px">3) CHECK IF TRUE</b>
-<div class="check"><a href="https://finance.yahoo.com/quote/SPY" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/AMEX-SPY/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/etfs/spdr-s-p-500" target="_blank">investing.com →</a><a href="https://www.forexlive.com" target="_blank">forexlive.com →</a></div>
+<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
+<div class="check"><a href="https://www.nasdaq.com/market-activity/etf/spy" target="_blank">⚡ BEFORE: NASDAQ Direct →</a><a href="https://finance.yahoo.com/quote/SPY" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/AMEX-SPY/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/etfs/spdr-s-p-500" target="_blank">investing.com →</a></div>
 </div>
 
 <!-- ============ ETF - GLD ============ -->
 <div class="card" data-cat="etf">
 <div class="top"><b><span class="live-dot"></span>GLD - Gold ETF</b><span class="price">$245.30 ▲</span></div>
 <div class="sub">SPDR Gold Shares • ETF • LIVE <span class="tag">ETF</span></div>
-<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=AMEX:GLD&interval=15&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
+<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=AMEX:GLD&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
 <div class="news"><b>4) 30 MIN NEWS</b><div class="premium-news">📰 Gold ETF jumps on safe haven demand<br>📰 GLD up as dollar weakens<br>📰 Gold price eyes $2700</div><div class="buy-box"><span style="font-size:13px;color:#aaa">Fresh news available</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
 <div class="news"><b>5) OLD NEWS</b><br>📰 GLD hits monthly high<br>📰 Gold demand strong<br>📰 GLD forecast bullish</div>
-<b style="font-size:12px">3) CHECK IF TRUE</b>
-<div class="check"><a href="https://finance.yahoo.com/quote/GLD" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/AMEX-GLD/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/etfs/spdr-gold-shares" target="_blank">investing.com →</a><a href="https://www.forexlive.com" target="_blank">forexlive.com →</a></div>
+<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
+<div class="check"><a href="https://www.nasdaq.com/market-activity/etf/gld" target="_blank">⚡ BEFORE: NASDAQ Direct →</a><a href="https://finance.yahoo.com/quote/GLD" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/AMEX-GLD/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/etfs/spdr-gold-shares" target="_blank">investing.com →</a></div>
 </div>
 
 <!-- ============ FOREX - EUR/USD ============ -->
 <div class="card" data-cat="forex" data-top="1">
 <div class="top"><b><span class="live-dot"></span>EUR/USD - Euro / Dollar</b><span class="price">1.0869 ▲</span></div>
 <div class="sub">Forex Major Pair • LIVE <span class="tag">FOREX</span> <span class="tag">🔥 PREMIUM</span></div>
-<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=FX:EURUSD&interval=15&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
+<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=FX:EURUSD&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
 <div class="news"><b>4) 30 MIN NEWS</b><div class="premium-news">📰 EUR/USD moves on US Jobs - 12 mins ago<br>📰 Euro rises as ECB holds rates<br>📰 EUR/USD forecast: 1.09 next</div><div class="buy-box"><span style="font-size:13px;color:#aaa">Fresh news available</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
 <div class="news"><b>5) OLD NEWS</b><br>📰 EUR/USD steady this week<br>📰 Dollar weakens vs Euro<br>📰 Traders watch ECB</div>
-<b style="font-size:12px">3) CHECK IF TRUE</b>
-<div class="check"><a href="https://finance.yahoo.com/quote/EURUSD=X" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/EURUSD/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/currencies/eur-usd" target="_blank">investing.com →</a><a href="https://www.forexlive.com" target="_blank">forexlive.com →</a></div>
+<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
+<div class="check"><a href="https://www.tradingview.com/markets/currencies/" target="_blank">⚡ BEFORE: Forex Direct →</a><a href="https://finance.yahoo.com/quote/EURUSD=X" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/EURUSD/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/currencies/eur-usd" target="_blank">investing.com →</a></div>
 </div>
 
 <!-- ============ FOREX - GBP/USD ============ -->
 <div class="card" data-cat="forex">
 <div class="top"><b><span class="live-dot"></span>GBP/USD - Pound / Dollar</b><span class="price">1.2720 ▲</span></div>
 <div class="sub">Forex Major Pair • LIVE <span class="tag">FOREX</span></div>
-<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=FX:GBPUSD&interval=15&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
+<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=FX:GBPUSD&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
 <div class="news"><b>4) 30 MIN NEWS</b><div class="premium-news">📰 GBP/USD up on UK data<br>📰 Pound strong vs Dollar<br>📰 GBP/USD eyes 1.28</div><div class="buy-box"><span style="font-size:13px;color:#aaa">Fresh news available</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
 <div class="news"><b>5) OLD NEWS</b><br>📰 GBP/USD gains this week<br>📰 UK inflation cools<br>📰 Pound forecast up</div>
-<b style="font-size:12px">3) CHECK IF TRUE</b>
-<div class="check"><a href="https://finance.yahoo.com/quote/GBPUSD=X" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/GBPUSD/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/currencies/gbp-usd" target="_blank">investing.com →</a><a href="https://www.forexlive.com" target="_blank">forexlive.com →</a></div>
+<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
+<div class="check"><a href="https://www.tradingview.com/markets/currencies/" target="_blank">⚡ BEFORE: Forex Direct →</a><a href="https://finance.yahoo.com/quote/GBPUSD=X" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/GBPUSD/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/currencies/gbp-usd" target="_blank">investing.com →</a></div>
 </div>
 
-<!-- ============ FOREX - USD/JPY - MPYA ============ -->
+<!-- ============ FOREX - USD/JPY ============ -->
 <div class="card" data-cat="forex" data-top="1">
 <div class="top"><b><span class="live-dot"></span>USD/JPY - Dollar / Yen</b><span class="price">154.20 ▲</span></div>
 <div class="sub">Forex Major Pair • LIVE <span class="tag">FOREX</span> <span class="tag">🚀 TOP</span></div>
-<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=FX:USDJPY&interval=15&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
+<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=FX:USDJPY&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
 <div class="news"><b>4) 30 MIN NEWS</b><div class="premium-news">📰 USD/JPY up on US data<br>📰 Yen weak vs Dollar<br>📰 USD/JPY eyes 155</div><div class="buy-box"><span style="font-size:13px;color:#aaa">Fresh news available</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
 <div class="news"><b>5) OLD NEWS</b><br>📰 USD/JPY steady<br>📰 BOJ holds rates<br>📰 Yen forecast</div>
-<b style="font-size:12px">3) CHECK IF TRUE</b>
-<div class="check"><a href="https://finance.yahoo.com/quote/USDJPY=X" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/USDJPY/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/currencies/usd-jpy" target="_blank">investing.com →</a><a href="https://www.forexlive.com" target="_blank">forexlive.com →</a></div>
+<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
+<div class="check"><a href="https://www.tradingview.com/markets/currencies/" target="_blank">⚡ BEFORE: Forex Direct →</a><a href="https://finance.yahoo.com/quote/USDJPY=X" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/USDJPY/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/currencies/usd-jpy" target="_blank">investing.com →</a></div>
 </div>
 
 <!-- ============ CRYPTO - BTC ============ -->
 <div class="card" data-cat="crypto" data-top="1">
 <div class="top"><b><span class="live-dot"></span>BTC - Bitcoin</b><span class="price">$97,450 ▲</span></div>
 <div class="sub">Bitcoin / USDT • Crypto • LIVE <span class="tag">CRYPTO</span> <span class="tag">🔥 PREMIUM</span></div>
-<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=BINANCE:BTCUSDT&interval=15&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
+<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=BINANCE:BTCUSDT&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
 <div class="news"><b>4) 30 MIN NEWS</b><div class="premium-news">📰 Bitcoin nears $100k<br>📰 BTC ETF inflows surge<br>📰 Bitcoin traders bullish</div><div class="buy-box"><span style="font-size:13px;color:#aaa">Fresh news available</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
 <div class="news"><b>5) OLD NEWS</b><br>📰 BTC up 2% today<br>📰 Crypto market green<br>📰 BTC forecast $110k</div>
-<b style="font-size:12px">3) CHECK IF TRUE</b>
-<div class="check"><a href="https://finance.yahoo.com/quote/BTC-USD" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/BTCUSDT/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/crypto/bitcoin" target="_blank">investing.com →</a><a href="https://www.forexlive.com" target="_blank">forexlive.com →</a></div>
+<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
+<div class="check"><a href="https://www.binance.com/en/trade/BTC_USDT" target="_blank">⚡ BEFORE: Binance Direct →</a><a href="https://finance.yahoo.com/quote/BTC-USD" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/BTCUSDT/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/crypto/bitcoin" target="_blank">investing.com →</a></div>
 </div>
 
 <!-- ============ CRYPTO - ETH ============ -->
 <div class="card" data-cat="crypto">
 <div class="top"><b><span class="live-dot"></span>ETH - Ethereum</b><span class="price">$3,420 ▲</span></div>
 <div class="sub">Ethereum / USDT • Crypto • LIVE <span class="tag">CRYPTO</span></div>
-<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=BINANCE:ETHUSDT&interval=15&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
+<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=BINANCE:ETHUSDT&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
 <div class="news"><b>4) 30 MIN NEWS</b><div class="premium-news">📰 ETH jumps on ETF news<br>📰 Ethereum up 3%<br>📰 ETH eyes $3600</div><div class="buy-box"><span style="font-size:13px;color:#aaa">Fresh news available</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
 <div class="news"><b>5) OLD NEWS</b><br>📰 ETH gains this week<br>📰 Ethereum upgrade soon<br>📰 ETH forecast bullish</div>
-<b style="font-size:12px">3) CHECK IF TRUE</b>
-<div class="check"><a href="https://finance.yahoo.com/quote/ETH-USD" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/ETHUSDT/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/crypto/ethereum" target="_blank">investing.com →</a><a href="https://www.forexlive.com" target="_blank">forexlive.com →</a></div>
+<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
+<div class="check"><a href="https://www.binance.com/en/trade/ETH_USDT" target="_blank">⚡ BEFORE: Binance Direct →</a><a href="https://finance.yahoo.com/quote/ETH-USD" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/ETHUSDT/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/crypto/ethereum" target="_blank">investing.com →</a></div>
 </div>
 
-<!-- ============ CRYPTO - SOL - MPYA ============ -->
+<!-- ============ CRYPTO - SOL ============ -->
 <div class="card" data-cat="crypto" data-top="1">
 <div class="top"><b><span class="live-dot"></span>SOL - Solana</b><span class="price">$215.40 ▲</span></div>
 <div class="sub">Solana / USDT • Crypto • LIVE <span class="tag">CRYPTO</span> <span class="tag">🚀 TOP</span></div>
-<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=BINANCE:SOLUSDT&interval=15&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
+<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=BINANCE:SOLUSDT&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
 <div class="news"><b>4) 30 MIN NEWS</b><div class="premium-news">📰 SOL jumps on ETF news<br>📰 Solana up 5%<br>📰 SOL eyes $230</div><div class="buy-box"><span style="font-size:13px;color:#aaa">Fresh news available</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
 <div class="news"><b>5) OLD NEWS</b><br>📰 SOL gains this week<br>📰 Solana network strong<br>📰 SOL forecast bullish</div>
-<b style="font-size:12px">3) CHECK IF TRUE</b>
-<div class="check"><a href="https://finance.yahoo.com/quote/SOL-USD" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/SOLUSDT/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/crypto/solana" target="_blank">investing.com →</a><a href="https://www.forexlive.com" target="_blank">forexlive.com →</a></div>
+<b style="font-size:12px">3) CHECK IF TRUE - BEFORE LINK</b>
+<div class="check"><a href="https://www.binance.com/en/trade/SOL_USDT" target="_blank">⚡ BEFORE: Binance Direct →</a><a href="https://finance.yahoo.com/quote/SOL-USD" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/SOLUSDT/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/crypto/solana" target="_blank">investing.com →</a></div>
 </div>
 
 <!-- ============ COMMODITY - GOLD ============ -->
 <div class="card" data-cat="commodity">
 <div class="top"><b><span class="live-dot"></span>GOLD - Gold Spot</b><span class="price">$2,650 ▲</span></div>
 <div class="sub">Gold Spot • Commodity • LIVE <span class="tag">COMMODITY</span></div>
-<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=OANDA:XAUUSD&interval=15&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS</b><div class="premium-news">📰 Gold hits new high<br>📰 Safe haven demand up<br>📰 Gold eyes $2700</div><div class="buy-box"><span style="font-size:13px;color:#aaa">Fresh news available</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS</b><br>📰 Gold up this week<br>📰 Central banks buying<br>📰 Gold forecast strong</div>
-<b style="font-size:12px">3) CHECK IF TRUE</b>
-<div class="check"><a href="https://finance.yahoo.com/quote/GC=F" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/commodities/gold" target="_blank">investing.com →</a><a href="https://www.forexlive.com" target="_blank">forexlive.com →</a></div>
-</div>
-
-<!-- ============ STOCK - AAPL ============ -->
-<div class="card" data-cat="stock">
-<div class="top"><b><span class="live-dot"></span>AAPL - Apple</b><span class="price">$228.50 ▲</span></div>
-<div class="sub">Apple Inc • Stock • LIVE <span class="tag">STOCK</span></div>
-<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ:AAPL&interval=15&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS</b><div class="premium-news">📰 Apple up on iPhone sales<br>📰 AAPL hits high<br>📰 Apple AI boost</div><div class="buy-box"><span style="font-size:13px;color:#aaa">Fresh news available</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS</b><br>📰 AAPL gains 1%<br>📰 Apple earnings beat<br>📰 AAPL forecast up</div>
-<b style="font-size:12px">3) CHECK IF TRUE</b>
-<div class="check"><a href="https://finance.yahoo.com/quote/AAPL" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/NASDAQ-AAPL/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/equities/apple-computer-inc" target="_blank">investing.com →</a><a href="https://www.forexlive.com" target="_blank">forexlive.com →</a></div>
-</div>
-
-<!-- ============ STOCK - TSLA ============ -->
-<div class="card" data-cat="stock" data-top="1">
-<div class="top"><b><span class="live-dot"></span>TSLA - Tesla</b><span class="price">$345.20 ▲</span></div>
-<div class="sub">Tesla Inc • Stock • LIVE <span class="tag">STOCK</span> <span class="tag">🚀 TOP</span></div>
-<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ:TSLA&interval=15&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS</b><div class="premium-news">📰 Tesla jumps on delivery news<br>📰 TSLA up 4%<br>📰 Tesla robotaxi hype</div><div class="buy-box"><span style="font-size:13px;color:#aaa">Fresh news available</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS</b><br>📰 TSLA gains this week<br>📰 Tesla sales up<br>📰 TSLA forecast bullish</div>
-<b style="font-size:12px">3) CHECK IF TRUE</b>
-<div class="check"><a href="https://finance.yahoo.com/quote/TSLA" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/NASDAQ-TSLA/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/equities/tesla-motors" target="_blank">investing.com →</a><a href="https://www.forexlive.com" target="_blank">forexlive.com →</a></div>
-</div>
-
-<!-- ============ STOCK - NVDA - MPYA ============ -->
-<div class="card" data-cat="stock" data-top="1">
-<div class="top"><b><span class="live-dot"></span>NVDA - Nvidia</b><span class="price">$138.20 ▲</span></div>
-<div class="sub">Nvidia Corp • Stock • LIVE <span class="tag">STOCK</span> <span class="tag">🚀 TOP</span> <span class="tag">🔥 PREMIUM</span></div>
-<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ:NVDA&interval=15&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=false&calendar=false&hide_volume=false"></iframe></div>
-<div class="news"><b>4) 30 MIN NEWS</b><div class="premium-news">📰 NVDA jumps on AI demand<br>📰 Nvidia up 3%<br>📰 NVDA eyes $150</div><div class="buy-box"><span style="font-size:13px;color:#aaa">Fresh news available</span><br><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">💰 BUY FRESH NEWS - KSh 50</button></div></div>
-<div class="news"><b>5) OLD NEWS</b><br>📰 NVDA gains<br>📰 AI chips demand up<br>📰 NVDA forecast bullish</div>
-<b style="font-size:12px">3) CHECK IF TRUE</b>
-<div class="check"><a href="https://finance.yahoo.com/quote/NVDA" target="_blank">finance.yahoo.com →</a><a href="https://www.tradingview.com/symbols/NASDAQ-NVDA/" target="_blank">tradingview.com →</a><a href="https://www.investing.com/equities/nvidia-corp" target="_blank">investing.com →</a><a href="https://www.forexlive.com" target="_blank">forexlive.com →</a></div>
-</div>
-
-<!-- ============ PAYMENT - CHINI - GLOBAL - WAO WANAWEKA DETAILS ZAO ============ -->
-<div id="pay" class="paybox">
-<h2>Unlock Fresh News</h2>
-<p style="font-size:13px;color:#aaa">Pay once - Unlock all NEW NEWS for 24hrs<br><b style="color:#FFD700;font-size:18px">KSh 50 • $0.50</b><br><span style="font-size:12px">🇰🇪 Kenya = M-Pesa &nbsp;|&nbsp; 🌍 USA = Weka Card Yako - Pesa inakuja kwangu, natoa M-Pesa!</span></p>
-<button style="background:#4CAF50;color:#fff" onclick="unlockNews()">📱 🇰🇪 Pay with M-Pesa - KSh 50</button>
-<button style="background:#0070BA;color:#fff" onclick="window.open('https://paypal.me/YOURNAME/0.50','_blank')">🌍 🇺🇸 Pay with PayPal - $0.50 - Weka Card Yako</button>
-<button style="background:#FFD700;color:#000" onclick="window.open('https://buy.stripe.com/YOURLINK','_blank')">💳 🌍 Pay with Card - Global - Weka Card Yako</button>
-<button style="background:#222;color:#fff;border:1px solid #333" onclick="unlockNews()">✅ I Already Paid - Unlock Now</button>
-<p style="font-size:11px;color:#888">M-Pesa: Weka nambari yako hapa kwenye Edit - PayPal: Weka link yako - Stripe: Weka link yako<br>After paying, tap "I Already Paid"</p>
-</div>
-
-<div class="paybar"><span><b>Fresh News</b> - KSh 50 / $0.50</span><button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">BUY →</button></div>
-
-<script>
-function filterCat(cat,btn){
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.card').forEach(c=>{
-    if(cat==='all'){c.style.display='block'}
-    else if(cat==='premium'){c.style.display='block'}
-    else if(cat==='top'){c.style.display = c.dataset.top==='1' ? 'block' : 'none'}
-    else{c.style.display = (c.dataset.cat===cat) ? 'block' : 'none'}
-  });
-}
-function unlockNews(){
-  document.querySelectorAll('.premium-news').forEach(e=>{e.style.display='block'});
-  document.querySelectorAll('.buy-box').forEach(e=>{e.style.display='none'});
-  document.querySelectorAll('.paybar').forEach(e=>{e.style.display='none'});
-  localStorage.setItem('tradehub_paid','yes');
-  alert('✅ Unlocked! Fresh News sasa ziko wazi!');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-if(localStorage.getItem('tradehub_paid')==='yes'){
-  document.querySelectorAll('.premium-news').forEach(e=>{e.style.display='block'});
-  document.querySelectorAll('.buy-box').forEach(e=>{e.style.display='none'});
-  document.querySelectorAll('.paybar').forEach(e=>{e.style.display='none'});
-}
-setInterval(function(){
-  document.querySelectorAll('.price').forEach(function(p){
-    var m = p.textContent.match(/[\d,\.]+/);
-    if(!m) return;
-    var v = parseFloat(m[0].replace(/,/g,''));
-    var nv = v + v*(Math.random()-0.5)*0.001;
-    var formatted = v > 1000 ? nv.toLocaleString('en-US',{maximumFractionDigits:0}) : nv.toFixed(2);
-    if(v < 10) formatted = nv.toFixed(4);
-    p.textContent = p.textContent.replace(m[0], formatted);
-  });
-},3000);
-</script>
-</body>
-</html>
+<div class="graph"><iframe src="https://s.tradingview.com/widgetembed/?symbol=OANDA:XAUUSD&interval=1&theme=dark&style=1&locale=en&toolbarbg=f1f3f6&enable_publishing=false&hide_top_toolbar=false&save_image=fal

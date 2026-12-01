@@ -213,4 +213,26 @@ v.scrollIntoView({behavior:'smooth'});
 <script>
 // 2. PAYMENT IENDE CHINI KABISA
 var p=document.querySelector('.paybox');if(p){document.body.appendChild(p);}
+</script><script>
+// REORDER NDANI YA KILA CARD - GRAPH JUU, CHECK CHINI
+document.querySelectorAll('.card').forEach(function(card){
+  // 1. GRAPH JUU - Baada ya jina/price
+  var graphBtn = card.querySelector('.graphbtn');
+  var title = card.querySelector('b');
+  if(graphBtn && title){ title.parentNode.insertBefore(graphBtn, title.nextSibling); }
+  // 2. CHECK IF TRUE CHINI KABISA
+  var all = Array.from(card.children);
+  all.forEach(function(el){
+    if(el.textContent.includes('CHECK IF TRUE')){ card.appendChild(el); }
+  });
+  // 3. OLD NEWS - ONYESHA 3/4 NEWS - CONNECT
+  var news = card.querySelectorAll('a');
+  var count = 0;
+  news.forEach(function(a){
+    if(a.textContent.includes('NEWS') || a.href.includes('news') || a.href.includes('bloomberg') || a.href.includes('yahoo')){
+      count++;
+      if(count <= 4){ a.style.display='block'; a.style.padding='4px 0'; a.target='_blank'; }
+    }
+  });
+});
 </script></body></html>

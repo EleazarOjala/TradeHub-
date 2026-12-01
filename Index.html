@@ -276,4 +276,58 @@ document.querySelectorAll('.card').forEach(function(card){
     }
   });
 });
-  </script></body></html>
+  </script><style>
+/* 3) CHECK IF TRUE - LINK NORMAL - SCROLL HORIZONTAL */
+.check-row{display:flex !important;gap:8px !important;overflow-x:auto !important;white-space:nowrap !important;padding:6px 0 !important;scrollbar-width:none !important}
+.check-row::-webkit-scrollbar{display:none}
+.check-row a{flex:0 0 auto !important;font-size:12px !important;padding:6px 12px !important;background:#111 !important;border:1px solid #333 !important;border-radius:20px !important;color:#4da3ff !important;text-decoration:none !important}
+/* LIVE BLINK KAMA AWALI */
+.live-dot{display:inline-block;width:8px;height:8px;background:#00ff00;border-radius:50%;margin-right:5px;animation:blink 1s infinite}
+@keyframes blink{0%{opacity:1}50%{opacity:0.2}100%{opacity:1}}
+.price-live{animation:pricePulse 2s infinite}
+@keyframes pricePulse{0%{color:#fff}50%{color:#FFD700}100%{color:#fff}}
+</style>
+<script>
+// 1. CHECK IF TRUE - Rudisha link normal - Horizontal scroll
+document.querySelectorAll('.card').forEach(function(card){
+  var checkEl = null;
+  card.querySelectorAll('*').forEach(function(el){
+    if(el.textContent.includes('CHECK IF TRUE')) checkEl = el;
+  });
+  if(checkEl){
+    var txt = checkEl.textContent.replace('3) CHECK IF TRUE','').replace('CHECK IF TRUE','').trim();
+    var parts = txt.split('•');
+    if(parts.length < 2) parts = txt.split(' ');
+    var html = '<b style="font-size:12px;color:#fff">3) CHECK IF TRUE</b><div class="check-row">';
+    parts.forEach(function(p){
+      p = p.trim(); if(!p || p.length < 4) return;
+      var link = p.replace(/\s/g,'').toLowerCase();
+      if(!link.startsWith('http')) link = 'https://' + link;
+      html += '<a href="'+link+'" target="_blank">'+p+' →</a>';
+    });
+    html += '</div>';
+    checkEl.innerHTML = html;
+    card.appendChild(checkEl); // Chini kabisa
+  }
+  // 2. LIVE DOT + PRICE BLINK
+  var price = card.querySelector('b, strong');
+  if(price && !card.querySelector('.live-dot')){
+    price.classList.add('price-live');
+    var dot = document.createElement('span'); dot.className='live-dot';
+    price.parentNode.insertBefore(dot, price);
+  }
+});
+// 3. ONGEZA DATA - Graph iwe lively - Price ibadilike kidogo kila 3 sec
+setInterval(function(){
+  document.querySelectorAll('.card').forEach(function(card){
+    var priceEl = card.querySelector('.price-live');
+    if(!priceEl) return;
+    var m = priceEl.textContent.match(/[\d\.]+/);
+    if(!m) return;
+    var v = parseFloat(m[0]);
+    var change = v * (Math.random()-0.5) * 0.001;
+    var nv = (v + change).toFixed(4);
+    priceEl.textContent = priceEl.textContent.replace(m[0], nv);
+  });
+}, 3000);
+</script></body></html>

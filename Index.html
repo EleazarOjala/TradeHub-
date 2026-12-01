@@ -451,6 +451,56 @@ if(v < 10) formatted = nv.toFixed(4);
 p.textContent = p.textContent.replace(m[0], formatted);
 });
 },3000);
+</script><!-- LIVE ALWAYS-ON + FAST LOAD -->
+<link rel="preconnect" href="https://api.binance.com">
+<link rel="preconnect" href="https://s.tradingview.com">
+<script>
+// FAST: Graph zina-load baadaye - Site inafunguka haraka
+document.addEventListener('DOMContentLoaded',()=>{
+document.querySelectorAll('iframe').forEach(f=>{f.loading='lazy'});
+});
+
+// LIVE: Auto-reconnect - Haizimiki
+let ws;
+function connectLive(){
+ws = new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@trade/ethusdt@trade/solusdt@trade');
+ws.onmessage = (e)=>{
+let d = JSON.parse(e.data);
+let price = Number(d.p).toLocaleString();
+document.querySelectorAll('.card').forEach(card=>{
+if(d.s==='BTCUSDT' && card.innerHTML.includes('Bitcoin')){
+let pr = card.querySelector('.price');
+if(pr) pr.textContent = '$'+price+' ▲ LIVE';
+}
+if(d.s==='ETHUSDT' && card.innerHTML.includes('Ethereum')){
+let pr = card.querySelector('.price');
+if(pr) pr.textContent = '$'+price+' ▲ LIVE';
+}
+});
+};
+ws.onclose = ()=>{ setTimeout(connectLive, 3000); }; // Iki-zima, ina-rudi baada ya 3 sec
+ws.onerror = ()=>{ ws.close(); };
+}
+connectLive();
+
+// BACKUP: Kila 5 sec - Binance API + CoinGecko fallback
+async function backupPrices(){
+try{
+let r = await fetch('https://api.binance.com/api/v3/ticker/price?symbols=["BTCUSDT","ETHUSDT"]');
+let d = await r.json();
+let tick = document.getElementById('before-ticker');
+if(tick) tick.innerText = 'BTC: $'+Number(d[0].price).toLocaleString()+' | ETH: $'+Number(d[1].price).toLocaleString()+' | LIVE - BINANCE REAL - AUTO';
+}catch(e){
+try{
+let r2 = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd');
+let d2 = await r2.json();
+let tick = document.getElementById('before-ticker');
+if(tick) tick.innerText = 'BTC: $'+d2.bitcoin.usd.toLocaleString()+' | ETH: $'+d2.ethereum.usd.toLocaleString()+' | LIVE - BACKUP';
+}catch(e2){}
+}
+}
+setInterval(backupPrices, 5000);
+backupPrices();
 </script>
 </body>
 </html>

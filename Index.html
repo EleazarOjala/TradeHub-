@@ -1,68 +1,137 @@
-<!-- YA MWISHO - Mtindo ule ule, Markets kubwa, Graph Reflection -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradeHub - LIVE Worldwide Markets</title>
 <style>
-.top-market-card{background:#131c2e;border:1px solid #222;border-radius:12px;padding:14px;cursor:pointer}
-.top-market-card h3{margin:0;font-size:18px}
-.top-market-card .p{font-size:20px;font-weight:bold;margin:6px 0}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0e17;color:#fff;padding:10px}
+.header{text-align:center;padding:20px 10px;background:linear-gradient(135deg,#00c853,#0091ff);border-radius:14px}
+.header h1{font-size:32px}
+.header p{opacity:.9;margin-top:5px}
+.ticker{background:#131c2e;padding:10px;border-radius:10px;margin:10px 0;text-align:center;font-weight:bold;border:1px solid #222;overflow:hidden;white-space:nowrap}
+.top-btn{border:0;padding:10px 16px;border-radius:20px;color:#fff;cursor:pointer;font-weight:bold}
+.card{background:#131c2e;border:1px solid #222;border-radius:12px;padding:16px;cursor:pointer}
+.card h3{font-size:19px}
+.card .price{font-size:24px;font-weight:bold;margin:8px 0}
+.card .chg{color:#00ff88;font-size:14px}
+.section{background:#131c2e;border:1px solid #222;border-radius:12px;padding:15px;margin:12px 0}
+.btn{background:#00c853;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-weight:bold;width:100%;cursor:pointer;font-size:16px}
+.premium{background:linear-gradient(135deg,#ffb300,#ff6d00);color:#000;border-radius:14px;padding:20px;text-align:center;margin:12px 0}
+.premium h2{font-size:26px}
 </style>
-<div id="top-live-wrap" style="padding:10px">
-<h2 style="margin:5px 0">🌍 TOP MARKETS - LIVE WORLDWIDE</h2>
-<div style="display:flex;gap:8px;margin:8px 0">
-<button onclick="filterTop('all',this)" class="top-btn" style="background:#00c853;color:#fff;border:0;padding:10px 16px;border-radius:20px;font-weight:bold">ALL</button>
-<button onclick="filterTop('crypto',this)" class="top-btn" style="background:#222;color:#fff;border:0;padding:10px 16px;border-radius:20px">CRYPTO</button>
-<button onclick="filterTop('forex',this)" class="top-btn" style="background:#222;color:#fff;border:0;padding:10px 16px;border-radius:20px">FOREX</button>
-<button onclick="filterTop('stocks',this)" class="top-btn" style="background:#222;color:#fff;border:0;padding:10px 16px;border-radius:20px">STOCKS</button>
-<button onclick="filterTop('indices',this)" class="top-btn" style="background:#222;color:#fff;border:0;padding:10px 16px;border-radius:20px">INDICES</button>
-<button onclick="filterTop('gold',this)" class="top-btn" style="background:#222;color:#fff;border:0;padding:10px 16px;border-radius:20px">GOLD</button>
+</head>
+<body>
+
+<div class="header">
+<h1>🌍 TradeHub</h1>
+<p>Live Worldwide Markets • Everyday • Africa/Nairobi</p>
+<p>By Eleazar Ojala</p>
 </div>
 
-<!-- GRAPH - REFLECTION KUTOKA TRADINGVIEW - LIVE -->
+<div class="ticker" id="ticker">🔴 LIVE - BTC: <span id="t-btc">$60,741</span> | ETH: <span id="t-eth">$1,691</span> | GOLD: $2,650 | EUR/USD: 1.0845 - BINANCE REAL</div>
+
+<!-- TOP MARKETS -->
+<div class="section">
+<h2>🔥 TOP MARKETS - WORLDWIDE</h2>
+<div style="display:flex;gap:8px;overflow-x:auto;margin:12px 0">
+<button class="top-btn" style="background:#00c853" onclick="filterTop('all',this)">🌍 ALL</button>
+<button class="top-btn" style="background:#222" onclick="filterTop('crypto',this)">₿ CRYPTO</button>
+<button class="top-btn" style="background:#222" onclick="filterTop('forex',this)">💱 FOREX</button>
+<button class="top-btn" style="background:#222" onclick="filterTop('stocks',this)">📈 STOCKS</button>
+<button class="top-btn" style="background:#222" onclick="filterTop('indices',this)">📊 INDICES</button>
+<button class="top-btn" style="background:#222" onclick="filterTop('gold',this)">🥇 GOLD / OIL</button>
+</div>
+
+<!-- GRAPH LIVE - REFLECTION FROM TRADINGVIEW -->
 <div style="background:#000;border:1px solid #333;border-radius:12px;overflow:hidden">
-<div style="padding:10px;font-size:14px">📈 <span id="live-name">Bitcoin - LIVE Reflection from TradingView</span> <span style="color:#00ff88">● LIVE</span></div>
-<div id="reflection-chart" style="height:280px"></div>
+<div style="padding:12px;font-size:15px">📈 <span id="live-name">Bitcoin - LIVE Reflection from TradingView</span> <span style="color:#00ff88">● LIVE</span></div>
+<div id="reflection-chart" style="height:300px"></div>
 </div>
 
 <div id="top-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"></div>
+<p style="text-align:center;color:#888;font-size:12px;margin-top:8px">Tap any market to see its LIVE graph above</p>
 </div>
+
+<!-- ALL MARKETS -->
+<div class="section">
+<h2>📊 ALL MARKETS</h2>
+<div id="all-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"></div>
+</div>
+
+<!-- NEWS -->
+<div class="section">
+<h2>📰 MARKET NEWS - EVERYDAY</h2>
+<p style="margin-top:8px">• Bitcoin holds above $60K as buyers step in<br><br>• Gold steady near $2,650 on safe-haven demand<br><br>• Nvidia leads US stocks as AI rally continues<br><br>• EUR/USD steady ahead of ECB decision</p>
+</div>
+
+<!-- PREMIUM -->
+<div class="premium">
+<h2>👑 PREMIUM SIGNALS</h2>
+<p style="margin:10px 0;font-weight:bold">Get Daily Signals - BTC, GOLD, EUR/USD, NAS100<br>Everyday - Win Rate High</p>
+<button class="btn" style="background:#000;color:#fff" onclick="alert('WhatsApp: +254 700 000 000 - Join Premium')">JOIN PREMIUM - KSH 500 / MONTH</button>
+</div>
+
+<div style="text-align:center;color:#888;padding:20px;font-size:12px">© 2026 TradeHub - Eleazar Ojala • Data: Binance + TradingView Reflection • Not Financial Advice</div>
 
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
-let tops=[
+let markets=[
 {name:"BTC",full:"Bitcoin",cat:"crypto",tv:"BINANCE:BTCUSDT",price:"$60,741"},
 {name:"ETH",full:"Ethereum",cat:"crypto",tv:"BINANCE:ETHUSDT",price:"$1,691"},
 {name:"SOL",full:"Solana",cat:"crypto",tv:"BINANCE:SOLUSDT",price:"$184"},
 {name:"EUR/USD",full:"Euro / Dollar",cat:"forex",tv:"OANDA:EURUSD",price:"1.0845"},
 {name:"GBP/USD",full:"Pound / Dollar",cat:"forex",tv:"OANDA:GBPUSD",price:"1.2740"},
+{name:"USD/JPY",full:"Dollar / Yen",cat:"forex",tv:"OANDA:USDJPY",price:"151.20"},
 {name:"NVDA",full:"Nvidia",cat:"stocks",tv:"NASDAQ:NVDA",price:"$131.20"},
 {name:"TSLA",full:"Tesla",cat:"stocks",tv:"NASDAQ:TSLA",price:"$248.50"},
 {name:"AAPL",full:"Apple",cat:"stocks",tv:"NASDAQ:AAPL",price:"$232.10"},
 {name:"US30",full:"Dow Jones",cat:"indices",tv:"DJ:DJI",price:"43,800"},
+{name:"NAS100",full:"Nasdaq 100",cat:"indices",tv:"NASDAQ:NDX",price:"20,450"},
 {name:"GER40",full:"DAX Germany",cat:"indices",tv:"XETR:DAX",price:"19,200"},
 {name:"GOLD",full:"Gold",cat:"gold",tv:"OANDA:XAUUSD",price:"$2,650"},
+{name:"SILVER",full:"Silver",cat:"gold",tv:"OANDA:XAGUSD",price:"$30.80"},
 {name:"OIL",full:"Brent Oil",cat:"gold",tv:"OANDA:UKOIL",price:"$73.20"},
+{name:"GBP/JPY",full:"Pound / Yen",cat:"forex",tv:"OANDA:GBPJPY",price:"192.50"},
+{name:"AUD/USD",full:"Aussie / Dollar",cat:"forex",tv:"OANDA:AUDUSD",price:"0.6520"},
+{name:"META",full:"Meta",cat:"stocks",tv:"NASDAQ:META",price:"$585.00"},
 ];
-function drawTop(cat){
-let list=cat==='all'?tops:tops.filter(x=>x.cat===cat);
-document.getElementById('top-grid').innerHTML=list.map(m=>`
-<div class="top-market-card" onclick="showReflection('${m.tv}','${m.full}')">
+function cardHTML(m,prefix){
+return `<div class="card" onclick="showChart('${m.tv}','${m.full}')">
 <h3>${m.name}</h3><div style="color:#aaa;font-size:13px">${m.full}</div>
-<div class="p" id="tp-${m.name.replace('/','')}">${m.price}</div>
-<div style="color:#00ff88;font-size:13px">● LIVE • Tap to view Graph</div>
-</div>`).join('');
+<div class="price" id="${prefix}-${m.name.replace('/','')}">${m.price}</div>
+<div class="chg">● LIVE • Tap for Graph</div></div>`;
 }
-function showReflection(tv,full){
-document.getElementById('live-name').textContent=full+' - LIVE Reflection from TradingView';
-document.getElementById('reflection-chart').innerHTML='';
-new TradingView.widget({autosize:true,symbol:tv,interval:"5",timezone:"Africa/Nairobi",theme:"dark",style:"1",locale:"en",container_id:"reflection-chart"});
-window.scrollTo({top:0,behavior:'smooth'});
+function drawTop(cat){
+let list=cat==='all'?markets:markets.filter(x=>x.cat===cat);
+document.getElementById('top-grid').innerHTML=list.map(m=>cardHTML(m,'tp')).join('');
+}
+function drawAll(){
+document.getElementById('all-grid').innerHTML=markets.map(m=>cardHTML(m,'al')).join('');
 }
 function filterTop(cat,btn){
 document.querySelectorAll('.top-btn').forEach(b=>b.style.background='#222');
 btn.style.background='#00c853'; drawTop(cat);
 }
-drawTop('all');
-setTimeout(()=>showReflection('BINANCE:BTCUSDT','Bitcoin'),800);
-
-// Binance LIVE - Bei zinatembea - Reflection kutoka Binance
-let w=new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@trade/ethusdt@trade/solusdt@trade');
-w.onmessage=e=>{let d=JSON.parse(e.data);let map={BTCUSDT:'BTC',ETHUSDT:'ETH',SOLUSDT:'SOL'};let el=document.getElementById('tp-'+map[d.s]); if(el) el.textContent='$'+Number(d.p).toLocaleString();};
+function showChart(tv,full){
+document.getElementById('live-name').textContent=full+' - LIVE Reflection from TradingView';
+document.getElementById('reflection-chart').innerHTML='';
+new TradingView.widget({autosize:true,symbol:tv,interval:"5",timezone:"Africa/Nairobi",theme:"dark",style:"1",locale:"en",container_id:"reflection-chart"});
+window.scrollTo({top:0,behavior:'smooth'});
+}
+drawTop('all'); drawAll();
+setTimeout(()=>showChart('BINANCE:BTCUSDT','Bitcoin'),1000);
+// LIVE - Binance WebSocket - Reflection from Binance
+try{
+let ws=new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@trade/ethusdt@trade/solusdt@trade');
+ws.onmessage=e=>{let d=JSON.parse(e.data);let map={BTCUSDT:'BTC',ETHUSDT:'ETH',SOLUSDT:'SOL'};let n=map[d.s];let v='$'+Number(d.p).toLocaleString();
+let a=document.getElementById('tp-'+n); if(a) a.textContent=v;
+let b=document.getElementById('al-'+n); if(b) b.textContent=v;
+if(n==='BTC') document.getElementById('t-btc').textContent=v;
+if(n==='ETH') document.getElementById('t-eth').textContent=v;
+};
+}catch(e){}
 </script>
+</body>
+</html>

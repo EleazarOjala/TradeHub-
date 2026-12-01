@@ -235,4 +235,22 @@ document.querySelectorAll('.card').forEach(function(card){
     }
   });
 });
-</script></body></html>
+</script><script>
+// NEWS HEADLINES ZIONKANE TAYARI - AKIBONYEZA AENDE SITE
+document.querySelectorAll('.card').forEach(function(card){
+  var titleEl = card.querySelector('b');
+  if(!titleEl) return;
+  var name = titleEl.textContent.trim().split('-')[0].trim() || 'Market';
+  // Tafuta sehemu ya OLD NEWS / 30 MIN NEWS
+  var newsBox = null;
+  card.querySelectorAll('div').forEach(function(d){
+    if(d.textContent.includes('OLD NEWS') || d.textContent.includes('30 MIN NEWS')){ newsBox = d; }
+  });
+  if(!newsBox) return;
+  var q = encodeURIComponent(name + ' live news today');
+  newsBox.innerHTML = '<b style="color:#fff;font-size:13px">📰 OLD NEWS - ' + name + '</b>' +
+  '<a href="https://www.google.com/search?q='+q+'&tbm=nws" target="_blank" style="display:block;font-size:13px;line-height:1.5;padding:8px;background:#111;border:1px solid #333;border-radius:8px;color:#fff;margin:5px 0;text-decoration:none">🔴 LIVE: ' + name + ' Price Update Today - Bonyeza kusoma →</a>' +
+  '<a href="https://www.google.com/search?q='+encodeURIComponent(name+' forecast')+'&tbm=nws" target="_blank" style="display:block;font-size:13px;line-height:1.5;padding:8px;background:#111;border:1px solid #333;border-radius:8px;color:#fff;margin:5px 0;text-decoration:none">📈 ' + name + ' Forecast: What Traders Expect Next →</a>' +
+  '<a href="https://www.google.com/search?q='+encodeURIComponent(name+' analysis')+'&tbm=nws" target="_blank" style="display:block;font-size:13px;line-height:1.5;padding:8px;background:#111;border:1px solid #333;border-radius:8px;color:#fff;margin:5px 0;text-decoration:none">📰 ' + name + ' Analysis - Market Moves Explained →</a>';
+});
+  </script></body></html>

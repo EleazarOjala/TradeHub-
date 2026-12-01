@@ -253,4 +253,27 @@ document.querySelectorAll('.card').forEach(function(card){
   '<a href="https://www.google.com/search?q='+encodeURIComponent(name+' forecast')+'&tbm=nws" target="_blank" style="display:block;font-size:13px;line-height:1.5;padding:8px;background:#111;border:1px solid #333;border-radius:8px;color:#fff;margin:5px 0;text-decoration:none">📈 ' + name + ' Forecast: What Traders Expect Next →</a>' +
   '<a href="https://www.google.com/search?q='+encodeURIComponent(name+' analysis')+'&tbm=nws" target="_blank" style="display:block;font-size:13px;line-height:1.5;padding:8px;background:#111;border:1px solid #333;border-radius:8px;color:#fff;margin:5px 0;text-decoration:none">📰 ' + name + ' Analysis - Market Moves Explained →</a>';
 });
+  </script><script>
+// MOJA TU - FINAL - Fupi
+// 1. Futa duplicate cards - ndio inafanya page ijirudie
+var seen={};
+document.querySelectorAll('.card').forEach(function(c){
+  var t=c.textContent.slice(0,25);
+  if(seen[t]){ c.remove(); } else { seen[t]=1; }
+});
+// 2. News FUPI - max 1 line - 3 tu
+document.querySelectorAll('.card').forEach(function(card){
+  // Old news - fanya fupi
+  card.querySelectorAll('a').forEach(function(a){
+    var txt=a.textContent.trim();
+    if(txt.length>45){ a.textContent=txt.slice(0,45)+'...'; }
+    a.style.cssText='display:block;font-size:12px;padding:6px;margin:3px 0;color:#fff;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+  });
+  // 30 min news - fupi
+  card.querySelectorAll('div').forEach(function(d){
+    if(d.textContent.includes('30 MIN') || d.textContent.includes('30 MINS')){
+      d.style.cssText='font-size:12px;padding:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+    }
+  });
+});
   </script></body></html>

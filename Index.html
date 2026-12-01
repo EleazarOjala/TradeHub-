@@ -501,6 +501,34 @@ if(tick) tick.innerText = 'BTC: $'+d2.bitcoin.usd.toLocaleString()+' | ETH: $'+d
 }
 setInterval(backupPrices, 5000);
 backupPrices();
+</script><!-- FIX TU - Graph zi-run - Design inabaki -->
+<script>
+// 1. REKEBISHA Symbols mbaya - Bila ku-delete kitu
+document.querySelectorAll('iframe').forEach(f=>{
+let s=f.src;
+if(s.includes('DE40EUR')) f.src=s.replace('DE40EUR','DAX').replace('OANDA:','XETR:');
+if(s.includes('US30USD')) f.src=s.replace('OANDA:US30USD','DJ:DJI');
+if(s.includes('UK100GBP')) f.src=s.replace('OANDA:UK100GBP','OANDA:GB100GBP');
+f.loading='lazy'; // Hii inafanya site i-load haraka - Graph zina-load moja moja
+});
+
+// 2. LIVE BINANCE - Crypto zi-run kila sekunde - Hazizimiki
+let ws;
+function live(){
+ws=new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@trade/ethusdt@trade');
+ws.onmessage=e=>{
+let d=JSON.parse(e.data);
+let pr='$'+Number(d.p).toLocaleString()+' ▲ LIVE';
+document.querySelectorAll('.card').forEach(c=>{
+if(d.s==='BTCUSDT' && c.innerHTML.includes('Bitcoin')){let p=c.querySelector('.price'); if(p) p.textContent=pr;}
+if(d.s==='ETHUSDT' && c.innerHTML.includes('Ethereum')){let p=c.querySelector('.price'); if(p) p.textContent=pr;}
+});
+let t=document.getElementById('before-ticker');
+if(t && d.s==='BTCUSDT') t.textContent='BTC: '+pr+' | LIVE BINANCE REAL';
+};
+ws.onclose=()=>setTimeout(live,3000);
+}
+live();
 </script>
 </body>
 </html>

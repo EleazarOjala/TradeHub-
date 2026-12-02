@@ -23,48 +23,45 @@ body{background:#000;color:#fff}
 @keyframes glow{0%{box-shadow:0 0 5px #ffea00}50%{box-shadow:0 0 25px #ffea00,0 0 40px #ff6d00}100%{box-shadow:0 0 5px #ffea00}}
 .early-btn{background:#ffea00;color:#000;border:0;padding:14px;border-radius:30px;font-weight:900;width:100%;cursor:pointer;font-size:16px;animation:glow 1.2s infinite}
 .cat-btn{border:0;padding:9px 15px;border-radius:20px;color:#fff;cursor:pointer;font-weight:bold;white-space:nowrap;background:#222}
+.cat-btn.active{background:#fff;color:#000}
 .graph-box{background:#000;border:1px solid #333;border-radius:10px;overflow:hidden}
 .graph-box h4{padding:8px;font-size:13px}
-.secret-blur{filter:blur(6px);user-select:none;pointer-events:none}
-.secret-box{position:relative;background:#111;border:1px solid #ffea00;border-radius:12px;padding:14px;margin:12px 10px;overflow:hidden}
-.lock-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,0.65);z-index:2;text-align:center;padding:16px}
 .expand-graph{height:220px;background:#000;border:1px solid #333;border-radius:10px;margin-top:10px;overflow:hidden}
 .small-early{background:#111;border:1px solid #ffea00;border-radius:10px;padding:10px;display:flex;align-items:center;gap:10px;margin-top:8px}
+/* SECRET NDOGO CHINI */
+.secret-small{background:#111;border:1px solid #ffea00;border-radius:10px;padding:10px;margin:12px 10px;display:flex;align-items:center;gap:10px}
 </style>
 </head>
 <body>
 
-<div class="top"><h1>▶️ TradeHub</h1><div style="margin-left:auto;font-size:20px" onclick="alert('🔔 3 New Alerts:\n• BTC Breaking $60K\n• GOLD Rising\n• SECRET INFO Updated')">🔔</div><div class="avatar" onclick="alert('Profile: Eleazar Ojala\nTradeHub KE')">E</div></div>
-<div style="text-align:center;padding:8px;font-size:13px;background:#111">🔴 LIVE - <span id="t-btc">BTC $60,741</span> | <span id="t-eth">ETH $1,691</span> | GOLD $2,650 - Eleazar Ojala</div>
+<div class="top"><h1>▶️ TradeHub</h1><div style="margin-left:auto;font-size:20px" onclick="alert('🔔 3 New Alerts')">🔔</div><div class="avatar">E</div></div>
+<div style="text-align:center;padding:8px;font-size:13px;background:#111">🔴 LIVE - <span id="t-btc">BTC $60,424</span> | <span id="t-eth">ETH $1,689</span> | GOLD $2,650 - Eleazar Ojala</div>
 
 <!-- STORIES - VILE ZILIVYO -->
 <div class="stories" id="stories"></div>
 
-<!-- SECRET - VILE ILIVYO -->
-<div class="secret-box">
-<div style="display:flex;align-items:center;gap:8px"><h3>🔒 SECRET TRADING INFO</h3><span style="background:#ffea00;color:#000;font-size:11px;padding:3px 8px;border-radius:10px;font-weight:bold">VIP ONLY</span></div>
-<p style="color:#888;font-size:12px;margin:6px 0">Entry • Stop Loss • Take Profit - Updated Live - Kila Market</p>
-<div class="secret-blur">
-<div style="background:#000;padding:10px;border-radius:8px;margin:8px 0">🔥 BTC: BUY @ $60,200 • TP $63,500 • SL $59,400 • Confidence 92%</div>
-<div style="background:#000;padding:10px;border-radius:8px;margin:8px 0">🥇 GOLD: SELL @ $2,665 • TP $2,640 • SL $2,680 • Confidence 88%</div>
-<div style="background:#000;padding:10px;border-radius:8px;margin:8px 0">💶 EUR/USD: BUY @ 1.0830 • TP 1.0900 • SL 1.0780 • Confidence 85%</div>
-</div>
-<div class="lock-overlay">
-<div style="font-size:36px">🔒</div>
-<div style="font-weight:900;margin:6px 0">SECRET INFO LOCKED</div>
-<div style="font-size:13px;color:#ccc">Lipa kidogo kufungua Entry + TP + SL za leo</div>
-<button style="background:#ffea00;border:0;padding:12px 22px;border-radius:25px;font-weight:900;margin-top:12px;cursor:pointer" onclick="document.getElementById('pay-small').scrollIntoView({behavior:'smooth'})">🔓 UNLOCK SECRET - PAY →</button>
+<!-- MPYA - OVERALL GRAPH KUBWA YA MARKET - HAPO SECRET ILIKUWA -->
+<div style="padding:0 10px"><b>🌍 OVERALL MARKET - Graph Kubwa</b><br><span style="color:#888;font-size:12px">S&P 500 - Market Yote Kwa Pamoja</span></div>
+<div style="margin:10px;background:#000;border:1px solid #333;border-radius:12px;overflow:hidden">
+<div style="padding:10px">📈 S&P 500 - OVERALL MARKET <span style="color:#00ff88">● LIVE</span></div>
+<div id="overall-chart" style="height:300px"></div>
+<div style="display:flex;gap:8px;padding:10px;overflow-x:auto">
+<button onclick="changeOverall('TVC:SPX','S&P 500 - USA')" style="background:#fff;color:#000;border:0;padding:8px 14px;border-radius:20px;font-weight:bold;white-space:nowrap">🇺🇸 S&P 500</button>
+<button onclick="changeOverall('BINANCE:BTCUSDT','Bitcoin - Crypto')" style="background:#222;color:#fff;border:0;padding:8px 14px;border-radius:20px;font-weight:bold;white-space:nowrap">₿ BTC Crypto</button>
+<button onclick="changeOverall('TVC:GOLD','Gold - Overall')" style="background:#222;color:#fff;border:0;padding:8px 14px;border-radius:20px;font-weight:bold;white-space:nowrap">🥇 Gold</button>
+<button onclick="changeOverall('TVC:DXY','Dollar Index')" style="background:#222;color:#fff;border:0;padding:8px 14px;border-radius:20px;font-weight:bold;white-space:nowrap">💵 Dollar Index</button>
+<button onclick="changeOverall('TVC:USOIL','Oil - Overall')" style="background:#222;color:#fff;border:0;padding:8px 14px;border-radius:20px;font-weight:bold;white-space:nowrap">🛢️ Oil</button>
 </div>
 </div>
 
-<!-- 5 GRAPHS - VILE ZILIVYO -->
+<!-- 5 GRAPHS - SIKUGUZA - VILE ZILIVYO -->
 <div style="padding:10px"><b>📈 5 GRAPHS LIVE - PAMOJA</b></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 10px">
-<div class="graph-box" onclick="showChart('BINANCE:BTCUSDT','Bitcoin','₿','$60,741')"><h4>₿ BTC <span style="color:#00ff88">● LIVE</span> • Tap 👆</h4><div id="g1" style="height:160px"></div></div>
-<div class="graph-box" onclick="showChart('BINANCE:ETHUSDT','Ethereum','Ξ','$1,691')"><h4>Ξ ETH <span style="color:#00ff88">● LIVE</span> • Tap 👆</h4><div id="g2" style="height:160px"></div></div>
-<div class="graph-box" onclick="showChart('OANDA:XAUUSD','Gold','🥇','$2,650')"><h4>🥇 GOLD <span style="color:#00ff88">● LIVE</span> • Tap 👆</h4><div id="g3" style="height:160px"></div></div>
-<div class="graph-box" onclick="showChart('OANDA:EURUSD','Euro / Dollar','💶','1.0845')"><h4>💶 EUR/USD <span style="color:#00ff88">● LIVE</span> • Tap 👆</h4><div id="g4" style="height:160px"></div></div>
-<div class="graph-box" style="grid-column:1/3" onclick="showChart('NASDAQ:NDX','Nasdaq 100','📊','20,450')"><h4>📊 NAS100 <span style="color:#00ff88">● LIVE</span> • Tap 👆</h4><div id="g5" style="height:180px"></div></div>
+<div class="graph-box" onclick="showChart('BINANCE:BTCUSDT','Bitcoin','₿','$60,424')"><h4>₿ BTC <span style="color:#00ff88">● LIVE</span></h4><div id="g1" style="height:160px"></div></div>
+<div class="graph-box" onclick="showChart('BINANCE:ETHUSDT','Ethereum','Ξ','$1,689')"><h4>Ξ ETH <span style="color:#00ff88">● LIVE</span></h4><div id="g2" style="height:160px"></div></div>
+<div class="graph-box" onclick="showChart('TVC:GOLD','Gold','🥇','$2,650')"><h4>🥇 GOLD <span style="color:#00ff88">● LIVE</span></h4><div id="g3" style="height:160px"></div></div>
+<div class="graph-box" onclick="showChart('OANDA:EURUSD','Euro / Dollar','💶','1.0845')"><h4>💶 EUR/USD <span style="color:#00ff88">● LIVE</span></h4><div id="g4" style="height:160px"></div></div>
+<div class="graph-box" style="grid-column:1/3" onclick="showChart('TVC:US100','Nasdaq 100','📊','20,450')"><h4>📊 NAS100 <span style="color:#00ff88">● LIVE</span></h4><div id="g5" style="height:180px"></div></div>
 </div>
 
 <!-- NEWS PLATFORMS - VILE ZILIVYO -->
@@ -79,7 +76,6 @@ body{background:#000;color:#fff}
 <div class="news-plat" style="background:#0091ff" onclick="window.open('https://www.forexfactory.com','_blank')">ForexFactory<br><span style="font-size:11px;font-weight:normal">Tap to Open ↗️</span></div>
 <div class="news-plat" style="background:#f7931a" onclick="window.open('https://www.coindesk.com','_blank')">CoinDesk<br><span style="font-size:11px;font-weight:normal">Tap to Open ↗️</span></div>
 </div>
-
 <div style="display:flex;gap:8px;overflow-x:auto;padding:0 10px 10px">
 <div class="plat" onclick="window.open('https://www.binance.com','_blank')">🟡 Binance ↗️</div>
 <div class="plat" onclick="window.open('https://www.tradingview.com','_blank')">📈 TradingView ↗️</div>
@@ -87,43 +83,51 @@ body{background:#000;color:#fff}
 <div class="plat" onclick="window.open('https://www.coinbase.com','_blank')">🔵 Coinbase ↗️</div>
 </div>
 
+<!-- CATEGORIES - ALL IMETOKA -->
 <div style="display:flex;gap:8px;overflow-x:auto;padding:0 10px">
-<button class="cat-btn" style="background:#fff;color:#000" onclick="filterTop('all',this)">All</button>
-<button class="cat-btn" onclick="filterTop('crypto',this)">₿ Crypto (12)</button>
+<button class="cat-btn active" onclick="filterTop('crypto',this)">₿ Crypto (12)</button>
 <button class="cat-btn" onclick="filterTop('forex',this)">💱 Forex (12)</button>
 <button class="cat-btn" onclick="filterTop('stocks',this)">📈 Stocks (12)</button>
 <button class="cat-btn" onclick="filterTop('indices',this)">📊 Indices (10)</button>
 <button class="cat-btn" onclick="filterTop('gold',this)">🥇 Gold/Oil (10)</button>
 </div>
+<div style="padding:8px 10px;color:#888;font-size:12px">👆 Bonyeza Category - Unaona ya Specific Pekee</div>
 
 <!-- MAIN POST - VILE ILIVYO -->
 <div class="post">
 <div class="post-head"><div class="avatar" id="post-avatar">₿</div><div style="flex:1"><b id="post-name">TradeHub • Bitcoin</b><br><small style="color:#888">LIVE • Africa/Nairobi</small></div><div class="live">● LIVE</div></div>
 <div style="background:#000;border-top:1px solid #222;border-bottom:1px solid #222"><div style="padding:10px">📈 <span id="live-name">Bitcoin - LIVE Graph</span> <span style="color:#00ff88">● LIVE</span></div><div id="reflection-chart" style="height:280px"></div></div>
 <div style="padding:12px;display:flex;gap:18px;font-size:22px"><span onclick="document.getElementById('news-box').scrollIntoView({behavior:'smooth'})">💬</span><span onclick="shareMe()">↗️</span><span style="margin-left:auto" onclick="alert('Saved! 🔖')">🔖</span></div>
-<div style="padding:0 12px"><b>tradehub_ke</b> <span id="post-caption">Bitcoin holding strong! Check Secret Info juu 👆</span> • <span id="post-price" style="color:#00ff88">$60,741 • LIVE</span></div>
-<div style="padding:12px"><h3>📰 5 NEWS HIGHLIGHTS - <span id="news-title">Bitcoin</span> - Tap Kufungua</h3><div id="news-box"></div></div>
+<div style="padding:0 12px"><b>tradehub_ke</b> <span>Bitcoin holding strong!</span> • <span id="post-price" style="color:#00ff88">$60,424 • LIVE</span></div>
+<div style="padding:12px"><h3>📰 5 NEWS HIGHLIGHTS - <span id="news-title">Bitcoin</span></h3><div id="news-box"></div></div>
 <div style="padding:0 12px 14px"><button class="early-btn" onclick="document.getElementById('pay-small').scrollIntoView({behavior:'smooth'})">⚡ EARLY NEWS - GET FIRST ⚡</button></div>
 </div>
 
-<!-- HIZI NDIO TRADES CHINI - SASA ZIMEBADILIKA -->
+<!-- FEED - TAP = GRAPH + 3 NEWS + EARLY 50 CHINI YAKE -->
 <div id="top-grid" style="padding:0 10px"></div>
 
-<div id="pay-small" style="margin:12px 10px;background:#111;border:1px solid #ffea00;border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px">
-<div style="flex:1"><div style="font-size:13px;font-weight:bold">💳 Early News + Secret Info - M-PESA</div><div style="font-size:18px;font-weight:900;color:#00ff88">0140381253</div><div style="font-size:11px;color:#888">Eleazar Ojala • Tap PAY</div></div>
-<button style="background:#00c853;color:#fff;border:0;padding:10px 16px;border-radius:20px;font-weight:bold;cursor:pointer" onclick="payMe()">PAY →</button>
+<!-- SECRET NDOGO CHINI - SIO KUBWA TENA -->
+<div class="secret-small">
+<div style="font-size:24px">🔒</div>
+<div style="flex:1"><div style="font-size:13px;font-weight:bold">SECRET TRADING INFO <span style="background:#ffea00;color:#000;font-size:10px;padding:2px 6px;border-radius:8px">VIP ONLY</span></div><div style="font-size:11px;color:#888">Entry • TP • SL - Lipa kidogo kufungua</div></div>
+<button style="background:#ffea00;border:0;padding:8px 14px;border-radius:20px;font-weight:900;font-size:12px;cursor:pointer;white-space:nowrap" onclick="document.getElementById('pay-small').scrollIntoView({behavior:'smooth'})">🔓 UNLOCK →</button>
 </div>
 
+<div id="pay-small" style="margin:12px 10px;background:#111;border:1px solid #ffea00;border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px">
+<div style="flex:1"><div style="font-size:13px;font-weight:bold">💳 Early News + Secret Info - M-PESA</div><div style="font-size:18px;font-weight:900;color:#00ff88">0140381253</div><div style="font-size:11px;color:#888">Eleazar Ojala • Info Iko Tayari - Lipa Uone Yako</div></div>
+<button style="background:#00c853;color:#fff;border:0;padding:10px 16px;border-radius:20px;font-weight:bold;cursor:pointer" onclick="payMe()">PAY →</button>
+</div>
 <div style="text-align:center;color:#666;padding:14px;font-size:12px">© 2026 TradeHub - Eleazar Ojala • Not Financial Advice</div>
 
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
-function shareMe(){if(navigator.share){navigator.share({title:'TradeHub LIVE',text:'Check TradeHub LIVE',url:location.href});}else{alert('Link Copied! Share kwa WhatsApp / IG');}}
-function payMe(){alert('M-PESA:\nSend to 0140381253\nName: Eleazar Ojala\n\nBaada ya kulipa, WhatsApp screenshot kwa 0140381253 - Nitakufungulia SECRET INFO');}
+function shareMe(){if(navigator.share){navigator.share({title:'TradeHub LIVE',text:'Check TradeHub LIVE',url:location.href});}else{alert('Link Copied!');}}
+function payMe(){alert('M-PESA:\nSend to 0140381253\nName: Eleazar Ojala\n\nInfo Iko Tayari!\nBaada ya kulipa, WhatsApp screenshot kwa 0140381253\nNitakutumia News + Entry + TP + SL ya market unayotaka');}
 function openNews(q){window.open('https://www.google.com/search?q='+encodeURIComponent(q+' news today'),' _blank'.trim());}
+// SYMBOLS ZOTE ZA FREE - HAKUNA TENA "SYMBOL ONLY AVAILABLE - OK"
 let markets=[
-{name:"BTC",full:"Bitcoin",cat:"crypto",tv:"BINANCE:BTCUSDT",price:"$60,741",emoji:"₿"},
-{name:"ETH",full:"Ethereum",cat:"crypto",tv:"BINANCE:ETHUSDT",price:"$1,691",emoji:"Ξ"},
+{name:"BTC",full:"Bitcoin",cat:"crypto",tv:"BINANCE:BTCUSDT",price:"$60,424",emoji:"₿"},
+{name:"ETH",full:"Ethereum",cat:"crypto",tv:"BINANCE:ETHUSDT",price:"$1,689",emoji:"Ξ"},
 {name:"SOL",full:"Solana",cat:"crypto",tv:"BINANCE:SOLUSDT",price:"$184",emoji:"◎"},
 {name:"BNB",full:"BNB",cat:"crypto",tv:"BINANCE:BNBUSDT",price:"$690",emoji:"🟡"},
 {name:"XRP",full:"XRP",cat:"crypto",tv:"BINANCE:XRPUSDT",price:"$2.40",emoji:"✖️"},
@@ -145,10 +149,10 @@ let markets=[
 {name:"EUR/JPY",full:"Euro / Yen",cat:"forex",tv:"OANDA:EURJPY",price:"163.90",emoji:"🇯🇵"},
 {name:"GBP/JPY",full:"Pound / Yen",cat:"forex",tv:"OANDA:GBPJPY",price:"192.50",emoji:"🇬🇧"},
 {name:"USD/KES",full:"Dollar / Kenya Shilling",cat:"forex",tv:"OANDA:USDKES",price:"129.50",emoji:"🇰🇪"},
-{name:"XAU/USD",full:"Gold / Dollar",cat:"forex",tv:"OANDA:XAUUSD",price:"$2,650",emoji:"🥇"},
+{name:"XAU/USD",full:"Gold / Dollar",cat:"forex",tv:"TVC:GOLD",price:"$2,650",emoji:"🥇"},
 {name:"NVDA",full:"Nvidia",cat:"stocks",tv:"NASDAQ:NVDA",price:"$131.20",emoji:"💚"},
 {name:"TSLA",full:"Tesla",cat:"stocks",tv:"NASDAQ:TSLA",price:"$248.50",emoji:"🚗"},
-{name:"AAPL",full:"Apple",cat:"stocks",tv:"NASDAQ:AAPL",price:"$232.10",emoji:"🍎"},
+{name:"AAPL",full:"Apple",cat:"stocks",tv:"NASDAQ:AAPL",price:"$351.50",emoji:"🍎"},
 {name:"META",full:"Meta",cat:"stocks",tv:"NASDAQ:META",price:"$585.00",emoji:"Ⓜ️"},
 {name:"MSFT",full:"Microsoft",cat:"stocks",tv:"NASDAQ:MSFT",price:"$428.00",emoji:"🪟"},
 {name:"GOOGL",full:"Google",cat:"stocks",tv:"NASDAQ:GOOGL",price:"$165.00",emoji:"🔍"},
@@ -158,26 +162,26 @@ let markets=[
 {name:"COIN",full:"Coinbase",cat:"stocks",tv:"NASDAQ:COIN",price:"$260.00",emoji:"🪙"},
 {name:"BABA",full:"Alibaba",cat:"stocks",tv:"NYSE:BABA",price:"$85.00",emoji:"🛒"},
 {name:"JPM",full:"JP Morgan",cat:"stocks",tv:"NYSE:JPM",price:"$240.00",emoji:"🏦"},
-{name:"US30",full:"Dow Jones",cat:"indices",tv:"DJ:DJI",price:"43,800",emoji:"🇺🇸"},
-{name:"NAS100",full:"Nasdaq 100",cat:"indices",tv:"NASDAQ:NDX",price:"20,450",emoji:"📊"},
-{name:"SPX500",full:"S&P 500",cat:"indices",tv:"SP:SPX",price:"5,980",emoji:"📈"},
-{name:"GER40",full:"DAX Germany",cat:"indices",tv:"XETR:DAX",price:"19,200",emoji:"🇩🇪"},
-{name:"UK100",full:"FTSE 100 UK",cat:"indices",tv:"OANDA:UK100GBP",price:"8,250",emoji:"🇬🇧"},
-{name:"FRA40",full:"CAC 40 France",cat:"indices",tv:"OANDA:FR40EUR",price:"7,350",emoji:"🇫🇷"},
-{name:"JPN225",full:"Nikkei Japan",cat:"indices",tv:"OANDA:JP225USD",price:"38,500",emoji:"🇯🇵"},
-{name:"AUS200",full:"ASX Australia",cat:"indices",tv:"OANDA:AU200AUD",price:"8,100",emoji:"🇦🇺"},
-{name:"HK50",full:"Hang Seng",cat:"indices",tv:"OANDA:HK50HKD",price:"19,400",emoji:"🇭🇰"},
-{name:"US100",full:"US Tech 100",cat:"indices",tv:"OANDA:US100USD",price:"21,200",emoji:"💻"},
-{name:"GOLD",full:"Gold",cat:"gold",tv:"OANDA:XAUUSD",price:"$2,650",emoji:"🥇"},
-{name:"SILVER",full:"Silver",cat:"gold",tv:"OANDA:XAGUSD",price:"$30.80",emoji:"🥈"},
-{name:"OIL",full:"Brent Oil",cat:"gold",tv:"OANDA:UKOIL",price:"$73.20",emoji:"🛢️"},
-{name:"WTI",full:"WTI Oil",cat:"gold",tv:"OANDA:USOIL",price:"$69.50",emoji:"⛽"},
-{name:"COPPER",full:"Copper",cat:"gold",tv:"OANDA:XCUUSD",price:"$4.10",emoji:"🟤"},
-{name:"NAT GAS",full:"Natural Gas",cat:"gold",tv:"OANDA:NATGASUSD",price:"$2.85",emoji:"🔥"},
-{name:"PLATINUM",full:"Platinum",cat:"gold",tv:"OANDA:XPTUSD",price:"$980",emoji:"⚪"},
-{name:"PALLADIUM",full:"Palladium",cat:"gold",tv:"OANDA:XPDUSD",price:"$1,020",emoji:"⚫"},
-{name:"WHEAT",full:"Wheat",cat:"gold",tv:"OANDA:WHEATUSD",price:"$580",emoji:"🌾"},
-{name:"COFFEE",full:"Coffee",cat:"gold",tv:"OANDA:COFFEEUSD",price:"$320",emoji:"☕"},
+{name:"US30",full:"Dow Jones",cat:"indices",tv:"TVC:US30",price:"43,800",emoji:"🇺🇸"},
+{name:"NAS100",full:"Nasdaq 100",cat:"indices",tv:"TVC:US100",price:"20,450",emoji:"📊"},
+{name:"SPX500",full:"S&P 500",cat:"indices",tv:"TVC:SPX",price:"5,980",emoji:"📈"},
+{name:"GER40",full:"DAX Germany",cat:"indices",tv:"TVC:DEU40",price:"19,200",emoji:"🇩🇪"},
+{name:"UK100",full:"FTSE 100 UK",cat:"indices",tv:"TVC:UKX",price:"8,250",emoji:"🇬🇧"},
+{name:"FRA40",full:"CAC 40 France",cat:"indices",tv:"TVC:FRA40",price:"7,350",emoji:"🇫🇷"},
+{name:"JPN225",full:"Nikkei Japan",cat:"indices",tv:"TVC:JP225",price:"38,500",emoji:"🇯🇵"},
+{name:"AUS200",full:"ASX Australia",cat:"indices",tv:"TVC:AUS200",price:"8,100",emoji:"🇦🇺"},
+{name:"HK50",full:"Hang Seng",cat:"indices",tv:"TVC:HSI",price:"19,400",emoji:"🇭🇰"},
+{name:"US100",full:"US Tech 100",cat:"indices",tv:"TVC:US100",price:"21,200",emoji:"💻"},
+{name:"GOLD",full:"Gold",cat:"gold",tv:"TVC:GOLD",price:"$2,650",emoji:"🥇"},
+{name:"SILVER",full:"Silver",cat:"gold",tv:"TVC:SILVER",price:"$30.80",emoji:"🥈"},
+{name:"OIL",full:"Brent Oil",cat:"gold",tv:"TVC:UKOIL",price:"$73.20",emoji:"🛢️"},
+{name:"WTI",full:"WTI Oil",cat:"gold",tv:"TVC:USOIL",price:"$69.50",emoji:"⛽"},
+{name:"COPPER",full:"Copper",cat:"gold",tv:"TVC:COPPER",price:"$4.10",emoji:"🟤"},
+{name:"NAT GAS",full:"Natural Gas",cat:"gold",tv:"TVC:NATGAS",price:"$2.85",emoji:"🔥"},
+{name:"PLATINUM",full:"Platinum",cat:"gold",tv:"TVC:PLATINUM",price:"$980",emoji:"⚪"},
+{name:"PALLADIUM",full:"Palladium",cat:"gold",tv:"TVC:PALLADIUM",price:"$1,020",emoji:"⚫"},
+{name:"WHEAT",full:"Wheat",cat:"gold",tv:"TVC:WHEAT",price:"$580",emoji:"🌾"},
+{name:"COFFEE",full:"Coffee",cat:"gold",tv:"TVC:COFFEE",price:"$320",emoji:"☕"},
 ];
 let newsData={
 "Bitcoin":["1. Bitcoin holds above $60K - Buyers stepping in","2. ETF inflows rise - Institutions buying everyday","3. Halving effect still pushing price up"],
@@ -188,17 +192,15 @@ let newsData={
 function get3News(f){return newsData[f]||newsData["default"];}
 function getNews(f){let a=get3News(f);return [a[0],a[1],a[2],"4. Analysts expect volatility - Investing.com","5. Early News: Big move expected - Join Premium"];}
 function drawStories(){document.getElementById('stories').innerHTML=markets.slice(0,18).map(m=>`<div class="story" onclick="showChart('${m.tv}','${m.full}','${m.emoji}','${m.price}')"><div class="ring"><div class="ring-in">${m.emoji}</div></div><span>${m.name}</span></div>`).join('');}
-
-// HII NDIO MPYA - TAP TRADE CHINI = INAFUNGUKA HAPO HAPO
 function drawTop(cat){
-let list=cat==='all'?markets:markets.filter(x=>x.cat===cat);
-document.getElementById('top-grid').innerHTML='<h3 style="margin:10px 0">📱 Feed - Tap Any Trade 👇 Graph + 3 News + Early News 50</h3>'+list.map((m,i)=>`
+let list=markets.filter(x=>x.cat===cat);
+document.getElementById('top-grid').innerHTML='<h3 style="margin:10px 0">📱 '+cat.toUpperCase()+' - Tap Any Trade 👇 Graph + 3 News + Early News 50</h3>'+list.map((m,i)=>`
 <div class="post" style="margin:10px 0">
-<div class="post-head" onclick="toggleTrade(${i},'${m.tv}','${m.full}')" style="cursor:pointer"><div class="avatar">${m.emoji}</div><div style="flex:1"><b>${m.full}</b><br><small style="color:#888">${m.name} • LIVE • Tap 👆</small></div><div class="live">● LIVE</div><div id="arrow-${i}">▼</div></div>
+<div class="post-head" onclick="toggleTrade('${cat}-${i}','${m.tv}','${m.full}')" style="cursor:pointer"><div class="avatar">${m.emoji}</div><div style="flex:1"><b>${m.full}</b><br><small style="color:#888">${m.name} • LIVE • Tap 👆</small></div><div class="live">● LIVE</div><div id="arrow-${cat}-${i}">▼</div></div>
 <div style="padding:0 12px 12px"><b>${m.price}</b> <span style="color:#00ff88">● LIVE</span></div>
-<div id="expand-${i}" style="display:none;padding:0 12px 12px">
+<div id="expand-${cat}-${i}" style="display:none;padding:0 12px 12px">
 <div style="font-size:13px;font-weight:bold;margin-bottom:6px">📈 ${m.full} - LIVE Graph</div>
-<div class="expand-graph" id="chart-${i}"></div>
+<div class="expand-graph" id="chart-${cat}-${i}"></div>
 <div style="margin-top:10px"><b>📰 3 News - ${m.full}</b></div>
 ${get3News(m.full).map(n=>`<div class="news-item" onclick="openNews('${m.full}')">${n} <span style="color:#00ff88">↗️ Open</span></div>`).join('')}
 <div class="small-early">
@@ -208,17 +210,21 @@ ${get3News(m.full).map(n=>`<div class="news-item" onclick="openNews('${m.full}')
 </div>
 </div>`).join('');
 }
-function toggleTrade(i,tv,full){
-let box=document.getElementById('expand-'+i);
-let arrow=document.getElementById('arrow-'+i);
+function toggleTrade(id,tv,full){
+let box=document.getElementById('expand-'+id);
+let arrow=document.getElementById('arrow-'+id);
 if(box.style.display==='none'){
 box.style.display='block';arrow.textContent='▲';
-let cid='chart-'+i;
+let cid='chart-'+id;
 document.getElementById(cid).innerHTML='';
-new TradingView.widget({autosize:true,symbol:tv,interval:"5",timezone:"Africa/Nairobi",theme:"dark",style:"1",locale:"en",container_id:cid});
+new TradingView.widget({autosize:true,symbol:tv,interval:"5",timezone:"Africa/Nairobi",theme:"dark",style:"1",locale:"en",hide_side_toolbar:true,hide_top_toolbar:false,container_id:cid});
 }else{box.style.display='none';arrow.textContent='▼';}
 }
-function filterTop(cat,btn){document.querySelectorAll('.cat-btn').forEach(b=>{b.style.background='#222';b.style.color='#fff'});btn.style.background='#fff';btn.style.color='#000';drawTop(cat);}
+function filterTop(cat,btn){document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');drawTop(cat);}
+function changeOverall(tv,name){
+document.getElementById('overall-chart').innerHTML='';
+new TradingView.widget({autosize:true,symbol:tv,interval:"15",timezone:"Africa/Nairobi",theme:"dark",style:"1",locale:"en",hide_side_toolbar:true,container_id:"overall-chart"});
+}
 function showChart(tv,full,emoji,price){
 document.getElementById('post-avatar').textContent=emoji||'₿';
 document.getElementById('post-name').textContent='TradeHub • '+full;
@@ -227,16 +233,17 @@ document.getElementById('post-price').textContent=(price||'')+' • LIVE';
 document.getElementById('news-title').textContent=full;
 document.getElementById('news-box').innerHTML=getNews(full).map(n=>`<div class="news-item" onclick="openNews('${full}')">${n} <span style="color:#00ff88">↗️ Open</span></div>`).join('');
 document.getElementById('reflection-chart').innerHTML='';
-new TradingView.widget({autosize:true,symbol:tv,interval:"5",timezone:"Africa/Nairobi",theme:"dark",style:"1",locale:"en",container_id:"reflection-chart"});
+new TradingView.widget({autosize:true,symbol:tv,interval:"5",timezone:"Africa/Nairobi",theme:"dark",style:"1",locale:"en",hide_side_toolbar:true,container_id:"reflection-chart"});
 window.scrollTo({top:0,behavior:'smooth'});
 }
-function load5(){
-let pairs=[["BINANCE:BTCUSDT","g1"],["BINANCE:ETHUSDT","g2"],["OANDA:XAUUSD","g3"],["OANDA:EURUSD","g4"],["NASDAQ:NDX","g5"]];
-pairs.forEach(p=>{new TradingView.widget({autosize:true,symbol:p[0],interval:"5",timezone:"Africa/Nairobi",theme:"dark",style:"1",locale:"en",container_id:p[1]});});
+function loadAll(){
+changeOverall('TVC:SPX','S&P 500');
+let pairs=[["BINANCE:BTCUSDT","g1"],["BINANCE:ETHUSDT","g2"],["TVC:GOLD","g3"],["OANDA:EURUSD","g4"],["TVC:US100","g5"]];
+pairs.forEach(p=>{new TradingView.widget({autosize:true,symbol:p[0],interval:"5",timezone:"Africa/Nairobi",theme:"dark",style:"1",locale:"en",hide_side_toolbar:true,container_id:p[1]});});
 }
-drawStories();drawTop('all');
+drawStories();drawTop('crypto');
 document.getElementById('news-box').innerHTML=getNews("Bitcoin").map(n=>`<div class="news-item" onclick="openNews('Bitcoin')">${n} <span style="color:#00ff88">↗️ Open</span></div>`).join('');
-setTimeout(()=>{showChart('BINANCE:BTCUSDT','Bitcoin','₿','$60,741');load5();},800);
+setTimeout(()=>{showChart('BINANCE:BTCUSDT','Bitcoin','₿','$60,424');loadAll();},800);
 try{
 let ws=new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@trade/ethusdt@trade');
 ws.onmessage=e=>{let d=JSON.parse(e.data);let v='$'+Number(d.p).toLocaleString();if(d.s==='BTCUSDT')document.getElementById('t-btc').textContent='BTC '+v;if(d.s==='ETHUSDT')document.getElementById('t-eth').textContent='ETH '+v;};

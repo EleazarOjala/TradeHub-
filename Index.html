@@ -17,7 +17,7 @@ body{background:#000;color:#fff}
 .post{background:#0f0f0f;border:1px solid #222;border-radius:12px;margin:12px 10px;overflow:hidden}
 .post-head{display:flex;align-items:center;gap:10px;padding:12px}
 .live{background:red;color:#fff;font-size:11px;padding:3px 8px;border-radius:4px;font-weight:bold}
-.news-item{background:#000;border-left:3px solid #dc2743;padding:10px;margin:7px 0;border-radius:6px;font-size:13px;line-height:1.5;cursor:pointer}
+.news-item{background:#000;border-left:3px solid #dc2743;padding:10px;margin:7px 0;border-radius:6px;font-size:13px;line-height:1.5}
 .plat{flex:0 0 auto;background:#1a1a1a;border:1px solid #333;border-radius:20px;padding:10px 18px;font-weight:bold;font-size:13px;white-space:nowrap;cursor:pointer}
 .news-plat{flex:0 0 auto;background:#fff;color:#000;border-radius:12px;padding:12px 18px;font-weight:900;font-size:14px;white-space:nowrap;cursor:pointer;text-align:center;min-width:110px}
 @keyframes glow{0%{box-shadow:0 0 5px #ffea00}50%{box-shadow:0 0 25px #ffea00,0 0 40px #ff6d00}100%{box-shadow:0 0 5px #ffea00}}
@@ -37,7 +37,6 @@ body{background:#000;color:#fff}
 <div style="text-align:center;padding:8px;font-size:13px;background:#111">🔴 LIVE - <span id="t-btc">BTC $60,424</span> | <span id="t-eth">ETH $1,689</span> | GOLD $2,650 - Eleazar Ojala</div>
 <div class="stories" id="stories"></div>
 
-<!-- OVERALL GRAPH KUBWA - SASA OANDA - INACONNECT YENYEWE -->
 <div style="padding:0 10px"><b>🌍 OVERALL MARKET - Graph Kubwa</b><br><span style="color:#888;font-size:12px">S&P 500 - Market Yote Kwa Pamoja</span></div>
 <div style="margin:10px;background:#000;border:1px solid #333;border-radius:12px;overflow:hidden">
 <div style="padding:10px">📈 <span id="overall-name">S&P 500 - OVERALL MARKET</span> <span style="color:#00ff88">● LIVE</span></div>
@@ -51,7 +50,6 @@ body{background:#000;color:#fff}
 </div>
 </div>
 
-<!-- 5 GRAPHS - VILE ZILIVYO - ZOTE OANDA / BINANCE SASA -->
 <div style="padding:10px"><b>📈 5 GRAPHS LIVE - PAMOJA</b></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 10px">
 <div class="graph-box" onclick="showChart('BINANCE:BTCUSDT','Bitcoin','₿','$60,424')"><h4>₿ BTC <span style="color:#00ff88">● LIVE</span></h4><div id="g1" style="height:160px"></div></div>
@@ -61,8 +59,27 @@ body{background:#000;color:#fff}
 <div class="graph-box" style="grid-column:1/3" onclick="showChart('OANDA:NAS100USD','Nasdaq 100','📊','20,450')"><h4>📊 NAS100 <span style="color:#00ff88">● LIVE</span></h4><div id="g5" style="height:180px"></div></div>
 </div>
 
-<div style="padding:14px 10px 4px"><b>📰 NEWS PLATFORMS - Tap Kufungua 👉</b></div>
-<div style="display:flex;gap:10px;overflow-x:auto;padding:10px">
+<!-- CATEGORIES - ALL IMETOKA -->
+<div style="display:flex;gap:8px;overflow-x:auto;padding:14px 10px 0">
+<button class="cat-btn active" onclick="filterTop('crypto',this)">₿ Crypto (12)</button>
+<button class="cat-btn" onclick="filterTop('forex',this)">💱 Forex (12)</button>
+<button class="cat-btn" onclick="filterTop('stocks',this)">📈 Stocks (12)</button>
+<button class="cat-btn" onclick="filterTop('indices',this)">📊 Indices (10)</button>
+<button class="cat-btn" onclick="filterTop('gold',this)">🥇 Gold/Oil (10)</button>
+</div>
+<div style="padding:8px 10px;color:#888;font-size:12px">👆 Bonyeza Category - Unaona ya Specific Pekee</div>
+
+<!-- MAIN POST - NEWS HAZIENDI GOOGLE TENA -->
+<div class="post">
+<div class="post-head"><div class="avatar" id="post-avatar">₿</div><div style="flex:1"><b id="post-name">TradeHub • Bitcoin</b><br><small style="color:#888">LIVE • Africa/Nairobi</small></div><div class="live">● LIVE</div></div>
+<div style="background:#000;border-top:1px solid #222;border-bottom:1px solid #222"><div style="padding:10px">📈 <span id="live-name">Bitcoin - LIVE Graph</span> <span style="color:#00ff88">● LIVE</span></div><div id="reflection-chart" style="height:280px"></div></div>
+<div style="padding:12px;display:flex;gap:18px;font-size:22px"><span onclick="document.getElementById('news-box').scrollIntoView({behavior:'smooth'})">💬</span><span onclick="shareMe()">↗️</span><span style="margin-left:auto" onclick="alert('Saved! 🔖')">🔖</span></div>
+<div style="padding:0 12px"><b>tradehub_ke</b> <span>Bitcoin holding strong!</span> • <span id="post-price" style="color:#00ff88">$60,424 • LIVE</span></div>
+<div style="padding:12px"><h3>📰 5 NEWS HIGHLIGHTS - <span id="news-title">Bitcoin</span></h3><div id="news-box"></div></div>
+
+<!-- MPYA - NEWS PLATFORMS CHINI YA LIVE NEWS - HORIZONTAL SCROLL -->
+<div style="padding:0 12px 4px"><b>📰 NEWS PLATFORMS - Scroll 👉</b></div>
+<div style="display:flex;gap:10px;overflow-x:auto;padding:8px 12px 12px">
 <div class="news-plat" onclick="window.open('https://www.bbc.com/news/business','_blank')">📺 BBC<br><span style="font-size:11px;font-weight:normal">Tap to Open ↗️</span></div>
 <div class="news-plat" style="background:#cc0000;color:#fff" onclick="window.open('https://www.cnn.com/business','_blank')">CNN<br><span style="font-size:11px;font-weight:normal">Tap to Open ↗️</span></div>
 <div class="news-plat" style="background:#111;color:#fff;border:1px solid #333" onclick="window.open('https://www.bloomberg.com/markets','_blank')">Bloomberg<br><span style="font-size:11px;font-weight:normal">Tap to Open ↗️</span></div>
@@ -72,28 +89,13 @@ body{background:#000;color:#fff}
 <div class="news-plat" style="background:#0091ff" onclick="window.open('https://www.forexfactory.com','_blank')">ForexFactory<br><span style="font-size:11px;font-weight:normal">Tap to Open ↗️</span></div>
 <div class="news-plat" style="background:#f7931a" onclick="window.open('https://www.coindesk.com','_blank')">CoinDesk<br><span style="font-size:11px;font-weight:normal">Tap to Open ↗️</span></div>
 </div>
-<div style="display:flex;gap:8px;overflow-x:auto;padding:0 10px 10px">
+<div style="display:flex;gap:8px;overflow-x:auto;padding:0 12px 12px">
 <div class="plat" onclick="window.open('https://www.binance.com','_blank')">🟡 Binance ↗️</div>
 <div class="plat" onclick="window.open('https://www.tradingview.com','_blank')">📈 TradingView ↗️</div>
 <div class="plat" onclick="window.open('https://www.oanda.com','_blank')">💱 OANDA ↗️</div>
 <div class="plat" onclick="window.open('https://www.coinbase.com','_blank')">🔵 Coinbase ↗️</div>
 </div>
 
-<div style="display:flex;gap:8px;overflow-x:auto;padding:0 10px">
-<button class="cat-btn active" onclick="filterTop('crypto',this)">₿ Crypto (12)</button>
-<button class="cat-btn" onclick="filterTop('forex',this)">💱 Forex (12)</button>
-<button class="cat-btn" onclick="filterTop('stocks',this)">📈 Stocks (12)</button>
-<button class="cat-btn" onclick="filterTop('indices',this)">📊 Indices (10)</button>
-<button class="cat-btn" onclick="filterTop('gold',this)">🥇 Gold/Oil (10)</button>
-</div>
-<div style="padding:8px 10px;color:#888;font-size:12px">👆 Bonyeza Category - Unaona ya Specific Pekee</div>
-
-<div class="post">
-<div class="post-head"><div class="avatar" id="post-avatar">₿</div><div style="flex:1"><b id="post-name">TradeHub • Bitcoin</b><br><small style="color:#888">LIVE • Africa/Nairobi</small></div><div class="live">● LIVE</div></div>
-<div style="background:#000;border-top:1px solid #222;border-bottom:1px solid #222"><div style="padding:10px">📈 <span id="live-name">Bitcoin - LIVE Graph</span> <span style="color:#00ff88">● LIVE</span></div><div id="reflection-chart" style="height:280px"></div></div>
-<div style="padding:12px;display:flex;gap:18px;font-size:22px"><span onclick="document.getElementById('news-box').scrollIntoView({behavior:'smooth'})">💬</span><span onclick="shareMe()">↗️</span><span style="margin-left:auto" onclick="alert('Saved! 🔖')">🔖</span></div>
-<div style="padding:0 12px"><b>tradehub_ke</b> <span>Bitcoin holding strong!</span> • <span id="post-price" style="color:#00ff88">$60,424 • LIVE</span></div>
-<div style="padding:12px"><h3>📰 5 NEWS HIGHLIGHTS - <span id="news-title">Bitcoin</span></h3><div id="news-box"></div></div>
 <div style="padding:0 12px 14px"><button class="early-btn" onclick="document.getElementById('pay-small').scrollIntoView({behavior:'smooth'})">⚡ EARLY NEWS - GET FIRST ⚡</button></div>
 </div>
 
@@ -115,8 +117,7 @@ body{background:#000;color:#fff}
 <script>
 function shareMe(){if(navigator.share){navigator.share({title:'TradeHub LIVE',text:'Check TradeHub LIVE',url:location.href});}else{alert('Link Copied!');}}
 function payMe(){alert('M-PESA:\nSend to 0140381253\nName: Eleazar Ojala\n\nInfo Iko Tayari!\nBaada ya kulipa, WhatsApp screenshot kwa 0140381253');}
-function openNews(q){window.open('https://www.google.com/search?q='+encodeURIComponent(q+' news today'),' _blank'.trim());}
-function mkChart(id,symbol){document.getElementById(id).innerHTML='';new TradingView.widget({autosize:true,symbol:symbol,interval:"5",timezone:"Africa/Nairobi",theme:"dark",style:"1",locale:"en",hide_side_toolbar:true,allow_symbol_change:false,hide_legend:false,container_id:id});}
+function mkChart(id,symbol){document.getElementById(id).innerHTML='';new TradingView.widget({autosize:true,symbol:symbol,interval:"5",timezone:"Africa/Nairobi",theme:"dark",style:"1",locale:"en",hide_side_toolbar:true,allow_symbol_change:false,container_id:id});}
 let markets=[
 {name:"BTC",full:"Bitcoin",cat:"crypto",tv:"BINANCE:BTCUSDT",price:"$60,424",emoji:"₿"},
 {name:"ETH",full:"Ethereum",cat:"crypto",tv:"BINANCE:ETHUSDT",price:"$1,689",emoji:"Ξ"},
@@ -194,7 +195,7 @@ document.getElementById('top-grid').innerHTML='<h3 style="margin:10px 0">📱 '+
 <div style="font-size:13px;font-weight:bold;margin-bottom:6px">📈 ${m.full} - LIVE Graph</div>
 <div class="expand-graph" id="chart-${cat}-${i}"></div>
 <div style="margin-top:10px"><b>📰 3 News - ${m.full}</b></div>
-${get3News(m.full).map(n=>`<div class="news-item" onclick="openNews('${m.full}')">${n} <span style="color:#00ff88">↗️ Open</span></div>`).join('')}
+${get3News(m.full).map(n=>`<div class="news-item">${n}</div>`).join('')}
 <div class="small-early">
 <div style="flex:1"><div style="font-size:13px;font-weight:bold">⚡ EARLY NEWS - ${m.full}</div><div style="font-size:12px;color:#888">Get First • M-PESA 0140381253 • Eleazar Ojala</div></div>
 <div style="text-align:right"><div style="font-size:18px;font-weight:900;color:#ffea00">50</div><button style="background:#00c853;color:#fff;border:0;padding:7px 14px;border-radius:20px;font-weight:bold;cursor:pointer" onclick="payMe()">PAY 50 →</button></div>
@@ -215,7 +216,7 @@ document.getElementById('post-name').textContent='TradeHub • '+full;
 document.getElementById('live-name').textContent=full+' - LIVE Graph';
 document.getElementById('post-price').textContent=(price||'')+' • LIVE';
 document.getElementById('news-title').textContent=full;
-document.getElementById('news-box').innerHTML=getNews(full).map(n=>`<div class="news-item" onclick="openNews('${full}')">${n} <span style="color:#00ff88">↗️ Open</span></div>`).join('');
+document.getElementById('news-box').innerHTML=getNews(full).map(n=>`<div class="news-item">${n}</div>`).join('');
 mkChart('reflection-chart',tv);
 window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -224,7 +225,7 @@ changeOverall('OANDA:SPX500USD','S&P 500 - USA');
 mkChart('g1','BINANCE:BTCUSDT');mkChart('g2','BINANCE:ETHUSDT');mkChart('g3','OANDA:XAUUSD');mkChart('g4','OANDA:EURUSD');mkChart('g5','OANDA:NAS100USD');
 }
 drawStories();drawTop('crypto');
-document.getElementById('news-box').innerHTML=getNews("Bitcoin").map(n=>`<div class="news-item" onclick="openNews('Bitcoin')">${n} <span style="color:#00ff88">↗️ Open</span></div>`).join('');
+document.getElementById('news-box').innerHTML=getNews("Bitcoin").map(n=>`<div class="news-item">${n}</div>`).join('');
 setTimeout(()=>{showChart('BINANCE:BTCUSDT','Bitcoin','₿','$60,424');loadAll();},800);
 try{
 let ws=new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@trade/ethusdt@trade');

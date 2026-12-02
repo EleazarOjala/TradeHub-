@@ -28,6 +28,8 @@ body{background:#000;color:#fff}
 .secret-blur{filter:blur(6px);user-select:none;pointer-events:none}
 .secret-box{position:relative;background:#111;border:1px solid #ffea00;border-radius:12px;padding:14px;margin:12px 10px;overflow:hidden}
 .lock-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,0.65);z-index:2;text-align:center;padding:16px}
+.expand-graph{height:220px;background:#000;border:1px solid #333;border-radius:10px;margin-top:10px;overflow:hidden}
+.small-early{background:#111;border:1px solid #ffea00;border-radius:10px;padding:10px;display:flex;align-items:center;gap:10px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -35,14 +37,13 @@ body{background:#000;color:#fff}
 <div class="top"><h1>▶️ TradeHub</h1><div style="margin-left:auto;font-size:20px" onclick="alert('🔔 3 New Alerts:\n• BTC Breaking $60K\n• GOLD Rising\n• SECRET INFO Updated')">🔔</div><div class="avatar" onclick="alert('Profile: Eleazar Ojala\nTradeHub KE')">E</div></div>
 <div style="text-align:center;padding:8px;font-size:13px;background:#111">🔴 LIVE - <span id="t-btc">BTC $60,741</span> | <span id="t-eth">ETH $1,691</span> | GOLD $2,650 - Eleazar Ojala</div>
 
-<!-- STORIES -->
+<!-- STORIES - VILE ZILIVYO -->
 <div class="stories" id="stories"></div>
 
-<!-- SECRET TRADING INFO - HIVYO -->
+<!-- SECRET - VILE ILIVYO -->
 <div class="secret-box">
 <div style="display:flex;align-items:center;gap:8px"><h3>🔒 SECRET TRADING INFO</h3><span style="background:#ffea00;color:#000;font-size:11px;padding:3px 8px;border-radius:10px;font-weight:bold">VIP ONLY</span></div>
 <p style="color:#888;font-size:12px;margin:6px 0">Entry • Stop Loss • Take Profit - Updated Live - Kila Market</p>
-<!-- HII NDIO IMEFICHWA -->
 <div class="secret-blur">
 <div style="background:#000;padding:10px;border-radius:8px;margin:8px 0">🔥 BTC: BUY @ $60,200 • TP $63,500 • SL $59,400 • Confidence 92%</div>
 <div style="background:#000;padding:10px;border-radius:8px;margin:8px 0">🥇 GOLD: SELL @ $2,665 • TP $2,640 • SL $2,680 • Confidence 88%</div>
@@ -56,7 +57,7 @@ body{background:#000;color:#fff}
 </div>
 </div>
 
-<!-- 5 GRAPHS LIVE -->
+<!-- 5 GRAPHS - VILE ZILIVYO -->
 <div style="padding:10px"><b>📈 5 GRAPHS LIVE - PAMOJA</b></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 10px">
 <div class="graph-box" onclick="showChart('BINANCE:BTCUSDT','Bitcoin','₿','$60,741')"><h4>₿ BTC <span style="color:#00ff88">● LIVE</span> • Tap 👆</h4><div id="g1" style="height:160px"></div></div>
@@ -66,7 +67,7 @@ body{background:#000;color:#fff}
 <div class="graph-box" style="grid-column:1/3" onclick="showChart('NASDAQ:NDX','Nasdaq 100','📊','20,450')"><h4>📊 NAS100 <span style="color:#00ff88">● LIVE</span> • Tap 👆</h4><div id="g5" style="height:180px"></div></div>
 </div>
 
-<!-- NEWS PLATFORMS -->
+<!-- NEWS PLATFORMS - VILE ZILIVYO -->
 <div style="padding:14px 10px 4px"><b>📰 NEWS PLATFORMS - Tap Kufungua 👉</b></div>
 <div style="display:flex;gap:10px;overflow-x:auto;padding:10px">
 <div class="news-plat" onclick="window.open('https://www.bbc.com/news/business','_blank')">📺 BBC<br><span style="font-size:11px;font-weight:normal">Tap to Open ↗️</span></div>
@@ -95,7 +96,7 @@ body{background:#000;color:#fff}
 <button class="cat-btn" onclick="filterTop('gold',this)">🥇 Gold/Oil (10)</button>
 </div>
 
-<!-- MAIN POST - HAKUNA LIKES TENA -->
+<!-- MAIN POST - VILE ILIVYO -->
 <div class="post">
 <div class="post-head"><div class="avatar" id="post-avatar">₿</div><div style="flex:1"><b id="post-name">TradeHub • Bitcoin</b><br><small style="color:#888">LIVE • Africa/Nairobi</small></div><div class="live">● LIVE</div></div>
 <div style="background:#000;border-top:1px solid #222;border-bottom:1px solid #222"><div style="padding:10px">📈 <span id="live-name">Bitcoin - LIVE Graph</span> <span style="color:#00ff88">● LIVE</span></div><div id="reflection-chart" style="height:280px"></div></div>
@@ -105,9 +106,9 @@ body{background:#000;color:#fff}
 <div style="padding:0 12px 14px"><button class="early-btn" onclick="document.getElementById('pay-small').scrollIntoView({behavior:'smooth'})">⚡ EARLY NEWS - GET FIRST ⚡</button></div>
 </div>
 
+<!-- HIZI NDIO TRADES CHINI - SASA ZIMEBADILIKA -->
 <div id="top-grid" style="padding:0 10px"></div>
 
-<!-- PAYMENT SMALL -->
 <div id="pay-small" style="margin:12px 10px;background:#111;border:1px solid #ffea00;border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px">
 <div style="flex:1"><div style="font-size:13px;font-weight:bold">💳 Early News + Secret Info - M-PESA</div><div style="font-size:18px;font-weight:900;color:#00ff88">0140381253</div><div style="font-size:11px;color:#888">Eleazar Ojala • Tap PAY</div></div>
 <button style="background:#00c853;color:#fff;border:0;padding:10px 16px;border-radius:20px;font-weight:bold;cursor:pointer" onclick="payMe()">PAY →</button>
@@ -179,16 +180,43 @@ let markets=[
 {name:"COFFEE",full:"Coffee",cat:"gold",tv:"OANDA:COFFEEUSD",price:"$320",emoji:"☕"},
 ];
 let newsData={
-"Bitcoin":["1. Bitcoin holds above $60K - Buyers stepping in - Binance News","2. ETF inflows rise - Institutions buying everyday - Bloomberg","3. Halving effect still pushing price up - TradingView","4. Analysts: BTC target $75K - Investing.com","5. Whales accumulating - Yahoo Finance"],
-"Ethereum":["1. Ethereum upgrade boosts speed - Yahoo Finance","2. ETH ETF record volume - Bloomberg","3. Staking rewards attract investors - Investing.com","4. Vitalik: New update for lower fees - TradingView","5. ETH whales buying - Binance News"],
-"Gold":["1. Gold steady $2,650 on safe-haven demand - Bloomberg","2. Central banks buying gold everyday - Investing.com","3. Dollar weakens - Gold shines - Yahoo Finance","4. Gold target $2,800 - TradingView","5. War tensions push to gold - ForexFactory"],
-"default":["1. Market opens strong worldwide - Bloomberg","2. Investors eye Fed decision - Yahoo Finance","3. Strong momentum on this market - TradingView","4. Analysts expect volatility - Investing.com","5. Early News: Big move expected - Join Premium - TradeHub"]
+"Bitcoin":["1. Bitcoin holds above $60K - Buyers stepping in","2. ETF inflows rise - Institutions buying everyday","3. Halving effect still pushing price up"],
+"Ethereum":["1. Ethereum upgrade boosts speed","2. ETH ETF record volume","3. Staking rewards attract investors"],
+"Gold":["1. Gold steady $2,650 on safe-haven demand","2. Central banks buying gold everyday","3. Dollar weakens - Gold shines"],
+"default":["1. Market opens strong worldwide","2. Investors eye Fed decision","3. Strong momentum on this market"]
 };
-function getNews(f){return newsData[f]||newsData["default"];}
+function get3News(f){return newsData[f]||newsData["default"];}
+function getNews(f){let a=get3News(f);return [a[0],a[1],a[2],"4. Analysts expect volatility - Investing.com","5. Early News: Big move expected - Join Premium"];}
 function drawStories(){document.getElementById('stories').innerHTML=markets.slice(0,18).map(m=>`<div class="story" onclick="showChart('${m.tv}','${m.full}','${m.emoji}','${m.price}')"><div class="ring"><div class="ring-in">${m.emoji}</div></div><span>${m.name}</span></div>`).join('');}
+
+// HII NDIO MPYA - TAP TRADE CHINI = INAFUNGUKA HAPO HAPO
 function drawTop(cat){
 let list=cat==='all'?markets:markets.filter(x=>x.cat===cat);
-document.getElementById('top-grid').innerHTML='<h3 style="margin:10px 0">📱 Feed - Tap Any Post To Open Graph</h3>'+list.map(m=>`<div class="post" onclick="showChart('${m.tv}','${m.full}','${m.emoji}','${m.price}')" style="margin:10px 0"><div class="post-head"><div class="avatar">${m.emoji}</div><div style="flex:1"><b>${m.full}</b><br><small style="color:#888">${m.name} • LIVE • Tap 👆</small></div><div class="live">● LIVE</div></div><div style="padding:0 12px 12px"><b>${m.price}</b> <span style="color:#00ff88">● LIVE</span></div></div>`).join('');
+document.getElementById('top-grid').innerHTML='<h3 style="margin:10px 0">📱 Feed - Tap Any Trade 👇 Graph + 3 News + Early News 50</h3>'+list.map((m,i)=>`
+<div class="post" style="margin:10px 0">
+<div class="post-head" onclick="toggleTrade(${i},'${m.tv}','${m.full}')" style="cursor:pointer"><div class="avatar">${m.emoji}</div><div style="flex:1"><b>${m.full}</b><br><small style="color:#888">${m.name} • LIVE • Tap 👆</small></div><div class="live">● LIVE</div><div id="arrow-${i}">▼</div></div>
+<div style="padding:0 12px 12px"><b>${m.price}</b> <span style="color:#00ff88">● LIVE</span></div>
+<div id="expand-${i}" style="display:none;padding:0 12px 12px">
+<div style="font-size:13px;font-weight:bold;margin-bottom:6px">📈 ${m.full} - LIVE Graph</div>
+<div class="expand-graph" id="chart-${i}"></div>
+<div style="margin-top:10px"><b>📰 3 News - ${m.full}</b></div>
+${get3News(m.full).map(n=>`<div class="news-item" onclick="openNews('${m.full}')">${n} <span style="color:#00ff88">↗️ Open</span></div>`).join('')}
+<div class="small-early">
+<div style="flex:1"><div style="font-size:13px;font-weight:bold">⚡ EARLY NEWS - ${m.full}</div><div style="font-size:12px;color:#888">Get First • M-PESA 0140381253 • Eleazar Ojala</div></div>
+<div style="text-align:right"><div style="font-size:18px;font-weight:900;color:#ffea00">50</div><button style="background:#00c853;color:#fff;border:0;padding:7px 14px;border-radius:20px;font-weight:bold;cursor:pointer" onclick="payMe()">PAY 50 →</button></div>
+</div>
+</div>
+</div>`).join('');
+}
+function toggleTrade(i,tv,full){
+let box=document.getElementById('expand-'+i);
+let arrow=document.getElementById('arrow-'+i);
+if(box.style.display==='none'){
+box.style.display='block';arrow.textContent='▲';
+let cid='chart-'+i;
+document.getElementById(cid).innerHTML='';
+new TradingView.widget({autosize:true,symbol:tv,interval:"5",timezone:"Africa/Nairobi",theme:"dark",style:"1",locale:"en",container_id:cid});
+}else{box.style.display='none';arrow.textContent='▼';}
 }
 function filterTop(cat,btn){document.querySelectorAll('.cat-btn').forEach(b=>{b.style.background='#222';b.style.color='#fff'});btn.style.background='#fff';btn.style.color='#000';drawTop(cat);}
 function showChart(tv,full,emoji,price){
